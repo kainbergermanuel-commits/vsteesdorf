@@ -34,8 +34,10 @@
   .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 1.05rem var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--green)}
   .brand img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 48%;background:#FAF8F2}
   nav ul{display:flex;gap:10px;list-style:none;margin:0;padding:0}
-  nav a{text-decoration:none;font-weight:600;font-size:.95rem;padding:6px 14px;border-radius:999px;background:rgba(248,245,236,.9)}
-  nav a:hover{background:var(--white)}
+  nav a{position:relative;text-decoration:none;font-weight:600;font-size:.95rem;padding:6px 14px;border-radius:999px;background:rgba(248,245,236,.88);backdrop-filter:blur(6px);transition:background .3s ease,color .3s ease}
+  nav a::after{content:"";position:absolute;left:50%;right:50%;bottom:3px;height:1.5px;background:var(--coral);transition:left .35s cubic-bezier(.2,.7,.2,1),right .35s cubic-bezier(.2,.7,.2,1)}
+  nav a:hover{background:var(--white);color:var(--green)}
+  nav a:hover::after{left:14px;right:14px}
   .menu-btn{display:none}
 
   .hero{position:relative;background:var(--cream-2);padding:150px 0 160px;overflow:hidden}
@@ -43,7 +45,7 @@
      -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 90' preserveAspectRatio='none'%3E%3Cpath d='M0 30 C260 90 560 90 820 50 C1080 10 1260 30 1440 60 V90 H0Z'/%3E%3C/svg%3E") center/100% 100%;
              mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 90' preserveAspectRatio='none'%3E%3Cpath d='M0 30 C260 90 560 90 820 50 C1080 10 1260 30 1440 60 V90 H0Z'/%3E%3C/svg%3E") center/100% 100%}
   .hero .art{position:absolute;right:0;top:0;bottom:0;width:48%}
-  .hero .arch-bg{position:absolute;left:-2%;top:14%;width:62%;height:80%;background:var(--sage-200);border-radius:999px 999px 0 0}
+  .hero .arch-bg{position:absolute;left:-2%;top:14%;width:62%;bottom:-120px;background:var(--sage-200);border-radius:999px 999px 0 0}
   .hero .photo{position:absolute;inset:0 0 0 14%;border-radius:0 0 0 240px;overflow:hidden}
   .hero .photo img{width:100%;height:100%;object-fit:cover;object-position:40% 50%}
   .hero .text{position:relative;z-index:2;max-width:46%}
@@ -62,12 +64,17 @@
   .post{text-decoration:none;text-align:center}
   .post h3{font-size:1.02rem;letter-spacing:.1em;text-transform:uppercase}
   .post small{display:block;color:var(--muted);font-size:.88rem;margin:2px 0 16px}
-  .post img{aspect-ratio:4/3;width:100%;object-fit:cover;border-radius:16px;box-shadow:0 18px 30px -22px rgba(42,58,48,.7);transition:transform .25s ease}
-  .post:nth-child(2) img{border-radius:120px 120px 16px 16px}
-  .post:hover img{transform:translateY(-4px)}
+  .post .frame{display:block;overflow:hidden;border-radius:16px;box-shadow:0 18px 30px -22px rgba(42,58,48,.7);transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s ease}
+  .post:nth-child(2) .frame{border-radius:120px 120px 16px 16px}
+  .post img{aspect-ratio:4/3;width:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+  .post:hover .frame{transform:translateY(-5px);box-shadow:0 26px 38px -24px rgba(42,58,48,.75)}
+  .post:hover img{transform:scale(1.05)}
+  .post h3{transition:color .3s ease}
+  .post:hover h3{color:var(--coral-ink)}
   .post p{margin-top:14px;color:var(--muted);font-size:.96rem}
   .all{text-align:center;margin-top:34px}
-  .all a{font-weight:700;color:var(--coral-ink)}
+  .all a{font-weight:700;color:var(--coral-ink);text-decoration:none;background:linear-gradient(currentColor,currentColor) left bottom/0 1.5px no-repeat;padding-bottom:2px;transition:background-size .4s cubic-bezier(.2,.7,.2,1)}
+  .all a:hover{background-size:100% 1.5px}
 
   .band{position:relative;max-width:1000px;margin:20px auto 0;padding:0 24px}
   .band .shape{background:var(--forest);color:#E6EEE2;border-radius:140px 60px 140px 80px / 100px 70px 120px 90px;padding:30px 40px 34px}
@@ -91,12 +98,17 @@
   .offer .ic svg{width:22px;height:22px}
   .offer b{display:block;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
   .offer span span{display:block;font-size:.9rem;line-height:1.45;color:var(--muted)}
+  .offer .ic{transition:transform .45s cubic-bezier(.2,.7,.2,1),background .3s ease}
+  .offer b{transition:color .3s ease}
+  .offer a:hover .ic{transform:rotate(-12deg) scale(1.06);background:var(--green)}
   .offer a:hover b{color:var(--coral-ink)}
   .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:28px;text-align:center}
   .steps>*{min-width:0}
   .blob{width:76px;height:76px;margin:0 auto 12px;background:var(--cream-2);border-radius:52% 48% 55% 45% / 48% 55% 45% 52%;display:grid;place-items:center}
   .steps>*:nth-child(even) .blob{background:var(--sage-100);border-radius:45% 55% 48% 52% / 55% 45% 52% 48%}
   .blob svg{width:30px;height:30px}
+  .blob{transition:border-radius .8s ease,transform .5s cubic-bezier(.2,.7,.2,1)}
+  .steps>*:hover .blob{border-radius:40% 60% 45% 55% / 60% 40% 55% 45%;transform:translateY(-4px)}
   .steps .no{font-size:.82rem;color:var(--muted)}
   .steps b{display:block;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;margin:2px 0 6px}
   .steps p{font-size:.86rem;line-height:1.45;color:var(--muted)}
@@ -120,6 +132,31 @@
   .legal a{color:#E2EADF;margin-left:16px}
   .credit{font-size:.8rem}
 
+
+  /* Knöpfe */
+  .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:13px 26px;border-radius:999px;background:var(--green);color:#fff;font-weight:600;font-size:.98rem;letter-spacing:.02em;text-decoration:none;border:1.5px solid var(--green);transition:background .35s ease,color .35s ease,box-shadow .35s ease,transform .35s cubic-bezier(.2,.7,.2,1)}
+  .btn:hover{background:var(--ink);border-color:var(--ink);box-shadow:0 12px 24px -14px rgba(42,58,48,.8);transform:translateY(-2px)}
+  .btn .arr{display:inline-block;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+  .btn:hover .arr{transform:translateX(4px)}
+  .btn.ghost{background:transparent;color:var(--green)}
+  .btn.ghost:hover{background:var(--green);color:#fff;border-color:var(--green)}
+  .btn:focus-visible,nav a:focus-visible,.post:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
+
+  /* Stempel schwebt leicht */
+  .stamp{animation:drift 7s ease-in-out infinite;transition:transform .6s ease}
+  @keyframes drift{0%,100%{translate:0 0;rotate:-6deg}50%{translate:0 -8px;rotate:-2deg}}
+
+  /* Einblenden beim Scrollen */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .hero .text>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+  .hero .text>*:nth-child(2){animation-delay:.08s}.hero .text>*:nth-child(3){animation-delay:.16s}.hero .text>*:nth-child(4){animation-delay:.26s}.hero .text>*:nth-child(5){animation-delay:.34s}.hero .text>*:nth-child(6){animation-delay:.42s}.hero .text>*:nth-child(7){animation-delay:.5s}
+  .hero .photo img{animation:settle 1.6s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @keyframes settle{from{transform:scale(1.06)}to{transform:scale(1)}}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
   .draft{position:fixed;right:14px;bottom:14px;z-index:20;background:var(--white);border:1px solid #DCD6C6;border-radius:12px;padding:8px 12px;font-size:.82rem;color:var(--muted)}
 
   @media (max-width:900px){
@@ -142,7 +179,7 @@
     .hero{padding:0 0 110px}
     .hero .art{position:relative;width:100%;height:300px;margin-bottom:30px}
     .hero .photo{inset:0 0 0 8%;border-radius:0 0 0 160px}
-    .hero .arch-bg{left:0;top:20%;width:50%}
+    .hero .arch-bg{display:none}
     .hero .text{max-width:none}
     .stamp{left:auto;right:24px;top:240px;bottom:auto;width:110px;height:110px;font-size:.62rem}
     .news{grid-template-columns:1fr}
@@ -182,6 +219,7 @@
         <span class="hand">Die Freude am Lernen stärken</span>
         <p class="sub">für rund 260 Kinder aus vier Gemeinden</p>
         <div class="swash"></div>
+        <div class="actions"><a class="btn" href="#aktuelles">Aktuelles lesen <span class="arr">→</span></a><a class="btn ghost" href="#schule">Schule kennenlernen</a></div>
       </div>
     </div>
     <div class="stamp" aria-hidden="true"><div>Lesen<br>·<br>Lernen<br>·<br>Lachen</div></div>
@@ -190,17 +228,17 @@
   <section id="aktuelles">
     <div class="wrap">
       <h2 class="title">Aktuelles</h2>
-      <div class="news">
-        <a class="post" href="#"><h3>Landwirtschaftstag</h3><small>1. Klassen · November 2026</small><img src="assets/news-landwirtschaft.jpg" alt="Hühner auf einer Wiese"><p>Bäuerinnen zu Besuch: Getreide, Melkversuch und ein echtes Huhn.</p></a>
-        <a class="post" href="#"><h3>Herbstfest</h3><small>1. Klassen · 12. November 2026</small><img src="assets/news-herbst.jpg" alt="Herbstwald im Gegenlicht"><p>Lieder und Theater in der Aula, danach der Laternenumzug.</p></a>
-        <a class="post" href="#"><h3>Schatzsuche</h3><small>3b · Oktober 2026</small><img src="assets/news-kompass.jpg" alt="Kompass"><p>Mit dem Kompass die Himmelsrichtungen entdecken.</p></a>
+      <div class="reveal news">
+        <a class="post" href="#"><h3>Landwirtschaftstag</h3><small>1. Klassen · November 2026</small><span class="frame"><img src="assets/news-landwirtschaft.jpg" alt="Hühner auf einer Wiese"></span><p>Bäuerinnen zu Besuch: Getreide, Melkversuch und ein echtes Huhn.</p></a>
+        <a class="post" href="#"><h3>Herbstfest</h3><small>1. Klassen · 12. November 2026</small><span class="frame"><img src="assets/news-herbst.jpg" alt="Herbstwald im Gegenlicht"></span><p>Lieder und Theater in der Aula, danach der Laternenumzug.</p></a>
+        <a class="post" href="#"><h3>Schatzsuche</h3><small>3b · Oktober 2026</small><span class="frame"><img src="assets/news-kompass.jpg" alt="Kompass"></span><p>Mit dem Kompass die Himmelsrichtungen entdecken.</p></a>
       </div>
       <div class="all"><a href="#">Alle Beiträge ansehen</a></div>
     </div>
   </section>
 
   <div class="band" id="schule">
-    <div class="shape">
+    <div class="reveal shape">
       <div class="label">Was unsere Schule ausmacht</div>
       <div class="cols">
         <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2E5B45" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span><b>Ganztagsschule</b><p>Mittagessen und gelenkte Lernzeit, mit der Volkshilfe.</p></span></div>
@@ -212,7 +250,7 @@
   </div>
 
   <section id="eltern">
-    <div class="wrap two">
+    <div class="reveal wrap two">
       <div>
         <h2 class="title left">Für Eltern</h2>
         <ul class="offer">
@@ -236,7 +274,7 @@
     </div>
   </section>
 
-  <div class="end" id="kontakt">
+  <div class="reveal end" id="kontakt">
     <div class="cta"><h2>Schauen Sie<br>bei uns vorbei</h2><p>Fragen? Das Sekretariat hilft gerne weiter.</p></div>
     <div class="info">
       <ul>
@@ -253,5 +291,9 @@
 <div class="legal"><div class="wrap"><span>© 2026 Volksschule Teesdorf <span class="credit">· Platzhalterfotos: Unsplash</span></span><span><a href="#">Impressum</a><a href="#">Datenschutz</a></span></div></div>
 
 <div class="draft">Entwurf · Platzhalterfotos</div>
+<script>
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
+  document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script>
 </body>
 </html>
