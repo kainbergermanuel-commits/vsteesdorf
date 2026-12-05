@@ -29,33 +29,46 @@
   .title::before,.title::after{content:"";width:22px;height:1px;background:currentColor}
   .title.left{justify-content:flex-start}
 
-  header{position:absolute;top:0;left:0;right:0;z-index:5}
-  header .bar{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
-  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 1.05rem var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--green)}
-  .brand img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 48%;background:#FAF8F2}
-  nav ul{display:flex;gap:10px;list-style:none;margin:0;padding:0}
-  nav a{position:relative;text-decoration:none;font-weight:600;font-size:.95rem;padding:6px 14px;border-radius:999px;background:rgba(248,245,236,.88);backdrop-filter:blur(6px);transition:background .3s ease,color .3s ease}
-  nav a::after{content:"";position:absolute;left:50%;right:50%;bottom:3px;height:1.5px;background:var(--coral);transition:left .35s cubic-bezier(.2,.7,.2,1),right .35s cubic-bezier(.2,.7,.2,1)}
-  nav a:hover{background:var(--white);color:var(--green)}
-  nav a:hover::after{left:14px;right:14px}
+  /* Kopfleiste: über dem Foto hell und durchsichtig, beim Scrollen cremefarben */
+  header{position:fixed;top:0;left:0;right:0;z-index:30;transition:background .4s ease,box-shadow .4s ease,padding .4s ease}
+  header .bar{display:flex;justify-content:space-between;align-items:center;padding:22px 0;transition:padding .4s ease}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:400 1.05rem var(--display);letter-spacing:.14em;text-transform:uppercase;color:#fff;transition:color .4s ease}
+  .brand img{width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:50% 48%;background:#FAF8F2;box-shadow:0 0 0 2px rgba(255,255,255,.5)}
+  nav ul{display:flex;align-items:center;gap:30px;list-style:none;margin:0;padding:0}
+  nav a{position:relative;text-decoration:none;font-weight:600;font-size:.95rem;letter-spacing:.02em;color:rgba(255,255,255,.92);padding:6px 0;transition:color .3s ease}
+  nav a::after{content:"";position:absolute;left:50%;right:50%;bottom:0;height:1.5px;background:var(--coral);transition:left .35s cubic-bezier(.2,.7,.2,1),right .35s cubic-bezier(.2,.7,.2,1)}
+  nav a:hover{color:#fff}
+  nav a:hover::after{left:0;right:0}
+  nav a.pill{padding:8px 20px;border:1.5px solid rgba(255,255,255,.6);border-radius:999px;transition:background .3s ease,color .3s ease,border-color .3s ease}
+  nav a.pill::after{display:none}
+  nav a.pill:hover{background:#fff;color:var(--green);border-color:#fff}
+  header.solid{background:rgba(248,245,236,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(42,58,48,.08)}
+  header.solid .bar{padding:12px 0}
+  header.solid .brand{color:var(--green)}
+  header.solid .brand img{box-shadow:0 0 0 1.5px var(--sage-200)}
+  header.solid nav a{color:var(--ink)}
+  header.solid nav a:hover{color:var(--green)}
+  header.solid nav a.pill{border-color:var(--green);color:var(--green)}
+  header.solid nav a.pill:hover{background:var(--green);color:#fff}
   .menu-btn{display:none}
 
-  .hero{position:relative;background:var(--cream-2);padding:150px 0 160px;overflow:hidden}
-  .hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:90px;background:var(--cream);z-index:3;
-     -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 90' preserveAspectRatio='none'%3E%3Cpath d='M0 30 C260 90 560 90 820 50 C1080 10 1260 30 1440 60 V90 H0Z'/%3E%3C/svg%3E") center/100% 100%;
-             mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 90' preserveAspectRatio='none'%3E%3Cpath d='M0 30 C260 90 560 90 820 50 C1080 10 1260 30 1440 60 V90 H0Z'/%3E%3C/svg%3E") center/100% 100%}
-  .hero .art{position:absolute;right:0;top:0;bottom:0;width:48%}
-  .hero .arch-bg{position:absolute;left:-2%;top:14%;width:62%;bottom:-120px;background:var(--sage-200);border-radius:999px 999px 0 0}
-  .hero .photo{position:absolute;inset:0 0 0 14%;border-radius:0 0 0 240px;overflow:hidden}
-  .hero .photo img{width:100%;height:100%;object-fit:cover;object-position:40% 50%}
-  .hero .text{position:relative;z-index:2;max-width:46%}
-  .hero .leaf{width:40px;margin:0 0 14px 4px}
-  .hero .kicker{font:400 1.05rem var(--display);letter-spacing:.32em;text-transform:uppercase}
-  .hero h1{font-size:clamp(3rem,7vw,5.6rem);letter-spacing:.04em;text-transform:uppercase;line-height:1;margin:8px 0 26px}
-  .hero .hand{font-size:1.75rem;line-height:1.25;display:block}
-  .hero .sub{margin-top:6px;color:var(--muted)}
-  .hero .swash{width:140px;height:2px;background:var(--coral);margin-top:16px;border-radius:2px;transform:rotate(-2deg)}
-  .stamp{position:absolute;z-index:4;left:calc(52% - 70px);bottom:130px;width:140px;height:140px;border-radius:50%;background:var(--coral-ink);color:#fff;display:grid;place-items:center;text-align:center;font:600 .74rem/2 var(--sans);letter-spacing:.2em;text-transform:uppercase;box-shadow:0 14px 30px -16px rgba(0,0,0,.5);outline:1px solid rgba(255,255,255,.4);outline-offset:-10px}
+  /* Hero B: Vollbild-Foto mit grünem Verlauf */
+  .hero{position:relative;min-height:min(88vh,760px);display:flex;align-items:center;color:#fff;overflow:hidden;background:var(--forest)}
+  .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+  .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(30,60,45,.94) 0%,rgba(30,60,45,.8) 36%,rgba(30,60,45,.25) 68%,rgba(30,60,45,.05) 100%),linear-gradient(180deg,rgba(30,60,45,.55) 0%,transparent 22%)}
+  .hero .wrap{position:relative;z-index:2;width:100%}
+  .hero .text{max-width:540px;padding:120px 0 80px}
+  .hero .kicker{font:400 1rem var(--display);letter-spacing:.34em;text-transform:uppercase;color:#DCE9D6}
+  .hero h1{font-size:clamp(3rem,7vw,5.4rem);letter-spacing:.05em;text-transform:uppercase;line-height:1;margin:10px 0 22px;color:#fff}
+  .hero .hand{font-size:1.75rem;line-height:1.25;display:block;color:#F4C3AE}
+  .hero .sub{margin-top:8px;color:#E0EADC}
+  .hero .btn{background:var(--cream);color:var(--green);border-color:var(--cream)}
+  .hero .btn:hover{background:#fff;border-color:#fff}
+  .hero .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+  .hero .btn.ghost:hover{background:#fff;color:var(--green);border-color:#fff}
+  .hero .scroll{position:absolute;z-index:2;left:50%;bottom:26px;width:22px;height:36px;margin-left:-11px;border:1.5px solid rgba(255,255,255,.6);border-radius:12px}
+  .hero .scroll::after{content:"";position:absolute;left:50%;top:8px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:#fff;animation:scrolly 2s ease-in-out infinite}
+  @keyframes scrolly{0%{opacity:0;transform:translateY(-2px)}40%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
 
   section{padding:80px 0}
 
@@ -144,15 +157,13 @@
   .btn:focus-visible,nav a:focus-visible,.post:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
 
   /* Stempel schwebt leicht */
-  .stamp{animation:drift 7s ease-in-out infinite;transition:transform .6s ease}
-  @keyframes drift{0%,100%{translate:0 0;rotate:-6deg}50%{translate:0 -8px;rotate:-2deg}}
 
   /* Einblenden beim Scrollen */
   .reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
   .reveal.in{opacity:1;transform:none}
   .hero .text>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
   .hero .text>*:nth-child(2){animation-delay:.08s}.hero .text>*:nth-child(3){animation-delay:.16s}.hero .text>*:nth-child(4){animation-delay:.26s}.hero .text>*:nth-child(5){animation-delay:.34s}.hero .text>*:nth-child(6){animation-delay:.42s}.hero .text>*:nth-child(7){animation-delay:.5s}
-  .hero .photo img{animation:settle 1.6s cubic-bezier(.2,.7,.2,1) both}
+  .hero>img{animation:settle 1.6s cubic-bezier(.2,.7,.2,1) both}
   @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
   @keyframes settle{from{transform:scale(1.06)}to{transform:scale(1)}}
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
@@ -171,17 +182,20 @@
     .end .scene{height:240px}
   }
   @media (max-width:760px){
-    header{position:relative;background:var(--cream-2)}
-    nav{display:none}
-    nav.open{display:block;position:absolute;left:0;right:0;top:88px;background:var(--cream-2);padding:6px 24px 18px;z-index:6}
-    nav.open ul{flex-direction:column;gap:8px}
-    .menu-btn{display:inline-block;white-space:nowrap;border:1.5px solid var(--sage-200);background:var(--white);border-radius:999px;padding:8px 16px;font:700 1rem var(--sans);color:var(--green)}
-    .hero{padding:0 0 110px}
-    .hero .art{position:relative;width:100%;height:300px;margin-bottom:30px}
-    .hero .photo{inset:0 0 0 8%;border-radius:0 0 0 160px}
-    .hero .arch-bg{display:none}
-    .hero .text{max-width:none}
-    .stamp{left:auto;right:24px;top:240px;bottom:auto;width:110px;height:110px;font-size:.62rem}
+    nav{position:fixed;inset:0;z-index:-1;background:var(--forest);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .35s ease}
+    nav.open{opacity:1;pointer-events:auto}
+    nav ul{flex-direction:column;gap:26px;text-align:center}
+    nav a,header.solid nav a{color:#fff;font:400 1.6rem var(--display);letter-spacing:.06em}
+    nav a.pill,header.solid nav a.pill{border-color:rgba(255,255,255,.6);color:#fff;font-size:1.2rem}
+    .menu-btn{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;border:1.5px solid rgba(255,255,255,.6);background:transparent;border-radius:999px;padding:8px 16px;font:600 .95rem var(--sans);color:#fff;cursor:pointer;transition:all .3s ease}
+    header.solid .menu-btn{border-color:var(--green);color:var(--green)}
+    header.menu-open .menu-btn{border-color:#fff;color:#fff}
+    header.menu-open .brand{color:#fff}
+    .hero{min-height:640px;align-items:flex-end}
+    .hero>img{object-position:70% 50%}
+    .hero::before{background:linear-gradient(0deg,rgba(30,60,45,.95) 0%,rgba(30,60,45,.75) 48%,rgba(30,60,45,.2) 80%),linear-gradient(180deg,rgba(30,60,45,.6) 0%,transparent 25%)}
+    .hero .text{padding:120px 0 70px}
+    .hero .scroll{display:none}
     .news{grid-template-columns:1fr}
     .band .shape{border-radius:60px 30px 60px 40px;padding:30px 24px}
     .band .cols>*{padding:0}
@@ -192,40 +206,35 @@
 </head>
 <body>
 
-<header>
+<header id="top">
   <div class="wrap bar">
     <a class="brand" href="#"><img src="assets/maskottchen.jpg" alt="">VS Teesdorf</a>
-    <button class="menu-btn" onclick="document.querySelector('nav').classList.toggle('open')" aria-label="Menü öffnen">☰ Menü</button>
-    <nav><ul>
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu">☰ Menü</button>
+    <nav id="menu"><ul>
       <li><a href="#aktuelles">Aktuelles</a></li>
       <li><a href="#schule">Unsere Schule</a></li>
       <li><a href="#eltern">Für Eltern</a></li>
-      <li><a href="#kontakt">Kontakt</a></li>
+      <li><a class="pill" href="#kontakt">Kontakt</a></li>
     </ul></nav>
   </div>
 </header>
 
 <main>
   <div class="hero">
-    <div class="art">
-      <div class="arch-bg"></div>
-      <div class="photo"><img src="assets/header-foto.jpg" alt="Hände mit Büchern, Heften und Stiften auf einem Holztisch"></div>
-    </div>
+    <img src="assets/header-foto.jpg" alt="Hände mit Büchern, Heften und Stiften auf einem Holztisch">
     <div class="wrap">
       <div class="text">
-        <svg class="leaf" viewBox="10 12 90 82" aria-hidden="true"><path d="M20 30 H40 C37 13 63 13 60 30 H80 V50 C97 47 97 73 80 70 V90 H60 C63 75 37 75 40 90 H20 V70 C35 73 35 47 20 50 Z" fill="none" stroke="#2E5B45" stroke-width="4" stroke-linejoin="round"/></svg>
         <div class="kicker">Volksschule</div>
         <h1>Teesdorf</h1>
         <span class="hand">Die Freude am Lernen stärken</span>
-        <p class="sub">für rund 260 Kinder aus vier Gemeinden</p>
-        <div class="swash"></div>
+        <p class="sub">Rund 260 Kinder aus Teesdorf, Tattendorf, Günselsdorf und Blumau-Neurißhof.</p>
         <div class="actions"><a class="btn" href="#aktuelles">Aktuelles lesen <span class="arr">→</span></a><a class="btn ghost" href="#schule">Schule kennenlernen</a></div>
       </div>
     </div>
-    <div class="stamp" aria-hidden="true"><div>Lesen<br>·<br>Lernen<br>·<br>Lachen</div></div>
+    <span class="scroll" aria-hidden="true"></span>
   </div>
 
-  <section id="aktuelles">
+<section id="aktuelles">
     <div class="wrap">
       <h2 class="title">Aktuelles</h2>
       <div class="reveal news">
@@ -292,6 +301,11 @@
 
 <div class="draft">Entwurf · Platzhalterfotos</div>
 <script>
+  const hd=document.getElementById("top"),mb=hd.querySelector(".menu-btn"),nv=document.getElementById("menu");
+  const onScroll=()=>hd.classList.toggle("solid",scrollY>60);onScroll();addEventListener("scroll",onScroll,{passive:true});
+  const setMenu=o=>{nv.classList.toggle("open",o);hd.classList.toggle("menu-open",o);mb.setAttribute("aria-expanded",o);mb.textContent=o?"✕ Schließen":"☰ Menü";document.body.style.overflow=o?"hidden":""};
+  mb.addEventListener("click",()=>setMenu(!nv.classList.contains("open")));
+  nv.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>setMenu(false)));
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
   document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 </script>
