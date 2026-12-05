@@ -68,8 +68,9 @@
   nav a.pill::after{display:none}
   nav a.pill:hover{background:#fff;color:var(--forest);border-color:#fff}
   header.solid{padding-top:10px}
-  header.solid .glass,header.solid .brand{background:rgba(247,244,236,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:rgba(36,49,42,.08);box-shadow:0 14px 34px -22px rgba(31,61,46,.55)}
+  header.solid .glass{background:rgba(247,244,236,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:rgba(36,49,42,.08);box-shadow:0 14px 34px -22px rgba(31,61,46,.55)}
   header.solid .brand{color:var(--forest)}
+  header.solid.on-dark .brand{color:#fff}
   header.solid .brand img{box-shadow:0 0 0 1px var(--line)}
   header.solid nav a{color:var(--ink)}
   header.solid nav a:hover{color:var(--forest)}
@@ -232,7 +233,6 @@
     header .bar{padding:0 12px}
     nav.glass{background:var(--forest);backdrop-filter:none;-webkit-backdrop-filter:none;border:0;border-radius:0;box-shadow:none}
     header.solid nav.glass{background:var(--forest);backdrop-filter:none;-webkit-backdrop-filter:none}
-    header.menu-open .brand{background:transparent;border-color:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
     .menu-btn{background:rgba(255,255,255,.1);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
     header.solid .menu-btn{background:rgba(247,244,236,.82)}
     header.menu-open .menu-btn{background:transparent}
@@ -285,7 +285,7 @@
 </header>
 
 <main>
-  <div class="hero">
+  <div class="hero" data-dark>
     <img src="assets/header-foto.jpg" alt="Hände mit Büchern, Heften und Stiften auf einem Holztisch">
     <div class="wrap">
       <div class="text">
@@ -338,7 +338,7 @@
     </div>
   </section>
 
-  <section id="eltern" class="parents">
+  <section id="eltern" class="parents" data-dark>
     <div class="wrap">
       <span class="over">Für Eltern</span>
       <h2>Gut zu wissen</h2>
@@ -397,7 +397,7 @@
   </section>
 </main>
 
-<footer>
+<footer data-dark>
   <div class="wrap"><span>© 2026 Volksschule Teesdorf · Platzhalterfotos: Unsplash</span><span><a href="#">Impressum</a><a href="#">Datenschutz</a></span></div>
 </footer>
 
@@ -405,7 +405,8 @@
 
 <script>
   const hd=document.getElementById("top"),mb=hd.querySelector(".menu-btn"),nv=document.getElementById("menu");
-  const onScroll=()=>hd.classList.toggle("solid",scrollY>60);onScroll();addEventListener("scroll",onScroll,{passive:true});
+  const darks=[...document.querySelectorAll("[data-dark]")];
+  const onScroll=()=>{hd.classList.toggle("solid",scrollY>60);const y=hd.offsetHeight/2+8;hd.classList.toggle("on-dark",darks.some(d=>{const r=d.getBoundingClientRect();return r.top<=y&&r.bottom>=y}))};onScroll();addEventListener("scroll",onScroll,{passive:true});
   const setMenu=o=>{nv.classList.toggle("open",o);hd.classList.toggle("menu-open",o);mb.setAttribute("aria-expanded",o);mb.textContent=o?"✕ Schließen":"☰ Menü";document.body.style.overflow=o?"hidden":""};
   mb.addEventListener("click",()=>{hd.classList.add("ready");void nv.offsetWidth;setMenu(!nv.classList.contains("open"))});
   0&&mb.addEventListener("click",()=>setMenu(!nv.classList.contains("open")));
