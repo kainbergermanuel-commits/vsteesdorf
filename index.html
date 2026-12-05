@@ -117,7 +117,7 @@
   .split .pic{border-radius:18px;overflow:hidden;aspect-ratio:5/6}
   .split .pic img{width:100%;height:100%;object-fit:cover}
   .points{list-style:none;margin:34px 0 0;padding:0}
-  .points li{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:18px 0;border-top:1px solid var(--line)}
+  .points li{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:18px 0;border-top:1px solid var(--line)}
   .points li:last-child{border-bottom:1px solid var(--line)}
   .points b{font:400 1.1rem var(--serif);color:var(--forest)}
   .points span{color:var(--muted);font-size:1rem}
@@ -145,7 +145,7 @@
 
   /* Kontakt */
   .contact .split{grid-template-columns:1.1fr .9fr;align-items:start}
-  .contact dl{margin:34px 0 0;display:grid;grid-template-columns:130px 1fr;row-gap:14px;column-gap:20px}
+  .contact dl{margin:34px 0 0;display:grid;grid-template-columns:170px 1fr;row-gap:14px;column-gap:20px}
   .contact dt{font:600 .82rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding-top:4px}
   .contact dd{margin:0}
   .contact .card{background:var(--white);border-radius:18px;padding:34px;display:flex;gap:20px;align-items:center;box-shadow:0 24px 50px -40px rgba(31,61,46,.5)}
@@ -157,6 +157,44 @@
   footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   footer a{color:#fff;text-decoration:none;margin-left:20px}
   footer a:hover{text-decoration:underline}
+
+
+  /* Icons */
+  .ic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+  .ic.sm{width:16px;height:16px;vertical-align:-3px;transition:transform .35s var(--ease)}
+  .ic.lg{width:26px;height:26px}
+  .tlink:hover .ic.sm{transform:translateX(3px)}
+  .glance li a{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center}
+  .glance .ic{grid-row:span 2;width:40px;height:40px;padding:9px;border-radius:50%;background:var(--sand);color:var(--forest)}
+  .glance b{margin-top:2px}
+  .points b{display:flex;align-items:center;gap:10px}
+  .points b .ic{color:var(--coral-ink);width:20px;height:20px}
+  .contact dt{display:flex;align-items:center;gap:8px;white-space:nowrap;hyphens:none}
+  .contact dt .ic{width:17px;height:17px;color:var(--coral-ink)}
+
+  /* Gut zu wissen: drei gleich gebaute Karten */
+  .parents .wrap{max-width:1140px}
+  .pcards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px}
+  .pcard .rows span{hyphens:none}
+  .pcard{min-width:0;display:flex;flex-direction:column;background:var(--forest-2);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:28px 28px 26px}
+  .pcard .ph{display:flex;align-items:center;gap:12px;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.16)}
+  .pcard .ph .ic{color:#E8B9A4}
+  .pcard h3{font-size:1.3rem}
+  .pcard .rows{margin:6px 0 0;flex:1}
+  .pcard .rows li{font-size:.98rem;gap:12px}
+  .pcard .rows li:last-child{border-bottom:0}
+  .more{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-weight:600;color:#fff;text-decoration:none}
+  .more:hover{color:#F1C7B3}
+  .more:hover .ic{transform:translateX(3px)}
+  .links{list-style:none;margin:8px 0 0;padding:0}
+  .links a{display:grid;grid-template-columns:22px 1fr 16px;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12);text-decoration:none;color:#DCE6D8;transition:color .3s ease}
+  .links li:last-child a{border-bottom:0}
+  .links .ic{color:#E8B9A4}
+  .links b{display:block;color:#fff;font-weight:600}
+  .links span{font-size:.94rem;line-height:1.45}
+  .links a:hover b{color:#F1C7B3}
+  .links a:hover .go{transform:translateX(3px)}
+  @media (max-width:900px){.pcards{grid-template-columns:1fr}}
 
   .draft{position:fixed;right:14px;bottom:14px;z-index:20;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:.82rem;color:var(--muted)}
 
@@ -204,6 +242,22 @@
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M3.5 6.5c3-1.4 5.8-1.4 8.5.6v12c-2.7-2-5.5-2-8.5-.6z"/><path d="M20.5 6.5c-3-1.4-5.8-1.4-8.5.6v12c2.7-2 5.5-2 8.5-.6z"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14z"/><path d="M5 19l7-7"/></symbol>
+  <symbol id="i-meal" viewBox="0 0 24 24"><path d="M6 3v8a3 3 0 0 0 6 0V3M9 3v18M17 3c-2 2-2 6 0 8v10"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9.5" r="2.4"/><path d="M3 19c.6-3.3 3-5 6-5s5.4 1.7 6 5"/><path d="M15.5 14.3c2.6-.3 4.9 1 5.5 3.7"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
 <header id="top">
   <div class="wrap bar">
     <a class="brand" href="#"><img src="assets/maskottchen.jpg" alt=""><span>VS Teesdorf<small>Volksschule</small></span></a>
@@ -233,9 +287,9 @@
   <div class="glance">
     <div class="wrap">
       <ul>
-        <li><a href="#eltern"><small>Unterrichtsbeginn</small><b>Mo–Fr, 8:10 Uhr</b></a></li>
-        <li><a href="#eltern"><small>Nächster freier Tag</small><b>08.12., Mariä Empfängnis</b></a></li>
-        <li><a href="tel:+43225381660"><small>Sekretariat</small><b>02253 / 81660</b></a></li>
+        <li><a href="#eltern"><svg class="ic"><use href="#i-clock"/></svg><small>Unterrichtsbeginn</small><b>Mo–Fr, 8:10 Uhr</b></a></li>
+        <li><a href="#eltern"><svg class="ic"><use href="#i-cal"/></svg><small>Nächster freier Tag</small><b>08.12., Mariä Empfängnis</b></a></li>
+        <li><a href="tel:+43225381660"><svg class="ic"><use href="#i-phone"/></svg><small>Sekretariat</small><b>02253 / 81660</b></a></li>
       </ul>
     </div>
   </div>
@@ -244,7 +298,7 @@
     <div class="wrap">
       <div class="head">
         <div><span class="over">Aus dem Schulleben</span><h2>Aktuelles</h2></div>
-        <a class="tlink" href="#">Alle Beiträge</a>
+        <a class="tlink" href="#">Alle Beiträge <svg class="ic sm"><use href="#i-arrow"/></svg></a>
       </div>
       <div class="news reveal">
         <a class="post" href="#"><span class="frame"><img src="assets/news-landwirtschaft.jpg" alt="Hühner auf einer Wiese"></span><time>November 2026 · 1. Klassen</time><h3>Ein Landwirtschaftstag in den 1. Klassen</h3><p>Bäuerinnen aus allen vier Gemeinden waren zu Besuch, mit Getreide, Melkversuch und einem echten Huhn.</p></a>
@@ -262,9 +316,9 @@
         <h2>Viele Teile, ein Ganzes</h2>
         <p class="lede">Unser Schulhaus liegt am Ortsrand von Teesdorf. Seit 1977 teilen sich vier Gemeinden ihre Volksschule, und jedes Kind bringt etwas mit, das sonst fehlen würde.</p>
         <ul class="points">
-          <li><b>Ganztags</b><span>Seit 2018/19 mit Mittagessen und gelenkter Lernzeit, gemeinsam mit der Volkshilfe.</span></li>
-          <li><b>Miteinander</b><span>Lesepartnerschaften: Ältere Klassen lesen mit den Jüngeren.</span></li>
-          <li><b>Draußen</b><span>Wandertage, Lehrausgänge und Projekttage, vom Bauernhof bis ins Planetarium.</span></li>
+          <li><b><svg class="ic"><use href="#i-sun"/></svg>Ganztags</b><span>Seit 2018/19 mit Mittagessen und gelenkter Lernzeit, gemeinsam mit der Volkshilfe.</span></li>
+          <li><b><svg class="ic"><use href="#i-book"/></svg>Miteinander</b><span>Lesepartnerschaften: Ältere Klassen lesen mit den Jüngeren.</span></li>
+          <li><b><svg class="ic"><use href="#i-leaf"/></svg>Draußen</b><span>Wandertage, Lehrausgänge und Projekttage, vom Bauernhof bis ins Planetarium.</span></li>
         </ul>
         <a class="tlink" href="#">Schulprofil, Team und Klassen</a>
       </div>
@@ -275,34 +329,37 @@
     <div class="wrap">
       <span class="over">Für Eltern</span>
       <h2>Gut zu wissen</h2>
-      <p class="lede">Termine, Zeiten und alles rund um den Schulalltag.</p>
-      <div class="cols reveal">
-        <div>
-          <h3>Nächste Termine</h3>
+      <p class="lede">Die wichtigsten Termine, Zeiten und Anlaufstellen auf einen Blick.</p>
+      <div class="pcards reveal">
+        <div class="pcard">
+          <div class="ph"><svg class="ic lg"><use href="#i-cal"/></svg><h3>Termine</h3></div>
           <ul class="rows">
             <li><span>Mariä Empfängnis</span><b>08.12.</b></li>
-            <li><span>Weihnachtsferien</span><b>24.12. – 06.01.</b></li>
-            <li><span>Semesterferien</span><b>01. – 07.02.</b></li>
-            <li><span>Osterferien</span><b>20. – 29.03.</b></li>
+            <li><span>Weihnachtsferien</span><b>24.12.–06.01.</b></li>
+            <li><span>Semesterferien</span><b>01.–07.02.</b></li>
+            <li><span>Osterferien</span><b>20.–29.03.</b></li>
           </ul>
-          <a class="tlink" href="#">Alle Termine 2026/27</a>
+          <a class="more" href="#">Alle Termine 2026/27 <svg class="ic sm"><use href="#i-arrow"/></svg></a>
         </div>
-        <div>
-          <h3>Unterrichtszeiten</h3>
+        <div class="pcard">
+          <div class="ph"><svg class="ic lg"><use href="#i-clock"/></svg><h3>Unterrichtszeiten</h3></div>
           <ul class="rows">
-            <li><span>1. Stunde</span><b>8:10 – 9:00</b></li>
-            <li><span>2. Stunde</span><b>9:05 – 9:55</b></li>
-            <li><span>3. Stunde</span><b>10:10 – 11:00</b></li>
-            <li><span>4. Stunde</span><b>11:05 – 11:55</b></li>
-            <li><span>5. Stunde</span><b>12:00 – 12:50</b></li>
+            <li><span>1. Stunde</span><b>8:10–9:00</b></li>
+            <li><span>2. Stunde</span><b>9:05–9:55</b></li>
+            <li><span>3. Stunde</span><b>10:10–11:00</b></li>
+            <li><span>4. Stunde</span><b>11:05–11:55</b></li>
+            <li><span>5. Stunde</span><b>12:00–12:50</b></li>
           </ul>
-          <a class="tlink" href="#">Stundentafel und 6./7. Stunde</a>
+          <a class="more" href="#">Stundentafel <svg class="ic sm"><use href="#i-arrow"/></svg></a>
         </div>
-      </div>
-      <div class="tiles reveal">
-        <a href="#"><h3>Nachmittagsbetreuung</h3><p>Mittagessen, Lernzeit und Anmeldung</p><span class="arr">→</span></a>
-        <a href="#"><h3>Team und Klassen</h3><p>Wer unterrichtet in welcher Klasse?</p><span class="arr">→</span></a>
-        <a href="#"><h3>Schuleinschreibung</h3><p>Ablauf für die Schulanfänger</p><span class="arr">→</span></a>
+        <div class="pcard">
+          <div class="ph"><svg class="ic lg"><use href="#i-info"/></svg><h3>Weitere Infos</h3></div>
+          <ul class="links">
+            <li><a href="#"><svg class="ic"><use href="#i-meal"/></svg><span><b>Nachmittagsbetreuung</b>Mittagessen, Lernzeit, Anmeldung</span><svg class="ic sm go"><use href="#i-arrow"/></svg></a></li>
+            <li><a href="#"><svg class="ic"><use href="#i-people"/></svg><span><b>Team und Klassen</b>Wer unterrichtet wo?</span><svg class="ic sm go"><use href="#i-arrow"/></svg></a></li>
+            <li><a href="#"><svg class="ic"><use href="#i-pen"/></svg><span><b>Schuleinschreibung</b>Ablauf für Schulanfänger</span><svg class="ic sm go"><use href="#i-arrow"/></svg></a></li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -313,10 +370,10 @@
         <span class="over">Kontakt</span>
         <h2>So erreichen Sie uns</h2>
         <dl>
-          <dt>Adresse</dt><dd>Alfred-Schedewy-Straße 10<br>2524 Teesdorf</dd>
-          <dt>Telefon</dt><dd><a class="tlink" href="tel:+43225381660">02253 / 81660</a></dd>
-          <dt>E-Mail</dt><dd><a class="tlink" href="mailto:vs.teesdorf@noeschule.at">vs.teesdorf@noeschule.at</a></dd>
-          <dt>Sekretariat</dt><dd>[Öffnungszeiten folgen]</dd>
+          <dt><svg class="ic"><use href="#i-pin"/></svg>Adresse</dt><dd>Alfred-Schedewy-Straße 10<br>2524 Teesdorf</dd>
+          <dt><svg class="ic"><use href="#i-phone"/></svg>Telefon</dt><dd><a class="tlink" href="tel:+43225381660">02253 / 81660</a></dd>
+          <dt><svg class="ic"><use href="#i-mail"/></svg>E-Mail</dt><dd><a class="tlink" href="mailto:vs.teesdorf@noeschule.at">vs.teesdorf@noeschule.at</a></dd>
+          <dt><svg class="ic"><use href="#i-clock"/></svg>Sekretariat</dt><dd>[Öffnungszeiten folgen]</dd>
         </dl>
       </div>
       <div class="card">
