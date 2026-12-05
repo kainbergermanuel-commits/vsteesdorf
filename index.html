@@ -6,201 +6,195 @@
 <meta name="robots" content="noindex">
 <title>Volksschule Teesdorf – Entwurf</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Kalam:wght@400&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --cream:#F8F5EC; --cream-2:#F1ECDF; --white:#fff;
-    --sage-100:#E2EBD8; --sage-200:#C9DABD; --sage:#8DB68C;
-    --green:#2E5B45; --forest:#3B5A44; --ink:#2A3A30; --muted:#566258;
-    --coral:#D9805F; --coral-soft:#F6DED2; --coral-ink:#A3472B;
-    --display:"Marcellus", Georgia, serif; --sans:"Figtree", system-ui, sans-serif; --hand:"Kalam", cursive;
+    --cream:#F7F4EC; --sand:#EFEAE0; --white:#fff; --line:#DDD6C8;
+    --forest:#1F3D2E; --forest-2:#2A4C3A; --green:#2E5B45; --sage:#A9C3A4;
+    --ink:#24312A; --muted:#5A645D; --coral:#C9714F; --coral-ink:#A0462A;
+    --serif:"Newsreader", Georgia, serif; --sans:"Hanken Grotesk", system-ui, sans-serif;
+    --ease:cubic-bezier(.2,.7,.2,1);
   }
   *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
   html,body{overflow-x:clip}
-  body{margin:0;background:var(--cream);color:var(--ink);font:400 17px/1.7 var(--sans);hyphens:auto;-webkit-hyphens:auto}
+  body{margin:0;background:var(--cream);color:var(--ink);font:400 17px/1.7 var(--sans);hyphens:auto;-webkit-hyphens:auto;-webkit-font-smoothing:antialiased}
   a{color:inherit}
   img{display:block;max-width:100%}
   p{margin:0}
-  h1,h2,h3{font-family:var(--display);font-weight:400;color:var(--green);margin:0;line-height:1.15;hyphens:manual;-webkit-hyphens:manual}
-  .wrap{max-width:960px;margin:0 auto;padding:0 24px}
-  .hand{font:400 1.5rem/1.3 var(--hand);color:var(--coral-ink)}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:1.15;letter-spacing:-.01em;hyphens:manual;-webkit-hyphens:manual;text-wrap:balance}
+  h2{font-size:clamp(2rem,3.6vw,2.7rem);color:var(--forest)}
+  h3{font-size:1.35rem;color:var(--forest)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 28px}
+  .over{display:block;font:600 .84rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--coral-ink);margin-bottom:14px}
+  .lede{color:var(--muted);max-width:34em;margin-top:16px}
+  section{padding:110px 0}
 
-  .title{display:flex;align-items:center;justify-content:center;gap:14px;font:400 1.2rem var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--green);text-align:center}
-  .title::before,.title::after{content:"";width:22px;height:1px;background:currentColor}
-  .title.left{justify-content:flex-start}
+  /* Knöpfe und Textlinks */
+  .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:13px 26px;border-radius:999px;background:var(--forest);color:#fff;font:500 .98rem var(--sans);letter-spacing:.01em;text-decoration:none;border:1px solid var(--forest);transition:background .35s ease,color .35s ease,border-color .35s ease,transform .35s var(--ease),box-shadow .35s ease}
+  .btn:hover{background:var(--green);border-color:var(--green);transform:translateY(-2px);box-shadow:0 12px 24px -16px rgba(31,61,46,.9)}
+  .btn .arr{display:inline-block;transition:transform .35s var(--ease)}
+  .btn:hover .arr{transform:translateX(4px)}
+  .btn.ghost{background:transparent;color:var(--forest)}
+  .btn.ghost:hover{background:var(--forest);color:#fff}
+  .tlink{font-weight:600;color:var(--forest);text-decoration:none;background:linear-gradient(var(--coral),var(--coral)) left bottom/0 1px no-repeat;padding-bottom:3px;transition:background-size .45s var(--ease),color .3s ease}
+  .tlink:hover{background-size:100% 1px;color:var(--coral-ink)}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
 
-  /* Kopfleiste: über dem Foto hell und durchsichtig, beim Scrollen cremefarben */
-  header{position:fixed;top:0;left:0;right:0;z-index:30;transition:background .4s ease,box-shadow .4s ease,padding .4s ease}
+  /* Kopfleiste */
+  header{position:fixed;top:0;left:0;right:0;z-index:30;transition:background .4s ease,box-shadow .4s ease}
   header .bar{display:flex;justify-content:space-between;align-items:center;padding:22px 0;transition:padding .4s ease}
-  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:400 1.05rem var(--display);letter-spacing:.14em;text-transform:uppercase;color:#fff;transition:color .4s ease}
-  .brand img{width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:50% 48%;background:#FAF8F2;box-shadow:0 0 0 2px rgba(255,255,255,.5)}
-  nav ul{display:flex;align-items:center;gap:30px;list-style:none;margin:0;padding:0}
-  nav a{position:relative;text-decoration:none;font-weight:600;font-size:.95rem;letter-spacing:.02em;color:rgba(255,255,255,.92);padding:6px 0;transition:color .3s ease}
-  nav a::after{content:"";position:absolute;left:50%;right:50%;bottom:0;height:1.5px;background:var(--coral);transition:left .35s cubic-bezier(.2,.7,.2,1),right .35s cubic-bezier(.2,.7,.2,1)}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;transition:color .4s ease}
+  .brand img{width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:50% 48%;background:#FAF8F2;box-shadow:0 0 0 2px rgba(255,255,255,.45)}
+  .brand span{font:500 1.15rem/1.1 var(--serif)}
+  .brand small{display:block;font:500 .74rem var(--sans);letter-spacing:.18em;text-transform:uppercase;opacity:.75}
+  nav ul{display:flex;align-items:center;gap:32px;list-style:none;margin:0;padding:0}
+  nav a{position:relative;text-decoration:none;font-weight:500;font-size:.95rem;color:rgba(255,255,255,.9);padding:6px 0;transition:color .3s ease}
+  nav a::after{content:"";position:absolute;left:50%;right:50%;bottom:0;height:1px;background:var(--coral);transition:left .35s var(--ease),right .35s var(--ease)}
   nav a:hover{color:#fff}
   nav a:hover::after{left:0;right:0}
-  nav a.pill{padding:8px 20px;border:1.5px solid rgba(255,255,255,.6);border-radius:999px;transition:background .3s ease,color .3s ease,border-color .3s ease}
+  nav a.pill{padding:8px 20px;border:1px solid rgba(255,255,255,.55);border-radius:999px;transition:background .3s ease,color .3s ease,border-color .3s ease}
   nav a.pill::after{display:none}
-  nav a.pill:hover{background:#fff;color:var(--green);border-color:#fff}
-  header.solid{background:rgba(248,245,236,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(42,58,48,.08)}
+  nav a.pill:hover{background:#fff;color:var(--forest);border-color:#fff}
+  header.solid{background:rgba(247,244,236,.93);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(36,49,42,.08)}
   header.solid .bar{padding:12px 0}
-  header.solid .brand{color:var(--green)}
-  header.solid .brand img{box-shadow:0 0 0 1.5px var(--sage-200)}
+  header.solid .brand{color:var(--forest)}
+  header.solid .brand img{box-shadow:0 0 0 1px var(--line)}
   header.solid nav a{color:var(--ink)}
-  header.solid nav a:hover{color:var(--green)}
-  header.solid nav a.pill{border-color:var(--green);color:var(--green)}
-  header.solid nav a.pill:hover{background:var(--green);color:#fff}
+  header.solid nav a:hover{color:var(--forest)}
+  header.solid nav a.pill{border-color:var(--forest);color:var(--forest)}
+  header.solid nav a.pill:hover{background:var(--forest);color:#fff}
   .menu-btn{display:none}
 
-  /* Hero B: Vollbild-Foto mit grünem Verlauf */
-  .hero{position:relative;min-height:min(88vh,760px);display:flex;align-items:center;color:#fff;overflow:hidden;background:var(--forest)}
-  .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%}
-  .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(30,60,45,.94) 0%,rgba(30,60,45,.8) 36%,rgba(30,60,45,.25) 68%,rgba(30,60,45,.05) 100%),linear-gradient(180deg,rgba(30,60,45,.55) 0%,transparent 22%)}
+  /* Hero */
+  .hero{position:relative;min-height:min(90vh,780px);display:flex;align-items:center;color:#fff;overflow:hidden;background:var(--forest)}
+  .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%;animation:settle 1.8s var(--ease) both}
+  .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(31,61,46,.95) 0%,rgba(31,61,46,.82) 36%,rgba(31,61,46,.28) 68%,rgba(31,61,46,.06) 100%),linear-gradient(180deg,rgba(31,61,46,.55) 0%,transparent 22%)}
   .hero .wrap{position:relative;z-index:2;width:100%}
-  .hero .text{max-width:540px;padding:120px 0 80px}
-  .hero .kicker{font:400 1rem var(--display);letter-spacing:.34em;text-transform:uppercase;color:#DCE9D6}
-  .hero h1{font-size:clamp(3rem,7vw,5.4rem);letter-spacing:.05em;text-transform:uppercase;line-height:1;margin:10px 0 22px;color:#fff}
-  .hero .hand{font-size:1.75rem;line-height:1.25;display:block;color:#F4C3AE}
-  .hero .sub{margin-top:8px;color:#E0EADC}
-  .hero .btn{background:var(--cream);color:var(--green);border-color:var(--cream)}
+  .hero .text{max-width:540px;padding:130px 0 120px}
+  .hero .over{color:#E8B9A4}
+  .hero h1{font-size:clamp(3.2rem,7vw,5.4rem);line-height:1;color:#fff}
+  .hero h1 i{display:block;font-size:.5em;line-height:1.3;color:#DCE7D7;margin-top:14px}
+  .hero .sub{margin-top:22px;color:#E3ECDF;font-size:1.08rem;max-width:30em}
+  .hero .btn{background:var(--cream);color:var(--forest);border-color:var(--cream)}
   .hero .btn:hover{background:#fff;border-color:#fff}
-  .hero .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
-  .hero .btn.ghost:hover{background:#fff;color:var(--green);border-color:#fff}
-  .hero .scroll{position:absolute;z-index:2;left:50%;bottom:26px;width:22px;height:36px;margin-left:-11px;border:1.5px solid rgba(255,255,255,.6);border-radius:12px}
-  .hero .scroll::after{content:"";position:absolute;left:50%;top:8px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:#fff;animation:scrolly 2s ease-in-out infinite}
-  @keyframes scrolly{0%{opacity:0;transform:translateY(-2px)}40%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
+  .hero .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+  .hero .btn.ghost:hover{background:#fff;color:var(--forest);border-color:#fff}
+  .hero .text>*{animation:rise .9s var(--ease) both}
+  .hero .text>*:nth-child(2){animation-delay:.1s}.hero .text>*:nth-child(3){animation-delay:.2s}.hero .text>*:nth-child(4){animation-delay:.3s}
 
-  section{padding:80px 0}
+  /* Auf einen Blick: Karte überlappt den Hero */
+  .glance{position:relative;z-index:5;margin-top:-64px}
+  .glance ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);background:var(--white);border-radius:18px;box-shadow:0 30px 60px -40px rgba(31,61,46,.55)}
+  .glance li{min-width:0;padding:26px 30px}
+  .glance li+li{border-left:1px solid var(--line)}
+  .glance small{display:block;font:600 .82rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .glance b{display:block;font:400 1.4rem/1.3 var(--serif);color:var(--forest);margin-top:6px}
+  .glance a{text-decoration:none}
+  .glance a:hover b{color:var(--coral-ink)}
 
-  .news{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:44px}
+  /* Aktuelles */
+  .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:48px}
+  .news{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
   .news>*{min-width:0}
-  .post{text-decoration:none;text-align:center}
-  .post h3{font-size:1.02rem;letter-spacing:.1em;text-transform:uppercase}
-  .post small{display:block;color:var(--muted);font-size:.88rem;margin:2px 0 16px}
-  .post .frame{display:block;overflow:hidden;border-radius:16px;box-shadow:0 18px 30px -22px rgba(42,58,48,.7);transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s ease}
-  .post:nth-child(2) .frame{border-radius:120px 120px 16px 16px}
-  .post img{aspect-ratio:4/3;width:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
-  .post:hover .frame{transform:translateY(-5px);box-shadow:0 26px 38px -24px rgba(42,58,48,.75)}
-  .post:hover img{transform:scale(1.05)}
+  .post{text-decoration:none;display:flex;flex-direction:column}
+  .post .frame{overflow:hidden;border-radius:14px;aspect-ratio:4/3}
+  .post img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+  .post:hover img{transform:scale(1.045)}
+  .post time{display:block;margin:20px 0 8px;font:600 .82rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--coral-ink)}
   .post h3{transition:color .3s ease}
-  .post:hover h3{color:var(--coral-ink)}
-  .post p{margin-top:14px;color:var(--muted);font-size:.96rem}
-  .all{text-align:center;margin-top:34px}
-  .all a{font-weight:700;color:var(--coral-ink);text-decoration:none;background:linear-gradient(currentColor,currentColor) left bottom/0 1.5px no-repeat;padding-bottom:2px;transition:background-size .4s cubic-bezier(.2,.7,.2,1)}
-  .all a:hover{background-size:100% 1.5px}
+  .post:hover h3{color:var(--green)}
+  .post p{margin-top:10px;color:var(--muted);font-size:1rem}
 
-  .band{position:relative;max-width:1000px;margin:20px auto 0;padding:0 24px}
-  .band .shape{background:var(--forest);color:#E6EEE2;border-radius:140px 60px 140px 80px / 100px 70px 120px 90px;padding:30px 40px 34px}
-  .band .label{text-align:center;font:600 .78rem var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#CFE0C9;margin-bottom:20px}
-  .band .cols{display:grid;grid-template-columns:repeat(3,1fr)}
-  .band .cols>*{min-width:0;display:grid;grid-template-columns:62px 1fr;gap:16px;align-items:center;padding:0 22px}
-  .band .cols>*+*{border-left:1px solid rgba(255,255,255,.2)}
-  .band .ic{width:62px;height:62px;border-radius:50%;background:var(--cream);display:grid;place-items:center}
-  .band .ic svg{width:30px;height:30px}
-  .band b{display:block;color:#fff;font-weight:700}
-  .band p{font-size:.92rem;line-height:1.5;color:#D3E2CE}
-  .band .deco{position:absolute;right:-20px;top:50%;width:150px;transform:translateY(-50%) rotate(8deg);border-radius:50%;aspect-ratio:1;object-fit:cover;object-position:50% 55%;border:6px solid var(--cream)}
+  /* Unsere Schule */
+  .school{background:var(--sand)}
+  .split{display:grid;grid-template-columns:.9fr 1.1fr;gap:72px;align-items:center}
+  .split>*{min-width:0}
+  .split .pic{border-radius:18px;overflow:hidden;aspect-ratio:5/6}
+  .split .pic img{width:100%;height:100%;object-fit:cover}
+  .points{list-style:none;margin:34px 0 0;padding:0}
+  .points li{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:18px 0;border-top:1px solid var(--line)}
+  .points li:last-child{border-bottom:1px solid var(--line)}
+  .points b{font:400 1.1rem var(--serif);color:var(--forest)}
+  .points span{color:var(--muted);font-size:1rem}
+  .split .tlink{display:inline-block;margin-top:30px}
 
-  .two{display:grid;grid-template-columns:.85fr 1.6fr}
-  .two>*{min-width:0}
-  .two>*:first-child{padding-right:36px;border-right:1px solid #DCD6C6}
-  .two>*:last-child{padding-left:36px}
-  .offer{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:20px}
-  .offer a{display:grid;grid-template-columns:46px 1fr;gap:14px;align-items:center;text-decoration:none}
-  .offer .ic{width:46px;height:46px;border-radius:50%;background:var(--coral-ink);display:grid;place-items:center}
-  .offer .ic svg{width:22px;height:22px}
-  .offer b{display:block;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
-  .offer span span{display:block;font-size:.9rem;line-height:1.45;color:var(--muted)}
-  .offer .ic{transition:transform .45s cubic-bezier(.2,.7,.2,1),background .3s ease}
-  .offer b{transition:color .3s ease}
-  .offer a:hover .ic{transform:rotate(-12deg) scale(1.06);background:var(--green)}
-  .offer a:hover b{color:var(--coral-ink)}
-  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:28px;text-align:center}
-  .steps>*{min-width:0}
-  .blob{width:76px;height:76px;margin:0 auto 12px;background:var(--cream-2);border-radius:52% 48% 55% 45% / 48% 55% 45% 52%;display:grid;place-items:center}
-  .steps>*:nth-child(even) .blob{background:var(--sage-100);border-radius:45% 55% 48% 52% / 55% 45% 52% 48%}
-  .blob svg{width:30px;height:30px}
-  .blob{transition:border-radius .8s ease,transform .5s cubic-bezier(.2,.7,.2,1)}
-  .steps>*:hover .blob{border-radius:40% 60% 45% 55% / 60% 40% 55% 45%;transform:translateY(-4px)}
-  .steps .no{font-size:.82rem;color:var(--muted)}
-  .steps b{display:block;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;margin:2px 0 6px}
-  .steps p{font-size:.86rem;line-height:1.45;color:var(--muted)}
-  .note{display:flex;align-items:center;justify-content:flex-end;gap:16px;margin-top:34px}
-  .note .hand{font-size:1.45rem;text-align:right;transform:rotate(-3deg)}
-  .note img{width:96px;border-radius:50%;aspect-ratio:1;object-fit:cover;object-position:50% 55%}
+  /* Für Eltern: dunkel wie der Hero */
+  .parents{background:var(--forest);color:#DCE6D8}
+  .parents h2,.parents h3{color:#fff}
+  .parents .over{color:#E8B9A4}
+  .parents .lede{color:#B9CAB4}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:52px}
+  .cols>*{min-width:0}
+  .rows{list-style:none;margin:18px 0 0;padding:0}
+  .rows li{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.14);font-variant-numeric:tabular-nums}
+  .rows b{font-weight:500;color:#fff;white-space:nowrap}
+  .parents .tlink{display:inline-block;margin-top:20px;color:#fff}
+  .parents .tlink:hover{color:#F1C7B3}
+  .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:64px}
+  .tiles a{min-width:0;display:block;text-decoration:none;padding:24px 26px;border:1px solid rgba(255,255,255,.16);border-radius:16px;transition:background .35s ease,border-color .35s ease,transform .35s var(--ease)}
+  .tiles a:hover{background:var(--forest-2);border-color:rgba(255,255,255,.3);transform:translateY(-3px)}
+  .tiles h3{font-size:1.2rem}
+  .tiles p{margin-top:6px;font-size:.98rem;color:#B9CAB4}
+  .tiles .arr{display:inline-block;margin-top:14px;color:#E8B9A4;transition:transform .35s var(--ease)}
+  .tiles a:hover .arr{transform:translateX(4px)}
 
-  .end{display:grid;grid-template-columns:1fr 1.1fr 1fr;align-items:stretch;margin-top:40px;min-height:300px}
-  .end>*{min-width:0}
-  .end .cta{background:var(--green);color:#E6EEE2;border-radius:0 180px 0 0;padding:56px 40px}
-  .end .cta h2{color:#fff;font-size:1.25rem;letter-spacing:.14em;text-transform:uppercase;line-height:1.5}
-  .end .cta p{margin-top:14px;color:#CFE0C9}
-  .end .info{display:flex;align-items:center;padding:40px 36px}
-  .end ul{list-style:none;margin:0;padding:0;display:grid;gap:16px}
-  .end li{display:flex;gap:14px;align-items:center;font-size:.98rem}
-  .end li svg{width:22px;height:22px;flex:none}
-  .end .scene{border-radius:200px 0 0 0;overflow:hidden}
-  .end .scene img{width:100%;height:100%;object-fit:cover;object-position:75% 75%}
-  .legal{background:var(--ink);color:#B9C6B6;font-size:.88rem;padding:16px 0}
-  .legal .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-  .legal a{color:#E2EADF;margin-left:16px}
-  .credit{font-size:.8rem}
+  /* Kontakt */
+  .contact .split{grid-template-columns:1.1fr .9fr;align-items:start}
+  .contact dl{margin:34px 0 0;display:grid;grid-template-columns:130px 1fr;row-gap:14px;column-gap:20px}
+  .contact dt{font:600 .82rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding-top:4px}
+  .contact dd{margin:0}
+  .contact .card{background:var(--white);border-radius:18px;padding:34px;display:flex;gap:20px;align-items:center;box-shadow:0 24px 50px -40px rgba(31,61,46,.5)}
+  .contact .card img{width:84px;height:84px;flex:none;border-radius:50%;object-fit:cover;object-position:50% 50%;background:#FAF8F2}
+  .contact .card p{color:var(--muted);font-size:1rem}
+  .contact .card b{display:block;font:400 1.2rem var(--serif);color:var(--forest);margin-bottom:4px}
 
+  footer{background:var(--forest);color:#B9CAB4;font-size:.92rem;padding:26px 0}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer a{color:#fff;text-decoration:none;margin-left:20px}
+  footer a:hover{text-decoration:underline}
 
-  /* Knöpfe */
-  .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-  .btn{display:inline-flex;align-items:center;gap:10px;padding:13px 26px;border-radius:999px;background:var(--green);color:#fff;font-weight:600;font-size:.98rem;letter-spacing:.02em;text-decoration:none;border:1.5px solid var(--green);transition:background .35s ease,color .35s ease,box-shadow .35s ease,transform .35s cubic-bezier(.2,.7,.2,1)}
-  .btn:hover{background:var(--ink);border-color:var(--ink);box-shadow:0 12px 24px -14px rgba(42,58,48,.8);transform:translateY(-2px)}
-  .btn .arr{display:inline-block;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
-  .btn:hover .arr{transform:translateX(4px)}
-  .btn.ghost{background:transparent;color:var(--green)}
-  .btn.ghost:hover{background:var(--green);color:#fff;border-color:var(--green)}
-  .btn:focus-visible,nav a:focus-visible,.post:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
+  .draft{position:fixed;right:14px;bottom:14px;z-index:20;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:.82rem;color:var(--muted)}
 
-  /* Stempel schwebt leicht */
-
-  /* Einblenden beim Scrollen */
-  .reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+  /* Bewegung */
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .9s ease,transform .9s var(--ease)}
   .reveal.in{opacity:1;transform:none}
-  .hero .text>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
-  .hero .text>*:nth-child(2){animation-delay:.08s}.hero .text>*:nth-child(3){animation-delay:.16s}.hero .text>*:nth-child(4){animation-delay:.26s}.hero .text>*:nth-child(5){animation-delay:.34s}.hero .text>*:nth-child(6){animation-delay:.42s}.hero .text>*:nth-child(7){animation-delay:.5s}
-  .hero>img{animation:settle 1.6s cubic-bezier(.2,.7,.2,1) both}
   @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
   @keyframes settle{from{transform:scale(1.06)}to{transform:scale(1)}}
-  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
-
-  .draft{position:fixed;right:14px;bottom:14px;z-index:20;background:var(--white);border:1px solid #DCD6C6;border-radius:12px;padding:8px 12px;font-size:.82rem;color:var(--muted)}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
 
   @media (max-width:900px){
-    .steps{grid-template-columns:repeat(3,1fr);row-gap:26px}
-    .two{grid-template-columns:1fr}
-    .two>*:first-child{padding:0 0 40px;border-right:0;border-bottom:1px solid #DCD6C6}
-    .two>*:last-child{padding:40px 0 0}
-    .band .cols{grid-template-columns:1fr;gap:20px}
-    .band .cols>*+*{border-left:0}
-    .band .deco{display:none}
-    .end{grid-template-columns:1fr}
-    .end .scene{height:240px}
+    .news{grid-template-columns:1fr 1fr}
+    .split,.contact .split,.cols{grid-template-columns:1fr;gap:44px}
+    .split .pic{aspect-ratio:4/3}
+    .tiles{grid-template-columns:1fr}
   }
   @media (max-width:760px){
-    nav{position:fixed;inset:0;z-index:-1;background:var(--forest);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .35s ease}
+    nav{position:fixed;inset:0;z-index:-1;background:var(--forest);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;pointer-events:none}
+    header.ready nav{transition:opacity .35s ease,visibility .35s}
+    nav.open{visibility:visible}
     nav.open{opacity:1;pointer-events:auto}
     nav ul{flex-direction:column;gap:26px;text-align:center}
-    nav a,header.solid nav a{color:#fff;font:400 1.6rem var(--display);letter-spacing:.06em}
-    nav a.pill,header.solid nav a.pill{border-color:rgba(255,255,255,.6);color:#fff;font-size:1.2rem}
-    .menu-btn{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;border:1.5px solid rgba(255,255,255,.6);background:transparent;border-radius:999px;padding:8px 16px;font:600 .95rem var(--sans);color:#fff;cursor:pointer;transition:all .3s ease}
-    header.solid .menu-btn{border-color:var(--green);color:var(--green)}
-    header.menu-open .menu-btn{border-color:#fff;color:#fff}
-    header.menu-open .brand{color:#fff}
-    .hero{min-height:640px;align-items:flex-end}
+    nav a,header.solid nav a{color:#fff;font:400 1.7rem var(--serif)}
+    nav a.pill,header.solid nav a.pill{border-color:rgba(255,255,255,.55);color:#fff;font-size:1.25rem}
+    .menu-btn{display:inline-flex;white-space:nowrap;border:1px solid rgba(255,255,255,.55);background:transparent;border-radius:999px;padding:8px 16px;font:500 .95rem var(--sans);color:#fff;cursor:pointer}
+    header.solid .menu-btn{border-color:var(--forest);color:var(--forest)}
+    header.menu-open .menu-btn,header.menu-open .brand{color:#fff;border-color:#fff}
+    .brand small{display:none}
+    .hero{min-height:660px;align-items:flex-end}
     .hero>img{object-position:70% 50%}
-    .hero::before{background:linear-gradient(0deg,rgba(30,60,45,.95) 0%,rgba(30,60,45,.75) 48%,rgba(30,60,45,.2) 80%),linear-gradient(180deg,rgba(30,60,45,.6) 0%,transparent 25%)}
-    .hero .text{padding:120px 0 70px}
-    .hero .scroll{display:none}
+    .hero::before{background:linear-gradient(0deg,rgba(31,61,46,.96) 0%,rgba(31,61,46,.78) 50%,rgba(31,61,46,.2) 82%),linear-gradient(180deg,rgba(31,61,46,.6) 0%,transparent 25%)}
+    .hero .text{padding:120px 0 110px}
+    .glance ul{grid-template-columns:1fr}
+    .glance li{padding:18px 22px}
+    .glance li+li{border-left:0;border-top:1px solid var(--line)}
+    section{padding:76px 0}
     .news{grid-template-columns:1fr}
-    .band .shape{border-radius:60px 30px 60px 40px;padding:30px 24px}
-    .band .cols>*{padding:0}
-    .steps{grid-template-columns:repeat(2,1fr)}
-    .end .cta{border-radius:0 90px 0 0}
+    .points li{grid-template-columns:1fr;gap:4px}
+    .contact dl{grid-template-columns:1fr;row-gap:2px}
+    .contact dd{margin-bottom:12px}
+    footer a{margin:0 16px 0 0}
   }
 </style>
 </head>
@@ -208,7 +202,7 @@
 
 <header id="top">
   <div class="wrap bar">
-    <a class="brand" href="#"><img src="assets/maskottchen.jpg" alt="">VS Teesdorf</a>
+    <a class="brand" href="#"><img src="assets/maskottchen.jpg" alt=""><span>VS Teesdorf<small>Volksschule</small></span></a>
     <button class="menu-btn" aria-expanded="false" aria-controls="menu">☰ Menü</button>
     <nav id="menu"><ul>
       <li><a href="#aktuelles">Aktuelles</a></li>
@@ -224,89 +218,125 @@
     <img src="assets/header-foto.jpg" alt="Hände mit Büchern, Heften und Stiften auf einem Holztisch">
     <div class="wrap">
       <div class="text">
-        <div class="kicker">Volksschule</div>
-        <h1>Teesdorf</h1>
-        <span class="hand">Die Freude am Lernen stärken</span>
-        <p class="sub">Rund 260 Kinder aus Teesdorf, Tattendorf, Günselsdorf und Blumau-Neurißhof.</p>
+        <span class="over">Volksschule Teesdorf</span>
+        <h1>Gemeinsam lernen.<i>Die Freude am Lernen stärken.</i></h1>
+        <p class="sub">Rund 260 Kinder aus Teesdorf, Tattendorf, Günselsdorf und Blumau-Neurißhof lernen bei uns, in der Vorschulklasse und in zwölf Klassen.</p>
         <div class="actions"><a class="btn" href="#aktuelles">Aktuelles lesen <span class="arr">→</span></a><a class="btn ghost" href="#schule">Schule kennenlernen</a></div>
       </div>
     </div>
-    <span class="scroll" aria-hidden="true"></span>
   </div>
 
-<section id="aktuelles">
+  <div class="glance">
     <div class="wrap">
-      <h2 class="title">Aktuelles</h2>
-      <div class="reveal news">
-        <a class="post" href="#"><h3>Landwirtschaftstag</h3><small>1. Klassen · November 2026</small><span class="frame"><img src="assets/news-landwirtschaft.jpg" alt="Hühner auf einer Wiese"></span><p>Bäuerinnen zu Besuch: Getreide, Melkversuch und ein echtes Huhn.</p></a>
-        <a class="post" href="#"><h3>Herbstfest</h3><small>1. Klassen · 12. November 2026</small><span class="frame"><img src="assets/news-herbst.jpg" alt="Herbstwald im Gegenlicht"></span><p>Lieder und Theater in der Aula, danach der Laternenumzug.</p></a>
-        <a class="post" href="#"><h3>Schatzsuche</h3><small>3b · Oktober 2026</small><span class="frame"><img src="assets/news-kompass.jpg" alt="Kompass"></span><p>Mit dem Kompass die Himmelsrichtungen entdecken.</p></a>
-      </div>
-      <div class="all"><a href="#">Alle Beiträge ansehen</a></div>
-    </div>
-  </section>
-
-  <div class="band" id="schule">
-    <div class="reveal shape">
-      <div class="label">Was unsere Schule ausmacht</div>
-      <div class="cols">
-        <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2E5B45" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span><b>Ganztagsschule</b><p>Mittagessen und gelenkte Lernzeit, mit der Volkshilfe.</p></span></div>
-        <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#A3472B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 6.5c3-1.4 5.8-1.4 8.5.6v12c-2.7-2-5.5-2-8.5-.6z"/><path d="M20.5 6.5c-3-1.4-5.8-1.4-8.5.6v12c2.7-2 5.5-2 8.5-.6z"/></svg></span><span><b>Lesepartnerschaften</b><p>Große Kinder lesen mit den Kleinen.</p></span></div>
-        <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2E5B45" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V11"/><path d="M12 11c-4 0-6-2.5-6-6 4 0 6 2.5 6 6z"/><path d="M12 14c3.5 0 5.5-2 5.5-5.5-3.5 0-5.5 2-5.5 5.5z"/></svg></span><span><b>Lernen draußen</b><p>Vom Bauernhof bis ins Planetarium.</p></span></div>
-      </div>
-    </div>
-    <img class="deco" src="assets/maskottchen.jpg" alt="">
-  </div>
-
-  <section id="eltern">
-    <div class="reveal wrap two">
-      <div>
-        <h2 class="title left">Für Eltern</h2>
-        <ul class="offer">
-          <li><a href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span><b>Termine</b><span>Ferien und schulfreie Tage 2026/27</span></span></a></li>
-          <li><a href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span><b>Unterrichtszeiten</b><span>Stunden, Pausen, Stundentafel</span></span></a></li>
-          <li><a href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v8a3 3 0 0 0 6 0V3M9 3v18M17 3c-2 2-2 6 0 8v10"/></svg></span><span><b>Nachmittag</b><span>Mittagessen und Lernzeit</span></span></a></li>
-          <li><a href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9.5" r="2.4"/><path d="M3 19c.6-3.3 3-5 6-5s5.4 1.7 6 5"/><path d="M15.5 14.3c2.6-.3 4.9 1 5.5 3.7"/></svg></span><span><b>Team &amp; Klassen</b><span>Wer unterrichtet wo?</span></span></a></li>
-        </ul>
-      </div>
-      <div>
-        <h2 class="title left">Unser Schultag</h2>
-        <div class="steps">
-          <div><div class="blob"><svg viewBox="0 0 24 24" fill="none" stroke="#2E5B45" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10l8-6 8 6v10"/><path d="M10 20v-6h4v6"/></svg></div><span class="no">01</span><b>Ankommen</b><p>Unterricht ab 8:10 Uhr</p></div>
-          <div><div class="blob"><svg viewBox="0 0 24 24" fill="none" stroke="#A3472B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19l4-1 11-11-3-3L5 15z"/><path d="M14 6l3 3"/></svg></div><span class="no">02</span><b>Lernen</b><p>Deutsch, Mathe, Sachunterricht</p></div>
-          <div><div class="blob"><svg viewBox="0 0 24 24" fill="none" stroke="#2E5B45" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></svg></div><span class="no">03</span><b>Pause</b><p>Bewegen und Jause</p></div>
-          <div><div class="blob"><svg viewBox="0 0 24 24" fill="none" stroke="#A3472B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v8a3 3 0 0 0 6 0V3M9 3v18M17 3c-2 2-2 6 0 8v10"/></svg></div><span class="no">04</span><b>Mittag</b><p>Gemeinsam essen</p></div>
-          <div><div class="blob"><svg viewBox="0 0 24 24" fill="none" stroke="#2E5B45" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 6.5c3-1.4 5.8-1.4 8.5.6v12c-2.7-2-5.5-2-8.5-.6z"/><path d="M20.5 6.5c-3-1.4-5.8-1.4-8.5.6v12c2.7-2 5.5-2 8.5-.6z"/></svg></div><span class="no">05</span><b>Lernzeit</b><p>Aufgaben mit Begleitung</p></div>
-        </div>
-        <div class="note"><span class="hand">Jedes Kind ist<br>ein Teil vom Ganzen.</span><img src="assets/maskottchen.jpg" alt=""></div>
-      </div>
-    </div>
-  </section>
-
-  <div class="reveal end" id="kontakt">
-    <div class="cta"><h2>Schauen Sie<br>bei uns vorbei</h2><p>Fragen? Das Sekretariat hilft gerne weiter.</p></div>
-    <div class="info">
       <ul>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="#2E5B45" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg><a href="mailto:vs.teesdorf@noeschule.at">vs.teesdorf@noeschule.at</a></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="#2E5B45" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><a href="tel:+43225381660">02253 / 81660</a></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="#2E5B45" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Alfred-Schedewy-Straße 10, 2524 Teesdorf</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="#2E5B45" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Sekretariat: [Zeiten folgen]</li>
+        <li><a href="#eltern"><small>Unterrichtsbeginn</small><b>Mo–Fr, 8:10 Uhr</b></a></li>
+        <li><a href="#eltern"><small>Nächster freier Tag</small><b>08.12., Mariä Empfängnis</b></a></li>
+        <li><a href="tel:+43225381660"><small>Sekretariat</small><b>02253 / 81660</b></a></li>
       </ul>
     </div>
-    <div class="scene"><img src="assets/hero.jpg" alt="Aquarell: Felder, Weingärten und ein Dorf mit Kirchturm"></div>
   </div>
+
+  <section id="aktuelles">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="over">Aus dem Schulleben</span><h2>Aktuelles</h2></div>
+        <a class="tlink" href="#">Alle Beiträge</a>
+      </div>
+      <div class="news reveal">
+        <a class="post" href="#"><span class="frame"><img src="assets/news-landwirtschaft.jpg" alt="Hühner auf einer Wiese"></span><time>November 2026 · 1. Klassen</time><h3>Ein Landwirtschaftstag in den 1. Klassen</h3><p>Bäuerinnen aus allen vier Gemeinden waren zu Besuch, mit Getreide, Melkversuch und einem echten Huhn.</p></a>
+        <a class="post" href="#"><span class="frame"><img src="assets/news-herbst.jpg" alt="Herbstwald im Gegenlicht"></span><time>12. November 2026 · 1. Klassen</time><h3>Herbstfest mit Laternenumzug</h3><p>Lieder, Gedichte und ein kleines Theaterstück in der Aula, danach leuchteten die Laternen durch Teesdorf.</p></a>
+        <a class="post" href="#"><span class="frame"><img src="assets/news-kompass.jpg" alt="Kompass"></span><time>Oktober 2026 · 3b</time><h3>Mit dem Kompass auf Schatzsuche</h3><p>Die 3b lernt die Himmelsrichtungen kennen und findet den Schatz am Sportplatz.</p></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="schule" class="school">
+    <div class="wrap split reveal">
+      <div class="pic"><img src="assets/schule-buecher.jpg" alt="Stapel bunter Kinderbücher"></div>
+      <div>
+        <span class="over">Unsere Schule</span>
+        <h2>Viele Teile, ein Ganzes</h2>
+        <p class="lede">Unser Schulhaus liegt am Ortsrand von Teesdorf. Seit 1977 teilen sich vier Gemeinden ihre Volksschule, und jedes Kind bringt etwas mit, das sonst fehlen würde.</p>
+        <ul class="points">
+          <li><b>Ganztags</b><span>Seit 2018/19 mit Mittagessen und gelenkter Lernzeit, gemeinsam mit der Volkshilfe.</span></li>
+          <li><b>Miteinander</b><span>Lesepartnerschaften: Ältere Klassen lesen mit den Jüngeren.</span></li>
+          <li><b>Draußen</b><span>Wandertage, Lehrausgänge und Projekttage, vom Bauernhof bis ins Planetarium.</span></li>
+        </ul>
+        <a class="tlink" href="#">Schulprofil, Team und Klassen</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="eltern" class="parents">
+    <div class="wrap">
+      <span class="over">Für Eltern</span>
+      <h2>Gut zu wissen</h2>
+      <p class="lede">Termine, Zeiten und alles rund um den Schulalltag.</p>
+      <div class="cols reveal">
+        <div>
+          <h3>Nächste Termine</h3>
+          <ul class="rows">
+            <li><span>Mariä Empfängnis</span><b>08.12.</b></li>
+            <li><span>Weihnachtsferien</span><b>24.12. – 06.01.</b></li>
+            <li><span>Semesterferien</span><b>01. – 07.02.</b></li>
+            <li><span>Osterferien</span><b>20. – 29.03.</b></li>
+          </ul>
+          <a class="tlink" href="#">Alle Termine 2026/27</a>
+        </div>
+        <div>
+          <h3>Unterrichtszeiten</h3>
+          <ul class="rows">
+            <li><span>1. Stunde</span><b>8:10 – 9:00</b></li>
+            <li><span>2. Stunde</span><b>9:05 – 9:55</b></li>
+            <li><span>3. Stunde</span><b>10:10 – 11:00</b></li>
+            <li><span>4. Stunde</span><b>11:05 – 11:55</b></li>
+            <li><span>5. Stunde</span><b>12:00 – 12:50</b></li>
+          </ul>
+          <a class="tlink" href="#">Stundentafel und 6./7. Stunde</a>
+        </div>
+      </div>
+      <div class="tiles reveal">
+        <a href="#"><h3>Nachmittagsbetreuung</h3><p>Mittagessen, Lernzeit und Anmeldung</p><span class="arr">→</span></a>
+        <a href="#"><h3>Team und Klassen</h3><p>Wer unterrichtet in welcher Klasse?</p><span class="arr">→</span></a>
+        <a href="#"><h3>Schuleinschreibung</h3><p>Ablauf für die Schulanfänger</p><span class="arr">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakt" class="contact">
+    <div class="wrap split reveal">
+      <div>
+        <span class="over">Kontakt</span>
+        <h2>So erreichen Sie uns</h2>
+        <dl>
+          <dt>Adresse</dt><dd>Alfred-Schedewy-Straße 10<br>2524 Teesdorf</dd>
+          <dt>Telefon</dt><dd><a class="tlink" href="tel:+43225381660">02253 / 81660</a></dd>
+          <dt>E-Mail</dt><dd><a class="tlink" href="mailto:vs.teesdorf@noeschule.at">vs.teesdorf@noeschule.at</a></dd>
+          <dt>Sekretariat</dt><dd>[Öffnungszeiten folgen]</dd>
+        </dl>
+      </div>
+      <div class="card">
+        <img src="assets/maskottchen.jpg" alt="Das Puzzle-Maskottchen der Schule">
+        <p><b>Schauen Sie vorbei</b>Für ein Gespräch mit Lehrerinnen und Lehrern vereinbaren Sie bitte einen Termin über das Sekretariat.</p>
+      </div>
+    </div>
+  </section>
 </main>
 
-<div class="legal"><div class="wrap"><span>© 2026 Volksschule Teesdorf <span class="credit">· Platzhalterfotos: Unsplash</span></span><span><a href="#">Impressum</a><a href="#">Datenschutz</a></span></div></div>
+<footer>
+  <div class="wrap"><span>© 2026 Volksschule Teesdorf · Platzhalterfotos: Unsplash</span><span><a href="#">Impressum</a><a href="#">Datenschutz</a></span></div>
+</footer>
 
 <div class="draft">Entwurf · Platzhalterfotos</div>
+
 <script>
   const hd=document.getElementById("top"),mb=hd.querySelector(".menu-btn"),nv=document.getElementById("menu");
   const onScroll=()=>hd.classList.toggle("solid",scrollY>60);onScroll();addEventListener("scroll",onScroll,{passive:true});
   const setMenu=o=>{nv.classList.toggle("open",o);hd.classList.toggle("menu-open",o);mb.setAttribute("aria-expanded",o);mb.textContent=o?"✕ Schließen":"☰ Menü";document.body.style.overflow=o?"hidden":""};
-  mb.addEventListener("click",()=>setMenu(!nv.classList.contains("open")));
+  mb.addEventListener("click",()=>{hd.classList.add("ready");void nv.offsetWidth;setMenu(!nv.classList.contains("open"))});
+  0&&mb.addEventListener("click",()=>setMenu(!nv.classList.contains("open")));
   nv.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>setMenu(false)));
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
   document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 </script>
 </body>
