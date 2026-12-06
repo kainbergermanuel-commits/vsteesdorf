@@ -37,7 +37,7 @@ def nav(current, home):
     top = '<a href="#top" aria-label="Zurück nach oben" data-tip="Nach oben">' if home else '<a href="index.html" aria-label="Zur Startseite" data-tip="Zur Startseite">'
     on = lambda group: ' class="on"' if current in group else ""
     return f'''<nav id="menu" class="glass"><ul>
-      <li class="nav-logo">{top}<img src="assets/maskottchen.jpg" alt=""><span>VS Teesdorf</span></a></li>
+      <li class="nav-logo">{top}<img src="assets/logo.png" alt=""><span>VS Teesdorf</span></a></li>
       <li><a href="aktuelles.html"{' class="on"' if current in ("aktuelles","beitrag") else ""}>Aktuelles</a></li>
       <li class="has-sub"><a href="team.html"{on([s[0] for s in SCHULE])} aria-haspopup="true">Unsere Schule<i class="caret" aria-hidden="true"></i></a>
         <div class="subnav"><div class="sub-in">
