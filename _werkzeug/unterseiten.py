@@ -79,7 +79,7 @@ svg = re.search(r'<svg class="waves".*?</svg>', idx, re.S).group(0)
 CSS = """  .hero.page{min-height:420px;align-items:flex-end}
   .hero.page .text{padding:170px 0 64px;max-width:680px}
   .hero.page h1{font-size:clamp(2.6rem,5.2vw,4.2rem)}
-  .crumbs{font-size:.95rem;color:#DCE7D7;margin-bottom:18px}
+  .crumbs{font-size:1rem;color:#DCE7D7;margin-bottom:18px}
   .crumbs a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4)}
   .pagebody{padding:84px 0 110px}
   .pagebody>.wrap{max-width:880px}
@@ -112,7 +112,7 @@ CSS = """  .hero.page{min-height:420px;align-items:flex-end}
   table.t td{padding:13px 0;border-bottom:1px solid rgba(36,49,42,.08)}
   table.t td:last-child,table.t th:last-child{text-align:right}
   table.t td b{font-weight:600;color:var(--forest)}
-  table.t tr.is-past td{color:#6B726C}
+  table.t tr.is-past td{color:#626963}
   table.t tr.is-next td{color:var(--coral-ink)}
   .steps{counter-reset:s;list-style:none;margin:26px 0 0;padding:0}
   .steps li{counter-increment:s;position:relative;padding:0 0 26px 62px}
@@ -147,7 +147,7 @@ CSS = """  .hero.page{min-height:420px;align-items:flex-end}
   .article .meta{color:var(--muted);font-size:.95rem}
   .article figure{margin:30px 0}
   .article figure img{width:100%;border-radius:18px;aspect-ratio:16/10;object-fit:cover}
-  .article figcaption{font-size:.95rem;color:var(--muted);margin-top:8px}
+  .article figcaption{font-size:1rem;color:var(--muted);margin-top:8px}
   .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
   .gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px}
   .back{display:inline-flex;gap:8px;align-items:center;margin-top:50px}
@@ -292,7 +292,7 @@ page("kontakt", "Kontakt", "Kontakt", "So erreichen Sie uns.",
   cards([("i-phone", "Telefon", '<a class="tlink" href="tel:+43225381660">02253 / 81660</a>'), ("i-mail", "E-Mail", '<a class="tlink" href="mailto:vs.teesdorf@noeschule.at">vs.teesdorf@noeschule.at</a>'), ("i-clock", "Sekretariat", f"Öffnungszeiten {TBD}")]) +
   '<h2>Nachricht schreiben</h2>' + P("Im Entwurf ohne Versand. Ob ein Formular kommt oder ein Mail-Link reicht, entscheidet die Schule.") +
   '<form class="form" onsubmit="event.preventDefault();this.querySelector(\'button\').textContent=\'Im Entwurf ohne Versand\'"><label>Name<input required></label><label>E-Mail<input type="email" required></label><label>Nachricht<textarea required></textarea></label><button>Nachricht senden</button></form>' +
-  '</div><div><div class="map"><span><img src="assets/m-winken.png" alt="" style="width:160px;margin:0 auto 10px;display:block">Karte mit Anfahrt<br><small>Einbindung datenschutzfreundlich, erst nach Klick</small></span></div></div></div>', wide=True)
+  '</div><div><div class="map"><span><img src="assets/m-winken.png" alt="" style="width:160px;margin:0 auto 10px;display:block">Karte mit Anfahrt<br><span style="font-size:1rem">Einbindung datenschutzfreundlich, erst nach Klick</span></span></div></div></div>', wide=True)
 page("impressum", "Impressum", "Impressum", "Angaben gemäß § 5 ECG und § 25 MedienG.", NOTE.format("Rohfassung: wird mit der Schule und dem Schulerhalter abgestimmt.") +
   "<h2>Medieninhaberin</h2>" + P("Volksschule Teesdorf<br>Alfred-Schedewy-Straße 10, 2524 Teesdorf<br>Telefon 02253 / 81660 · vs.teesdorf@noeschule.at") +
   "<h2>Verantwortlich für den Inhalt</h2>" + P(f"Schulleitung {TBD}") +
