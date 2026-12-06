@@ -213,6 +213,14 @@
   .reveal.in{opacity:1;transform:none}
   @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
   @keyframes settle{from{transform:scale(1.06)}to{transform:scale(1)}}
+  /* Desktop: Inhalt als große Karte, die sich vom Hintergrund abhebt */
+  @media (min-width:1025px){
+    body{background:#E3DFD3}
+    main{max-width:1320px;margin:20px auto 0;border-radius:22px;overflow:hidden;background:var(--cream);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 30px 70px -40px rgba(31,61,46,.45),0 0 0 1px rgba(31,61,46,.06)}
+    header{padding-top:36px}
+    footer{background:transparent;color:var(--muted)}
+    footer a{color:var(--forest)}
+  }
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
 
   @media (max-width:900px){
@@ -421,7 +429,7 @@
 
 <script>
   const hd=document.getElementById("top"),mb=hd.querySelector(".menu-btn"),nv=document.getElementById("menu");
-  const darks=[...document.querySelectorAll("[data-dark]")];
+  const darks=[...document.querySelectorAll("[data-dark]")].filter(d=>!(d.tagName==="FOOTER"&&matchMedia("(min-width:1025px)").matches));
   const onScroll=()=>{hd.classList.toggle("solid",scrollY>60);const y=hd.offsetHeight/2+8;hd.classList.toggle("on-dark",darks.some(d=>{const r=d.getBoundingClientRect();return r.top<=y&&r.bottom>=y}))};onScroll();addEventListener("scroll",onScroll,{passive:true});
   const setMenu=o=>{nv.classList.toggle("open",o);hd.classList.toggle("menu-open",o);mb.setAttribute("aria-expanded",o);mb.textContent=o?"✕ Schließen":"☰ Menü";document.body.style.overflow=o?"hidden":""};
   mb.addEventListener("click",()=>{hd.classList.add("ready");void nv.offsetWidth;setMenu(!nv.classList.contains("open"))});
