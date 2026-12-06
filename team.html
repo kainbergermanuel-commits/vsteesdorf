@@ -207,7 +207,7 @@
   @media (min-width:761px){
     nav a.on{color:var(--forest)}
     nav a.on::after{left:0;right:0}
-    .sub a[aria-current="page"]{background:rgba(46,91,69,.08)}
+    .subnav a[aria-current="page"]{background:rgba(46,91,69,.08)}
     .sres{grid-column:1/-1;margin-top:8px;border-top:1px solid rgba(36,49,42,.12);padding-top:6px;max-height:320px;overflow:auto}
     .sres a{display:block;padding:9px 8px;border-radius:10px;color:var(--ink);text-decoration:none}
     .sres a::after{display:none}
@@ -286,17 +286,17 @@
     .has-sub{position:relative}
     .has-sub>a .caret{display:inline-block;width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-3px) rotate(45deg);margin-left:8px;transition:transform .3s var(--ease)}
     .has-sub:hover>a .caret,.has-sub:focus-within>a .caret{transform:translateY(1px) rotate(-135deg)}
-    .sub{position:absolute;left:50%;top:100%;padding-top:20px;transform:translate(-50%,-6px);opacity:0;visibility:hidden;transition:opacity .25s ease,transform .3s var(--ease),visibility .3s}
-    .has-sub:hover .sub,.has-sub:focus-within .sub{opacity:1;visibility:visible;transform:translate(-50%,0)}
+    .subnav{position:absolute;left:50%;top:100%;padding-top:20px;transform:translate(-50%,-6px);opacity:0;visibility:hidden;transition:opacity .25s ease,transform .3s var(--ease),visibility .3s}
+    .has-sub:hover .subnav,.has-sub:focus-within .subnav{opacity:1;visibility:visible;transform:translate(-50%,0)}
     .sub-in{width:380px;padding:10px;border-radius:20px;background:rgba(247,244,236,.95);backdrop-filter:blur(20px) saturate(1.3);-webkit-backdrop-filter:blur(20px) saturate(1.3);border:1px solid rgba(255,255,255,.5);box-shadow:0 24px 50px -28px rgba(31,61,46,.6)}
-    .sub a{display:flex;gap:14px;align-items:flex-start;padding:11px 12px;border-radius:14px;color:var(--ink)}
-    .sub a::after{display:none}
-    .sub a:hover,.sub a:focus-visible{background:rgba(255,255,255,.8);color:var(--ink)}
-    .sub .ib{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:rgba(46,91,69,.1);color:var(--green);flex:none;transition:background .25s ease}
-    .sub a:hover .ib{background:rgba(46,91,69,.18)}
-    .sub .ic{width:20px;height:20px}
-    .sub b{display:block;font-weight:600;font-size:.95rem}
-    .sub small{display:block;color:var(--muted);font-size:.84rem;line-height:1.4;font-weight:400}
+    .subnav a{display:flex;gap:14px;align-items:flex-start;padding:11px 12px;border-radius:14px;color:var(--ink)}
+    .subnav a::after{display:none}
+    .subnav a:hover,.subnav a:focus-visible{background:rgba(255,255,255,.8);color:var(--ink)}
+    .subnav .ib{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:rgba(46,91,69,.1);color:var(--green);flex:none;transition:background .25s ease}
+    .subnav a:hover .ib{background:rgba(46,91,69,.18)}
+    .subnav .ic{width:20px;height:20px}
+    .subnav b{display:block;font-weight:600;font-size:.95rem}
+    .subnav small{display:block;color:var(--muted);font-size:.84rem;line-height:1.4;font-weight:400}
   }
   /* Desktop: Inhalt als große Karte, die sich vom Hintergrund abhebt */
   @media (min-width:1025px){
@@ -346,10 +346,10 @@
   }
   @media (max-width:760px){
     .sub-in{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin-top:10px;max-width:320px}
-    nav .sub a{font:400 1rem var(--sans);color:rgba(255,255,255,.8)}
-    nav .sub a::after{display:none}
-    .sub .ib,.sub small{display:none}
-    .sub b{font-weight:500}
+    nav .subnav a{font:400 1rem var(--sans);color:rgba(255,255,255,.8)}
+    nav .subnav a::after{display:none}
+    .subnav .ib,.subnav small{display:none}
+    .subnav b{font-weight:500}
     .caret{display:none}
   }
   .hero.page{min-height:420px;align-items:flex-end}
@@ -500,7 +500,7 @@
       <li class="nav-logo"><a href="index.html" aria-label="Zur Startseite" data-tip="Zur Startseite"><img src="assets/maskottchen.jpg" alt=""><span>VS Teesdorf</span></a></li>
       <li><a href="aktuelles.html">Aktuelles</a></li>
       <li class="has-sub"><a href="team.html" class="on" aria-haspopup="true">Unsere Schule<i class="caret" aria-hidden="true"></i></a>
-        <div class="sub"><div class="sub-in">
+        <div class="subnav"><div class="sub-in">
           <a href="team.html" aria-current="page"><span class="ib"><svg class="ic"><use href="#i-people"/></svg></span><span><b>Team</b><small>Lehrerinnen, Lehrer und Schulleitung</small></span></a>
           <a href="schulprofil.html"><span class="ib"><svg class="ic"><use href="#i-book"/></svg></span><span><b>Schulprofil</b><small>Schwerpunkte und Angebote</small></span></a>
           <a href="leitvorstellungen.html"><span class="ib"><svg class="ic"><use href="#i-leaf"/></svg></span><span><b>Leitvorstellungen</b><small>Wofür wir als Schule stehen</small></span></a>
@@ -509,7 +509,7 @@
           <a href="chronik.html"><span class="ib"><svg class="ic"><use href="#i-clock"/></svg></span><span><b>Chronik</b><small>Vier Gemeinden, eine Schule</small></span></a>
         </div></div></li>
       <li class="has-sub"><a href="termine.html" aria-haspopup="true">Für Eltern<i class="caret" aria-hidden="true"></i></a>
-        <div class="sub"><div class="sub-in">
+        <div class="subnav"><div class="sub-in">
           <a href="termine.html"><span class="ib"><svg class="ic"><use href="#i-cal"/></svg></span><span><b>Termine & Ferien</b><small>Schuljahr 2026/27 im Überblick</small></span></a>
           <a href="unterrichtszeiten.html"><span class="ib"><svg class="ic"><use href="#i-clock"/></svg></span><span><b>Unterrichtszeiten</b><small>Stunden, Pausen, Ganztag</small></span></a>
           <a href="krankmeldung.html"><span class="ib"><svg class="ic"><use href="#i-bed"/></svg></span><span><b>Krankmeldung</b><small>Wenn Ihr Kind nicht kommen kann</small></span></a>

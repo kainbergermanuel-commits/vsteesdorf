@@ -40,11 +40,11 @@ def nav(current, home):
       <li class="nav-logo">{top}<img src="assets/maskottchen.jpg" alt=""><span>VS Teesdorf</span></a></li>
       <li><a href="aktuelles.html"{' class="on"' if current in ("aktuelles","beitrag") else ""}>Aktuelles</a></li>
       <li class="has-sub"><a href="team.html"{on([s[0] for s in SCHULE])} aria-haspopup="true">Unsere Schule<i class="caret" aria-hidden="true"></i></a>
-        <div class="sub"><div class="sub-in">
+        <div class="subnav"><div class="sub-in">
 {sub(SCHULE, current)}
         </div></div></li>
       <li class="has-sub"><a href="termine.html"{on([s[0] for s in ELTERN])} aria-haspopup="true">Für Eltern<i class="caret" aria-hidden="true"></i></a>
-        <div class="sub"><div class="sub-in">
+        <div class="subnav"><div class="sub-in">
 {sub(ELTERN, current)}
         </div></div></li>
       <li class="search"><button type="button" aria-label="Suche öffnen" aria-expanded="false"><svg class="ic"><use href="#i-search"/></svg></button><form role="search"><svg class="ic"><use href="#i-search"/></svg><input type="search" placeholder="Website durchsuchen …" aria-label="Website durchsuchen"><small>Enter springt zum nächsten Treffer</small><div class="sres" hidden></div></form></li>
