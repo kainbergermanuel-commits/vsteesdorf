@@ -234,12 +234,28 @@
     .nav-logo a::before{content:attr(data-tip);position:absolute;left:50%;top:calc(100% + 10px);transform:translate(-50%,-4px);white-space:nowrap;font-size:.8rem;font-weight:500;color:#fff;background:var(--forest);padding:5px 10px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease}
     .nav-logo a:hover::before{opacity:1;transform:translate(-50%,0)}
     .search{display:block}
-    .search form{display:flex;align-items:center;gap:2px;border-radius:14px;transition:background .3s ease}
-    .search input{width:0;opacity:0;padding:7px 0;border:0;background:transparent;font:500 .92rem var(--sans);color:var(--ink);outline:0;transition:width .4s var(--ease),opacity .3s ease,padding .4s var(--ease)}
+    .search{position:relative}
     .search button{display:grid;place-items:center;width:38px;height:38px;border:0;border-radius:12px;background:transparent;color:var(--ink);cursor:pointer;transition:background .25s ease,color .25s ease}
-    .search button:hover{background:rgba(31,61,46,.08);color:var(--forest)}
-    .search.open form{background:rgba(255,255,255,.7)}
-    .search.open input{width:170px;opacity:1;padding:7px 4px 7px 14px}
+    .search button:hover,.search.open button{background:rgba(31,61,46,.08);color:var(--forest)}
+    .search form{position:absolute;right:-60px;top:calc(100% + 16px);width:320px;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:4px 10px;padding:12px 14px;border-radius:18px;background:rgba(247,244,236,.82);backdrop-filter:blur(20px) saturate(1.3);-webkit-backdrop-filter:blur(20px) saturate(1.3);border:1px solid rgba(255,255,255,.5);box-shadow:0 24px 50px -28px rgba(31,61,46,.6);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .25s ease,transform .3s var(--ease),visibility .3s}
+    .search.open form{opacity:1;visibility:visible;transform:none}
+    .search form .ic{color:var(--muted)}
+    .search input{border:0;background:transparent;padding:6px 0;font:500 .98rem var(--sans);color:var(--ink);outline:0;width:100%}
+    .search form small{grid-column:2;font-size:.78rem;color:var(--muted)}
+    .has-sub{position:relative}
+    .has-sub>a .caret{display:inline-block;width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-3px) rotate(45deg);margin-left:8px;transition:transform .3s var(--ease)}
+    .has-sub:hover>a .caret,.has-sub:focus-within>a .caret{transform:translateY(1px) rotate(-135deg)}
+    .sub{position:absolute;left:50%;top:100%;padding-top:20px;transform:translate(-50%,-6px);opacity:0;visibility:hidden;transition:opacity .25s ease,transform .3s var(--ease),visibility .3s}
+    .has-sub:hover .sub,.has-sub:focus-within .sub{opacity:1;visibility:visible;transform:translate(-50%,0)}
+    .sub-in{width:380px;padding:10px;border-radius:20px;background:rgba(247,244,236,.82);backdrop-filter:blur(20px) saturate(1.3);-webkit-backdrop-filter:blur(20px) saturate(1.3);border:1px solid rgba(255,255,255,.5);box-shadow:0 24px 50px -28px rgba(31,61,46,.6)}
+    .sub a{display:flex;gap:14px;align-items:flex-start;padding:11px 12px;border-radius:14px;color:var(--ink)}
+    .sub a::after{display:none}
+    .sub a:hover,.sub a:focus-visible{background:rgba(255,255,255,.8);color:var(--ink)}
+    .sub .ib{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:rgba(46,91,69,.1);color:var(--green);flex:none;transition:background .25s ease}
+    .sub a:hover .ib{background:rgba(46,91,69,.18)}
+    .sub .ic{width:20px;height:20px}
+    .sub b{display:block;font-weight:600;font-size:.95rem}
+    .sub small{display:block;color:var(--muted);font-size:.84rem;line-height:1.4;font-weight:400}
   }
   /* Desktop: Inhalt als große Karte, die sich vom Hintergrund abhebt */
   @media (min-width:1025px){
@@ -290,6 +306,14 @@
     .contact dd{margin-bottom:12px}
     footer a{margin:0 16px 0 0}
   }
+  @media (max-width:760px){
+    .sub-in{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin-top:10px;max-width:320px}
+    nav .sub a{font:400 1rem var(--sans);color:rgba(255,255,255,.8)}
+    nav .sub a::after{display:none}
+    .sub .ib,.sub small{display:none}
+    .sub b{font-weight:500}
+    .caret{display:none}
+  }
 </style>
 </head>
 <body>
@@ -308,6 +332,7 @@
   <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
 </svg>
 
@@ -318,9 +343,16 @@
     <nav id="menu" class="glass"><ul>
       <li class="nav-logo"><a href="#" aria-label="Zurück nach oben" data-tip="Nach oben"><img src="assets/maskottchen.jpg" alt="VS Teesdorf"></a></li>
       <li><a href="#aktuelles">Aktuelles</a></li>
-      <li><a href="#schule">Unsere Schule</a></li>
+      <li class="has-sub"><a href="#schule" aria-haspopup="true">Unsere Schule<i class="caret" aria-hidden="true"></i></a>
+        <div class="sub"><div class="sub-in">
+          <a href="#schule"><span class="ib"><svg class="ic"><use href="#i-people"/></svg></span><span><b>Team</b><small>Lehrerinnen, Lehrer und Schulleitung</small></span></a>
+          <a href="#schule"><span class="ib"><svg class="ic"><use href="#i-book"/></svg></span><span><b>Schulprofil</b><small>Schwerpunkte und Angebote</small></span></a>
+          <a href="#schule"><span class="ib"><svg class="ic"><use href="#i-leaf"/></svg></span><span><b>Leitvorstellungen</b><small>Wofür wir als Schule stehen</small></span></a>
+          <a href="#schule"><span class="ib"><svg class="ic"><use href="#i-sun"/></svg></span><span><b>Nachmittagsbetreuung</b><small>Ganztagsschule mit der Volkshilfe</small></span></a>
+          <a href="#schule"><span class="ib"><svg class="ic"><use href="#i-heart"/></svg></span><span><b>Elternverein</b><small>Gemeinsam für unsere Kinder</small></span></a>
+        </div></div></li>
       <li><a href="#eltern">Für Eltern</a></li>
-      <li class="search"><form role="search"><input type="search" placeholder="Suchen …" aria-label="Seite durchsuchen"><button type="button" aria-label="Suche öffnen"><svg class="ic"><use href="#i-search"/></svg></button></form></li>
+      <li class="search"><button type="button" aria-label="Suche öffnen" aria-expanded="false"><svg class="ic"><use href="#i-search"/></svg></button><form role="search"><svg class="ic"><use href="#i-search"/></svg><input type="search" placeholder="Auf dieser Seite suchen …" aria-label="Seite durchsuchen"><small>Enter springt zum nächsten Treffer</small></form></li>
       <li><a class="pill" href="#kontakt">Kontakt</a></li>
     </ul></nav>
   </div>
@@ -470,11 +502,13 @@
   document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
   const sl=nv.querySelector(".search"),si=sl.querySelector("input"),sb=sl.querySelector("button");let hits=[],hi=-1;
   const clearHits=()=>{document.querySelectorAll("mark.hit").forEach(m=>m.replaceWith(m.textContent));document.querySelector("main").normalize();hits=[];hi=-1};
-  sb.addEventListener("click",()=>{if(sl.classList.contains("open")&&si.value.trim()){runSearch();return}sl.classList.toggle("open");if(sl.classList.contains("open"))si.focus();else{clearHits();si.value=""}});
+  const closeSearch=()=>{sl.classList.remove("open");sb.setAttribute("aria-expanded","false");clearHits();si.value=""};
+  sb.addEventListener("click",()=>{if(sl.classList.contains("open")){closeSearch();return}sl.classList.add("open");sb.setAttribute("aria-expanded","true");setTimeout(()=>si.focus(),50)});
+  document.addEventListener("click",e=>{if(sl.classList.contains("open")&&!sl.contains(e.target)&&!si.value)closeSearch()});
   const runSearch=()=>{const q=si.value.trim().toLowerCase();if(!q)return;if(!hits.length){const w=document.createTreeWalker(document.querySelector("main"),NodeFilter.SHOW_TEXT);let n;const found=[];while(n=w.nextNode()){const i=n.data.toLowerCase().indexOf(q);if(i>-1&&n.parentElement.offsetParent)found.push([n,i])}found.forEach(([n,i])=>{const r=document.createRange();r.setStart(n,i);r.setEnd(n,i+q.length);const m=document.createElement("mark");m.className="hit";r.surroundContents(m);hits.push(m)})}if(!hits.length){si.setCustomValidity("Nichts gefunden");si.reportValidity();return}hi=(hi+1)%hits.length;hits[hi].closest(".reveal")?.classList.add("in");hits[hi].scrollIntoView({behavior:"smooth",block:"center"})};
   si.addEventListener("input",()=>{si.setCustomValidity("");clearHits()});
   sl.querySelector("form").addEventListener("submit",e=>{e.preventDefault();runSearch()});
-  si.addEventListener("keydown",e=>{if(e.key==="Escape"){clearHits();si.value="";sl.classList.remove("open");sb.focus()}});
+  si.addEventListener("keydown",e=>{if(e.key==="Escape"){closeSearch();sb.focus()}});
 </script>
 </body>
 </html>
