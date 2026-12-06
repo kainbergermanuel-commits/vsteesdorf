@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>CMS-Vorschau – VS Teesdorf</title>
+<link rel="icon" href="../favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--cream:#F7F4EC;--sand:#EFEAE0;--line:#DDD6C8;--forest:#1F3D2E;--green:#2E5B45;--ink:#24312A;--muted:#5A645D;--coral:#C9714F;--coral-ink:#A0462A;--btn:#B05A3A;
+        --serif:"Newsreader",Georgia,serif;--sans:"Hanken Grotesk",system-ui,sans-serif}
+  *{box-sizing:border-box} html,body{height:100%}
+  body{margin:0;background:#F3F1EC;font:400 16px/1.5 var(--sans);color:var(--ink)}
+  button,input,select,textarea{font:inherit;color:inherit}
+  .ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .banner{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:50;background:var(--forest);color:#E3ECDF;padding:10px 18px;border-radius:14px;font-size:.95rem;box-shadow:0 14px 30px -16px rgba(0,0,0,.5);white-space:nowrap}
+  .banner b{color:#fff}
+
+  /* Login */
+  .login{min-height:100%;display:grid;place-items:center;padding:24px;background:linear-gradient(160deg,#5E7A69,#2A4C3A)}
+  .login form{width:min(400px,100%);background:var(--cream);border-radius:22px;padding:34px 32px;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+  .login img{width:64px;height:64px;border-radius:50%;object-fit:cover;background:#FAF8F2;display:block;margin:0 auto 12px}
+  .login h1{font:500 1.6rem var(--serif);color:var(--forest);text-align:center;margin:0}
+  .login p.s{text-align:center;color:var(--muted);margin:4px 0 24px}
+  .hint{background:rgba(201,113,79,.12);border:1px dashed rgba(160,70,42,.4);color:var(--coral-ink);border-radius:12px;padding:10px 14px;font-size:.95rem;margin-bottom:18px;text-align:center}
+  label{display:grid;gap:6px;font-weight:500;margin-bottom:14px}
+  input,select,textarea{padding:11px 13px;border-radius:11px;border:1px solid var(--line);background:#fff;outline:0;transition:border-color .2s ease,box-shadow .2s ease}
+  input:focus,select:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(46,91,69,.15)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:12px;border:0;background:var(--btn);color:#fff;font-weight:600;cursor:pointer;transition:background .2s ease}
+  .btn:hover{background:var(--coral-ink)}
+  .btn.ghost{background:#fff;color:var(--forest);border:1px solid var(--line)}
+  .btn.ghost:hover{background:var(--sand)}
+  .btn.full{width:100%}
+  .err{color:var(--coral-ink);font-size:.95rem;min-height:1.4em;margin:8px 0 0;text-align:center}
+
+  /* App */
+  .app{display:none;height:100%;grid-template-columns:250px 1fr}
+  .app.on{display:grid}
+  aside{background:var(--forest);color:#DCE7D7;padding:20px 14px;display:flex;flex-direction:column;gap:4px}
+  aside .brand{display:flex;gap:10px;align-items:center;padding:4px 8px 18px;color:#fff;font:500 1.1rem var(--serif)}
+  aside .brand img{width:36px;height:36px;border-radius:50%;object-fit:cover;background:#FAF8F2}
+  aside .grp{font:600 .8rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#A9BBA9;padding:16px 10px 6px}
+  aside button{display:flex;gap:12px;align-items:center;width:100%;padding:10px 12px;border:0;border-radius:11px;background:transparent;color:#E3ECDF;cursor:pointer;text-align:left}
+  aside button:hover{background:rgba(255,255,255,.08)}
+  aside button.on{background:rgba(255,255,255,.14);color:#fff}
+  aside button small{margin-left:auto;font-size:.85rem;color:#A9BBA9}
+  aside .bottom{margin-top:auto;padding:10px;font-size:.95rem;color:#A9BBA9}
+  aside .bottom a{color:#fff}
+  main{overflow:auto;padding:30px 40px 90px}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:24px}
+  .top h2{font:500 2rem var(--serif);color:var(--forest);margin:0}
+  .top p{margin:2px 0 0;color:var(--muted)}
+  .view{display:none}.view.on{display:block}
+  .list{background:#fff;border-radius:18px;box-shadow:0 0 0 1px var(--line);overflow:hidden}
+  .row{display:grid;grid-template-columns:64px 1fr auto auto;gap:18px;align-items:center;padding:14px 18px;border-bottom:1px solid #EEEAE1;cursor:pointer;transition:background .2s ease}
+  .row:last-child{border-bottom:0}
+  .row:hover{background:#FBFAF6}
+  .row img{width:64px;height:46px;border-radius:9px;object-fit:cover}
+  .row b{display:block;color:var(--forest);font-weight:600}
+  .row span{color:var(--muted)}
+  .pill{font-size:.85rem;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(62,142,94,.14);color:#2E6B47}
+  .pill.draft{background:rgba(201,113,79,.14);color:var(--coral-ink)}
+  .search{display:flex;gap:10px;margin-bottom:14px}
+  .search input{flex:1}
+
+  /* Editor */
+  .editor{display:grid;grid-template-columns:1fr 300px;gap:24px;align-items:start}
+  .panel{background:#fff;border-radius:18px;box-shadow:0 0 0 1px var(--line);padding:24px}
+  .panel h3{font:600 .85rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .tool{display:flex;gap:4px;padding:6px;border:1px solid var(--line);border-bottom:0;border-radius:11px 11px 0 0;background:#FBFAF6}
+  .tool button{border:0;background:transparent;padding:6px 10px;border-radius:8px;cursor:pointer;font-weight:600;color:var(--muted)}
+  .tool button:hover{background:#fff;color:var(--forest)}
+  .rich{min-height:220px;border:1px solid var(--line);border-radius:0 0 11px 11px;padding:14px;outline:0;background:#fff}
+  .rich:focus{border-color:var(--green)}
+  .drop{border:1.5px dashed var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--muted);background:#FBFAF6;cursor:pointer}
+  .drop img{width:100%;border-radius:10px;aspect-ratio:16/10;object-fit:cover;display:block;margin-bottom:8px}
+  .thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+  .thumbs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
+  .help{font-size:.9rem;color:var(--muted);margin-top:-6px;margin-bottom:12px}
+  .check{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:0}
+  .check input{margin-top:4px}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+  .toast{position:fixed;right:22px;top:22px;background:#2E6B47;color:#fff;padding:12px 18px;border-radius:12px;opacity:0;transform:translateY(-8px);transition:opacity .3s ease,transform .3s ease;z-index:60}
+  .toast.on{opacity:1;transform:none}
+  table{width:100%;border-collapse:collapse}
+  td,th{text-align:left;padding:12px 18px;border-bottom:1px solid #EEEAE1}
+  th{font:600 .82rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);background:#FBFAF6}
+  td input{width:100%}
+  .media{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+  .media figure{margin:0;background:#fff;border-radius:14px;box-shadow:0 0 0 1px var(--line);overflow:hidden}
+  .media img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+  .media figcaption{padding:8px 10px;font-size:.9rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  @media (max-width:860px){.app.on{grid-template-columns:1fr}aside{flex-direction:row;overflow:auto}aside .grp,aside .bottom,aside .brand span{display:none}.editor{grid-template-columns:1fr}main{padding:20px}.row{grid-template-columns:1fr auto}.row img,.row span.d{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-news" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M7 9h10M7 13h10M7 16h6"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9.5" r="2.4"/><path d="M3 19c.6-3.3 3-5 6-5s5.4 1.7 6 5"/><path d="M15.5 14.3c2.6-.3 4.9 1 5.5 3.7"/></symbol>
+  <symbol id="i-page" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></symbol>
+  <symbol id="i-img" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M20 16l-5-5-9 8.5"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+</svg>
+
+<div class="banner">CMS-Vorschau · nichts wird gespeichert · <b>Zugang: admin / admin</b></div>
+
+<!-- Login -->
+<section class="login" id="login">
+  <form id="lf" autocomplete="off">
+    <img src="../assets/maskottchen.jpg" alt="">
+    <h1>VS Teesdorf</h1>
+    <p class="s">Website bearbeiten</p>
+    <div class="hint">Vorschau-Zugang: Name <b>admin</b> · Passwort <b>admin</b></div>
+    <label>Name<input id="u" autocomplete="off"></label>
+    <label>Passwort<input id="p" type="password" autocomplete="off"></label>
+    <button class="btn full">Anmelden</button>
+    <p class="err" id="le"></p>
+  </form>
+</section>
+
+<!-- App -->
+<div class="app" id="app">
+  <aside>
+    <div class="brand"><img src="../assets/maskottchen.jpg" alt=""><span>Website bearbeiten</span></div>
+    <div class="grp">Inhalte</div>
+    <button class="on" data-v="beitraege"><svg class="ic"><use href="#i-news"/></svg>Aktuelles<small>6</small></button>
+    <button data-v="termine"><svg class="ic"><use href="#i-cal"/></svg>Termine<small>10</small></button>
+    <button data-v="hinweis"><svg class="ic"><use href="#i-bell"/></svg>Hinweis</button>
+    <button data-v="team"><svg class="ic"><use href="#i-people"/></svg>Team<small>12</small></button>
+    <button data-v="seiten"><svg class="ic"><use href="#i-page"/></svg>Seiten<small>13</small></button>
+    <div class="grp">Dateien</div>
+    <button data-v="medien"><svg class="ic"><use href="#i-img"/></svg>Bilder &amp; PDFs</button>
+    <div class="bottom">Angemeldet als admin · <a href="../index.html">zur Website</a></div>
+  </aside>
+
+  <main>
+    <!-- Beiträge -->
+    <section class="view on" id="v-beitraege">
+      <div class="top"><div><h2>Aktuelles</h2><p>Beiträge aus dem Schulleben</p></div><button class="btn" data-open="editor"><svg class="ic"><use href="#i-plus"/></svg>Neuer Beitrag</button></div>
+      <div class="search"><input placeholder="Beiträge durchsuchen …" aria-label="Beiträge durchsuchen"><select aria-label="Schuljahr"><option>Alle Schuljahre</option><option>2026/27</option><option>2025/26</option></select></div>
+      <div class="list">
+        <div class="row" data-open="editor"><img src="../assets/news-landwirtschaft.jpg" alt=""><div><b>Ein Landwirtschaftstag in den 1. Klassen</b><span>1. Klassen</span></div><span class="d">November 2026</span><span class="pill">Veröffentlicht</span></div>
+        <div class="row" data-open="editor"><img src="../assets/news-herbst.jpg" alt=""><div><b>Herbstfest mit Laternenumzug</b><span>1. Klassen</span></div><span class="d">12.11.2026</span><span class="pill">Veröffentlicht</span></div>
+        <div class="row" data-open="editor"><img src="../assets/news-kompass.jpg" alt=""><div><b>Mit dem Kompass auf Schatzsuche</b><span>3b</span></div><span class="d">Oktober 2026</span><span class="pill">Veröffentlicht</span></div>
+        <div class="row" data-open="editor"><img src="../assets/schule-buecher.jpg" alt=""><div><b>Lesepartnerschaften starten</b><span>Ganze Schule</span></div><span class="d">September 2026</span><span class="pill">Veröffentlicht</span></div>
+        <div class="row" data-open="editor"><img src="../assets/hero.jpg" alt=""><div><b>Adventsingen in der Aula</b><span>Ganze Schule</span></div><span class="d">–</span><span class="pill draft">Entwurf</span></div>
+      </div>
+    </section>
+
+    <!-- Editor -->
+    <section class="view" id="v-editor">
+      <div class="top"><div><h2>Neuer Beitrag</h2><p>So schreibt die Betreuerin einen Beitrag. Pflichtfelder sind markiert.</p></div><button class="btn ghost" data-v2="beitraege">← Zur Liste</button></div>
+      <form class="editor" id="ef">
+        <div class="panel">
+          <label>Titel *<input required placeholder="z. B. Besuch im Planetarium"></label>
+          <div class="two">
+            <label>Datum *<input type="date" required value="2026-12-06"></label>
+            <label>Klasse<select><option>Ganze Schule</option><option>Vorschulklasse</option><option>1. Klassen</option><option>2. Klassen</option><option>3. Klassen</option><option>4. Klassen</option><option>1a</option><option>3b</option></select></label>
+          </div>
+          <label>Kurzer Anriss *<input required maxlength="160" placeholder="Ein Satz für die Übersicht (höchstens 160 Zeichen)"></label>
+          <label style="margin-bottom:6px">Text</label>
+          <div class="tool" role="toolbar" aria-label="Formatierung"><button type="button" data-c="bold"><b>B</b></button><button type="button" data-c="italic"><i>I</i></button><button type="button" data-c="insertUnorderedList">• Liste</button><button type="button" data-c="formatBlock" data-a="h3">Zwischentitel</button></div>
+          <div class="rich" contenteditable="true" aria-label="Text des Beitrags"><p>Hier steht der Text des Beitrags. Er lässt sich formatieren wie in einem Textprogramm.</p></div>
+        </div>
+        <div>
+          <div class="panel">
+            <h3>Titelbild</h3>
+            <div class="drop" id="cover"><span>Bild hierher ziehen oder klicken</span></div>
+            <h3 style="margin-top:22px">Galerie</h3>
+            <div class="drop" id="gal"><span>Mehrere Bilder auswählen</span></div>
+            <div class="thumbs" id="thumbs"></div>
+          </div>
+          <div class="panel" style="margin-top:18px">
+            <h3>Veröffentlichen</h3>
+            <label>Schuljahr<select><option>2026/27</option><option>2025/26</option></select></label>
+            <label class="check"><input type="checkbox" required> Für alle Kinder auf den Fotos liegt ein Einverständnis vor *</label>
+            <div class="actions" style="margin-top:16px"><button class="btn" type="submit">Veröffentlichen</button><button class="btn ghost" type="button" id="save">Als Entwurf</button></div>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- Termine -->
+    <section class="view" id="v-termine">
+      <div class="top"><div><h2>Termine</h2><p>Schulfreie Tage und Ferien. Die Infoleiste auf der Startseite rechnet daraus den nächsten freien Tag.</p></div><button class="btn" id="addT"><svg class="ic"><use href="#i-plus"/></svg>Termin</button></div>
+      <div class="list"><table><thead><tr><th>Anlass</th><th>Von</th><th>Bis</th></tr></thead><tbody id="tt">
+        <tr><td><input value="Mariä Empfängnis"></td><td><input type="date" value="2026-12-08"></td><td><input type="date" value="2026-12-08"></td></tr>
+        <tr><td><input value="Weihnachtsferien"></td><td><input type="date" value="2026-12-24"></td><td><input type="date" value="2027-01-06"></td></tr>
+        <tr><td><input value="Semesterferien"></td><td><input type="date" value="2027-02-01"></td><td><input type="date" value="2027-02-07"></td></tr>
+        <tr><td><input value="Osterferien"></td><td><input type="date" value="2027-03-20"></td><td><input type="date" value="2027-03-29"></td></tr>
+      </tbody></table></div>
+      <div class="actions" style="margin-top:16px"><button class="btn" data-save>Speichern</button></div>
+    </section>
+
+    <!-- Hinweis -->
+    <section class="view" id="v-hinweis">
+      <div class="top"><div><h2>Hinweis auf der Startseite</h2><p>Für kurzfristige Meldungen (Elternabend, Schneechaos). Verschwindet nach dem Ablaufdatum von selbst.</p></div></div>
+      <div class="panel" style="max-width:640px">
+        <label>Überschrift<input value="Elternabend der 1. Klassen"></label>
+        <label>Text<input value="Donnerstag, 10. Dezember, 19:00 im Turnsaal"></label>
+        <div class="two"><label>Anzeigen ab<input type="date" value="2026-12-06"></label><label>Anzeigen bis<input type="date" value="2026-12-10"></label></div>
+        <label class="check"><input type="checkbox" checked> Hinweis ist aktiv</label>
+        <div class="actions" style="margin-top:16px"><button class="btn" data-save>Speichern</button></div>
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section class="view" id="v-team">
+      <div class="top"><div><h2>Team</h2><p>Einmal im Jahr aktualisieren. Fotos nur mit Einverständnis.</p></div><button class="btn"><svg class="ic"><use href="#i-plus"/></svg>Person</button></div>
+      <div class="list">
+        <div class="row"><img src="../assets/maskottchen.jpg" alt=""><div><b>Name</b><span>Schulleitung</span></div><span class="d">ohne Foto</span><span class="pill">Sichtbar</span></div>
+        <div class="row"><img src="../assets/maskottchen.jpg" alt=""><div><b>Name</b><span>Klasse 1a</span></div><span class="d">ohne Foto</span><span class="pill">Sichtbar</span></div>
+        <div class="row"><img src="../assets/maskottchen.jpg" alt=""><div><b>Name</b><span>Klasse 1b</span></div><span class="d">ohne Foto</span><span class="pill">Sichtbar</span></div>
+      </div>
+    </section>
+
+    <!-- Seiten -->
+    <section class="view" id="v-seiten">
+      <div class="top"><div><h2>Seiten</h2><p>Texte der festen Seiten. Das Layout bleibt immer gleich.</p></div></div>
+      <div class="list">
+        <div class="row"><img src="../assets/m-lesen.png" alt=""><div><b>Schulprofil</b><span>Unsere Schule</span></div><span class="d">geändert 06.12.</span><span class="pill">Online</span></div>
+        <div class="row"><img src="../assets/m-essen.png" alt=""><div><b>Nachmittagsbetreuung</b><span>Unsere Schule</span></div><span class="d">geändert 06.12.</span><span class="pill">Online</span></div>
+        <div class="row"><img src="../assets/m-kalender.png" alt=""><div><b>Unterrichtszeiten</b><span>Für Eltern</span></div><span class="d">geändert 06.12.</span><span class="pill">Online</span></div>
+        <div class="row"><img src="../assets/m-herz.png" alt=""><div><b>Elternverein</b><span>Unsere Schule</span></div><span class="d">geändert 06.12.</span><span class="pill">Online</span></div>
+      </div>
+    </section>
+
+    <!-- Medien -->
+    <section class="view" id="v-medien">
+      <div class="top"><div><h2>Bilder &amp; PDFs</h2><p>Alle hochgeladenen Dateien. Bilder werden beim Hochladen automatisch verkleinert.</p></div><button class="btn"><svg class="ic"><use href="#i-plus"/></svg>Hochladen</button></div>
+      <div class="media">
+        <figure><img src="../assets/news-landwirtschaft.jpg" alt=""><figcaption>landwirtschaftstag.jpg</figcaption></figure>
+        <figure><img src="../assets/news-herbst.jpg" alt=""><figcaption>herbstfest.jpg</figcaption></figure>
+        <figure><img src="../assets/news-kompass.jpg" alt=""><figcaption>kompass.jpg</figcaption></figure>
+        <figure><img src="../assets/schule-buecher.jpg" alt=""><figcaption>lesepartner.jpg</figcaption></figure>
+        <figure><img src="../assets/m-winken.png" alt=""><figcaption>maskottchen-winken.png</figcaption></figure>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast">Gespeichert (Vorschau, nichts wird übertragen)</div>
+
+<script>
+  const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+  const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2600)};
+  const show=v=>{$$(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));$$("aside button").forEach(b=>b.classList.toggle("on",b.dataset.v===(v==="editor"?"beitraege":v)));document.querySelector("main").scrollTop=0};
+  const store=v=>{try{return v?sessionStorage.setItem("cmsDemo",v):sessionStorage.getItem("cmsDemo")}catch(e){return null}};
+  const enter=()=>{$("#login").style.display="none";$("#app").classList.add("on");store("1")};
+  if(store())enter();
+  $("#lf").addEventListener("submit",e=>{e.preventDefault();if($("#u").value.trim()==="admin"&&$("#p").value==="admin")enter();else $("#le").textContent="Name oder Passwort falsch (Vorschau: admin / admin)"});
+  $$("aside button").forEach(b=>b.addEventListener("click",()=>show(b.dataset.v)));
+  $$("[data-open]").forEach(b=>b.addEventListener("click",()=>show("editor")));
+  $$("[data-v2]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.v2)));
+  $$(".tool button").forEach(b=>b.addEventListener("click",()=>{$(".rich").focus();document.execCommand(b.dataset.c,false,b.dataset.a||null)}));
+  const pick=(multi,cb)=>{const i=document.createElement("input");i.type="file";i.accept="image/*";i.multiple=multi;i.onchange=()=>cb([...i.files].map(f=>URL.createObjectURL(f)));i.click()};
+  $("#cover").addEventListener("click",()=>pick(false,u=>{$("#cover").innerHTML=`<img src="${u[0]}" alt=""><span>Anderes Bild wählen</span>`}));
+  $("#gal").addEventListener("click",()=>pick(true,u=>{$("#thumbs").innerHTML+=u.map(x=>`<img src="${x}" alt="">`).join("")}));
+  $("#ef").addEventListener("submit",e=>{e.preventDefault();toast("Veröffentlicht (Vorschau, nichts wird übertragen)");setTimeout(()=>show("beitraege"),900)});
+  $("#save").addEventListener("click",()=>toast("Als Entwurf gespeichert (Vorschau)"));
+  $$("[data-save]").forEach(b=>b.addEventListener("click",()=>toast("Gespeichert (Vorschau, nichts wird übertragen)")));
+  $("#addT").addEventListener("click",()=>{$("#tt").insertAdjacentHTML("beforeend",'<tr><td><input placeholder="Anlass"></td><td><input type="date"></td><td><input type="date"></td></tr>');$("#tt tr:last-child input").focus()});
+</script>
+</body>
+</html>
