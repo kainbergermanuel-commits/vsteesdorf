@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Infoleiste-Varianten – VS Teesdorf</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--cream:#F7F4EC;--sand:#EFEAE0;--line:#DDD6C8;--forest:#1F3D2E;--green:#2E5B45;--ink:#24312A;--muted:#5A645D;--coral:#C9714F;--coral-ink:#A0462A;
+        --serif:"Newsreader",Georgia,serif;--sans:"Hanken Grotesk",system-ui,sans-serif}
+  *{box-sizing:border-box} body{margin:0;background:#E3DFD3;font:400 16px/1.5 var(--sans);color:var(--ink);hyphens:none}
+  .label{max-width:1200px;margin:52px auto 12px;padding:0 24px;font:600 .82rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+  .label b{color:var(--coral-ink)} .label span{text-transform:none;letter-spacing:0;font-weight:400;margin-left:8px}
+  .frame{max-width:1200px;margin:0 auto;border-radius:22px;overflow:hidden;background:var(--cream)}
+  .hero{position:relative;height:300px;background:url(assets/header-foto.jpg) 60% 70%/cover}
+  .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#4F6B5A 0%,rgba(79,107,90,.75) 40%,transparent 80%)}
+  .after{height:110px}
+  .ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+  .wrap{position:relative;max-width:1040px;margin:0 auto;padding:0 32px}
+  small.k{display:block;font:600 .74rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+  .v{font:400 1.45rem/1.2 var(--serif);color:var(--forest);white-space:nowrap}
+  .v em{display:block;font:400 .82rem var(--sans);color:var(--muted);margin-top:2px}
+
+  /* A — Milchglas-Leiste wie die Nav */
+  .a .bar{position:absolute;left:50%;bottom:-48px;transform:translateX(-50%);width:min(92%,960px);display:grid;grid-template-columns:repeat(3,1fr);padding:22px 10px;border-radius:22px;background:rgba(247,244,236,.78);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border:1px solid rgba(255,255,255,.55);box-shadow:0 24px 50px -30px rgba(31,61,46,.55)}
+  .a .bar>div{padding:0 30px;display:flex;gap:16px;align-items:center}
+  .a .bar>div+div{border-left:1px solid rgba(36,49,42,.12)}
+  .a .ic{color:var(--coral-ink)}
+
+  /* B — drei schwebende Einzelkarten */
+  .b .cards{position:absolute;left:50%;bottom:-56px;transform:translateX(-50%);width:min(92%,980px);display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .b .cards>div{background:#fff;border-radius:20px;padding:22px 24px;box-shadow:0 22px 44px -30px rgba(31,61,46,.6);position:relative;overflow:hidden}
+  .b .cards>div::after{content:"";position:absolute;left:24px;right:24px;top:0;height:3px;border-radius:0 0 3px 3px;background:var(--coral)}
+  .b .cards>div:nth-child(2)::after{background:#8FB09A}.b .cards>div:nth-child(3)::after{background:#E2B76A}
+  .b .row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+  .b .ic{color:var(--muted)}
+
+  /* C — im Hero, helle Schrift auf Grün, keine Karte */
+  .c .strip{position:absolute;left:0;right:0;bottom:0;padding:22px 0;border-top:1px solid rgba(255,255,255,.25);background:linear-gradient(0deg,rgba(31,61,46,.55),transparent)}
+  .c .strip .wrap{display:flex;gap:56px}
+  .c .strip div{display:flex;gap:14px;align-items:center;color:#fff}
+  .c small.k{color:#E8B9A4}
+  .c .v{color:#fff;font-size:1.3rem}
+  .c .ic{color:#E8B9A4}
+  .c .after{height:40px}
+
+  /* D — Kalenderblatt als Blickfang */
+  .d .card{position:absolute;left:50%;bottom:-60px;transform:translateX(-50%);width:min(92%,960px);display:grid;grid-template-columns:1.3fr 1fr 1fr;align-items:center;background:#fff;border-radius:22px;padding:18px;box-shadow:0 24px 50px -30px rgba(31,61,46,.55)}
+  .d .cal{display:flex;gap:18px;align-items:center;padding-right:24px}
+  .d .sheet{width:74px;border-radius:14px;overflow:hidden;text-align:center;box-shadow:0 0 0 1px var(--line);flex:none}
+  .d .sheet span{display:block;background:var(--coral);color:#fff;font:600 .72rem var(--sans);letter-spacing:.14em;padding:4px 0}
+  .d .sheet b{display:block;font:400 2.1rem/1.3 var(--serif);color:var(--forest)}
+  .d .it{padding:6px 28px;border-left:1px solid var(--line)}
+
+  /* E — eine schlanke Zeile */
+  .e .line{position:absolute;left:50%;bottom:-27px;transform:translateX(-50%);display:flex;align-items:center;gap:0;padding:8px;border-radius:20px;background:#fff;box-shadow:0 22px 44px -28px rgba(31,61,46,.55);white-space:nowrap}
+  .e .line span{display:flex;gap:10px;align-items:center;padding:8px 22px;font-size:.98rem}
+  .e .line span+span{border-left:1px solid var(--line)}
+  .e .line b{font-weight:600;color:var(--forest)}
+  .e .ic{color:var(--coral-ink);width:18px;height:18px}
+  .e .after{height:80px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+</svg>
+
+<div class="label"><b>A</b> · Milchglas-Leiste <span>gleiche Sprache wie die Nav, feine Trennlinien, Icons in Koralle ohne Kreis</span></div>
+<div class="frame a"><div class="hero"><div class="bar">
+  <div><svg class="ic"><use href="#i-clock"/></svg><div><small class="k">Unterricht</small><div class="v">Mo–Fr ab 8:10</div></div></div>
+  <div><svg class="ic"><use href="#i-cal"/></svg><div><small class="k">Nächster freier Tag</small><div class="v">Di, 8. Dezember</div></div></div>
+  <div><svg class="ic"><use href="#i-phone"/></svg><div><small class="k">Sekretariat</small><div class="v">02253 / 81660</div></div></div>
+</div></div><div class="after"></div></div>
+
+<div class="label"><b>B</b> · Drei schwebende Karten <span>luftig, je ein farbiger Strich oben (Puzzle-Farben)</span></div>
+<div class="frame b"><div class="hero"><div class="cards">
+  <div><div class="row"><small class="k">Unterricht</small><svg class="ic"><use href="#i-clock"/></svg></div><div class="v">Mo–Fr ab 8:10</div></div>
+  <div><div class="row"><small class="k">Nächster freier Tag</small><svg class="ic"><use href="#i-cal"/></svg></div><div class="v">Di, 8. Dezember <em>Mariä Empfängnis</em></div></div>
+  <div><div class="row"><small class="k">Sekretariat</small><svg class="ic"><use href="#i-phone"/></svg></div><div class="v">02253 / 81660</div></div>
+</div></div><div class="after"></div></div>
+
+<div class="label"><b>C</b> · Im Hero, ohne Karte <span>am ruhigsten, die Infos werden Teil des Bildes</span></div>
+<div class="frame c"><div class="hero"><div class="strip"><div class="wrap">
+  <div><svg class="ic"><use href="#i-clock"/></svg><div><small class="k">Unterricht</small><div class="v">Mo–Fr ab 8:10</div></div></div>
+  <div><svg class="ic"><use href="#i-cal"/></svg><div><small class="k">Nächster freier Tag</small><div class="v">Di, 8. Dezember</div></div></div>
+  <div><svg class="ic"><use href="#i-phone"/></svg><div><small class="k">Sekretariat</small><div class="v">02253 / 81660</div></div></div>
+</div></div></div><div class="after"></div></div>
+
+<div class="label"><b>D</b> · Kalenderblatt als Blickfang <span>der freie Tag wird zum kleinen Abreißkalender</span></div>
+<div class="frame d"><div class="hero"><div class="card">
+  <div class="cal"><div class="sheet"><span>DEZ</span><b>8</b></div><div><small class="k">Nächster freier Tag</small><div class="v">Mariä Empfängnis</div></div></div>
+  <div class="it"><small class="k">Unterricht</small><div class="v">Mo–Fr ab 8:10</div></div>
+  <div class="it"><small class="k">Sekretariat</small><div class="v">02253 / 81660</div></div>
+</div></div><div class="after"></div></div>
+
+<div class="label"><b>E</b> · Eine schlanke Zeile <span>sehr dezent, alles auf einen Blick</span></div>
+<div class="frame e"><div class="hero"><div class="line">
+  <span><svg class="ic"><use href="#i-clock"/></svg>Unterricht <b>ab 8:10</b></span>
+  <span><svg class="ic"><use href="#i-cal"/></svg>Frei am <b>Di, 8. Dezember</b></span>
+  <span><svg class="ic"><use href="#i-phone"/></svg><b>02253 / 81660</b></span>
+</div></div><div class="after"></div></div>
+<div style="height:60px"></div>
+</body>
+</html>
