@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Infoleiste: Gliederung und Funktion – VS Teesdorf</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--cream:#F7F4EC;--sand:#EFEAE0;--line:#DDD6C8;--forest:#1F3D2E;--green:#2E5B45;--ink:#24312A;--muted:#5A645D;--coral:#C9714F;--coral-ink:#A0462A;--ok:#3E8E5E;
+        --serif:"Newsreader",Georgia,serif;--sans:"Hanken Grotesk",system-ui,sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}
+  *{box-sizing:border-box} body{margin:0;background:#E3DFD3;font:400 16px/1.5 var(--sans);color:var(--ink);hyphens:none}
+  .label{max-width:1200px;margin:56px auto 6px;padding:0 24px;font:600 .82rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .label b{color:var(--coral-ink)}
+  .why{max-width:1200px;margin:0 auto 14px;padding:0 24px;color:var(--muted);font-size:.95rem}
+  .frame{max-width:1200px;margin:0 auto;border-radius:22px;background:var(--cream);overflow:visible;position:relative}
+  .hero{position:relative;height:250px;border-radius:22px 22px 0 0;background:url(assets/header-foto.jpg) 60% 70%/cover}
+  .hero::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,#4F6B5A 0%,rgba(79,107,90,.75) 40%,transparent 80%)}
+  .after{height:120px}
+  .ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+  small.k{display:block;font:600 .72rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+  .v{font:400 1.35rem/1.2 var(--serif);color:var(--forest);white-space:nowrap}
+  .s{display:block;font-size:.84rem;color:var(--muted);margin-top:3px;white-space:nowrap}
+  .ph{color:var(--coral-ink)}
+
+  .bar{position:absolute;left:50%;bottom:-50px;transform:translateX(-50%);width:min(94%,1000px);display:grid;grid-template-columns:repeat(3,1fr);padding:10px;border-radius:22px;background:rgba(247,244,236,.82);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border:1px solid rgba(255,255,255,.55);box-shadow:0 24px 50px -30px rgba(31,61,46,.55);z-index:3}
+  .cell{position:relative;display:flex;gap:16px;align-items:center;padding:14px 22px;border-radius:16px;color:inherit;text-decoration:none}
+  .cell+.cell::before{content:"";position:absolute;left:0;top:18%;bottom:18%;width:1px;background:rgba(36,49,42,.12)}
+  .cell>.ic{color:var(--coral-ink)}
+  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:7px;box-shadow:0 0 0 0 rgba(62,142,94,.5);animation:pulse 2.4s infinite}
+  .dot.off{background:#B9B2A3;animation:none}
+  @keyframes pulse{70%{box-shadow:0 0 0 7px rgba(62,142,94,0)}100%{box-shadow:0 0 0 0 rgba(62,142,94,0)}}
+
+  /* 2 — klickbare Felder */
+  .link{transition:background .25s ease}
+  .link:hover{background:rgba(255,255,255,.8)}
+  .link .go{margin-left:auto;color:var(--forest);opacity:0;transform:translateX(-6px);transition:opacity .25s ease,transform .3s var(--ease)}
+  .link:hover .go{opacity:1;transform:none}
+
+  /* 3 — vier Felder mit Krankmeldung */
+  .four{grid-template-columns:repeat(4,1fr);width:min(96%,1100px)}
+  .four .cell{padding:14px 18px}
+  .alert>.ic{color:#fff;background:var(--coral-ink);border-radius:10px;padding:6px;width:32px;height:32px}
+
+  /* 4 — aufklappbar */
+  .open-cell{cursor:pointer;background:none;border:0;font:inherit;text-align:left;width:100%}
+  .open-cell .chev{margin-left:auto;width:8px;height:8px;border-right:1.5px solid var(--forest);border-bottom:1.5px solid var(--forest);transform:rotate(45deg);transition:transform .3s var(--ease)}
+  .open-cell[aria-expanded="true"] .chev{transform:rotate(-135deg)}
+  .open-cell:hover{background:rgba(255,255,255,.8)}
+  .drop{grid-column:1/-1;display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}
+  .drop.on{grid-template-rows:1fr}
+  .drop>div{overflow:hidden}
+  .drop ul{list-style:none;margin:8px 12px 6px;padding:14px 10px 4px;border-top:1px solid rgba(36,49,42,.12);display:grid;grid-template-columns:repeat(3,1fr);gap:6px 26px}
+  .drop li{display:flex;justify-content:space-between;gap:14px;padding:6px 0;border-bottom:1px dashed var(--line)}
+  .drop li b{font-weight:500}
+  .drop li span{color:var(--muted)}
+  .drop .all{grid-column:1/-1;border:0;justify-content:flex-end;padding-top:6px}
+  .drop .all a{color:var(--forest);font-weight:600;text-decoration:none}
+
+  /* 5 — Hinweisfeld je nach Lage */
+  .notice{grid-template-columns:1.25fr 1fr 1fr}
+  .note{background:rgba(201,113,79,.12)}
+  .note>.ic{color:var(--coral-ink)}
+  .note .v{color:var(--coral-ink)}
+  .switch{max-width:1200px;margin:10px auto 0;padding:0 24px;display:flex;gap:8px;flex-wrap:wrap}
+  .switch button{font:500 .85rem var(--sans);padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer}
+  .switch button.on{background:var(--forest);color:#fff;border-color:var(--forest)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.8"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+</svg>
+
+<div class="label"><b>1</b> · Lebendig: „Was gilt heute?“</div>
+<p class="why">Jedes Feld beantwortet eine Frage, die Eltern morgens wirklich haben. Der Status rechnet sich selbst aus Uhrzeit und Terminliste: Unterricht heute ja/nein, Sekretariat gerade erreichbar, Countdown zum freien Tag.</p>
+<div class="frame"><div class="hero"><div class="bar">
+  <div class="cell"><svg class="ic"><use href="#i-clock"/></svg><div><small class="k">Heute</small><div class="v" id="l-today">Unterricht 8:10–12:45</div><span class="s" id="l-today-s">Mittwoch, Ganztag bis 16:00 <span class="ph">[Zeiten folgen]</span></span></div></div>
+  <div class="cell"><svg class="ic"><use href="#i-cal"/></svg><div><small class="k">Nächster freier Tag</small><div class="v">Di, 8. Dezember</div><span class="s" id="l-count">Mariä Empfängnis · in 2 Tagen</span></div></div>
+  <div class="cell"><svg class="ic"><use href="#i-phone"/></svg><div><small class="k">Sekretariat</small><div class="v">02253 / 81660</div><span class="s"><i class="dot" id="l-dot"></i><span id="l-open">jetzt erreichbar · bis 12:00</span></span></div></div>
+</div></div><div class="after"></div></div>
+
+<div class="label"><b>2</b> · Jedes Feld führt weiter</div>
+<p class="why">Gleiche Ruhe, aber jedes Feld ist ein Link: Uhrzeit → Unterrichtszeiten, freier Tag → alle Termine, Telefon → am Handy direkt anrufen. Beim Hover erscheint ein Pfeil.</p>
+<div class="frame"><div class="hero"><div class="bar">
+  <a class="cell link" href="#"><svg class="ic"><use href="#i-clock"/></svg><div><small class="k">Unterricht</small><div class="v">Mo–Fr ab 8:10</div><span class="s">Alle Unterrichtszeiten</span></div><svg class="ic go"><use href="#i-arrow"/></svg></a>
+  <a class="cell link" href="#"><svg class="ic"><use href="#i-cal"/></svg><div><small class="k">Nächster freier Tag</small><div class="v">Di, 8. Dezember</div><span class="s">Termine 2026/27</span></div><svg class="ic go"><use href="#i-arrow"/></svg></a>
+  <a class="cell link" href="tel:+43225381660"><svg class="ic"><use href="#i-phone"/></svg><div><small class="k">Sekretariat</small><div class="v">02253 / 81660</div><span class="s">Anrufen</span></div><svg class="ic go"><use href="#i-arrow"/></svg></a>
+</div></div><div class="after"></div></div>
+
+<div class="label"><b>3</b> · Vier Felder mit Krankmeldung</div>
+<p class="why">Die häufigste Morgenfrage ist „Wie melde ich mein Kind krank?“. Ein eigenes Feld mit klarer Handlung, farblich leicht hervorgehoben.</p>
+<div class="frame"><div class="hero"><div class="bar four">
+  <div class="cell"><svg class="ic"><use href="#i-clock"/></svg><div><small class="k">Unterricht</small><div class="v">ab 8:10</div></div></div>
+  <div class="cell"><svg class="ic"><use href="#i-cal"/></svg><div><small class="k">Frei am</small><div class="v">Di, 8. Dez.</div></div></div>
+  <div class="cell"><svg class="ic"><use href="#i-phone"/></svg><div><small class="k">Sekretariat</small><div class="v">02253 / 81660</div></div></div>
+  <a class="cell link alert" href="#"><svg class="ic"><use href="#i-bed"/></svg><div><small class="k">Kind krank?</small><div class="v">bis 7:45 melden</div><span class="s ph">[Regel der Schule]</span></div></a>
+</div></div><div class="after"></div></div>
+
+<div class="label"><b>4</b> · Aufklappbar: mehr Termine auf Wunsch</div>
+<p class="why">Ruhig wie A, aber ein Klick auf „Freie Tage“ klappt die nächsten Termine direkt in der Leiste auf, ohne Seitenwechsel. Probier es aus.</p>
+<div class="frame"><div class="hero"><div class="bar">
+  <div class="cell"><svg class="ic"><use href="#i-clock"/></svg><div><small class="k">Unterricht</small><div class="v">Mo–Fr ab 8:10</div></div></div>
+  <button class="cell open-cell" aria-expanded="false" aria-controls="dr"><svg class="ic" style="color:var(--coral-ink)"><use href="#i-cal"/></svg><div><small class="k">Nächster freier Tag</small><div class="v">Di, 8. Dezember</div></div><i class="chev"></i></button>
+  <div class="cell"><svg class="ic"><use href="#i-phone"/></svg><div><small class="k">Sekretariat</small><div class="v">02253 / 81660</div></div></div>
+  <div class="drop" id="dr"><div><ul>
+    <li><b>Mariä Empfängnis</b><span>Di, 8.12.</span></li>
+    <li><b>Weihnachtsferien</b><span>24.12.–6.1.</span></li>
+    <li><b>Semesterferien</b><span>1.–6.2.</span></li>
+    <li><b>Osterferien</b><span>27.3.–6.4.</span></li>
+    <li><b>Staatsfeiertag</b><span>Fr, 1.5.</span></li>
+    <li><b>Christi Himmelfahrt</b><span>Do, 14.5.</span></li>
+    <li class="all"><a href="#">Alle Termine 2026/27 →</a></li>
+  </ul></div></div>
+</div></div><div class="after" style="height:170px"></div></div>
+
+<div class="label"><b>5</b> · Hinweisfeld je nach Lage</div>
+<p class="why">Das erste Feld wechselt automatisch: normal zeigt es den Unterricht, in den Ferien den Wiederbeginn, bei einer Meldung (Schikurs, Schneechaos, Elternabend) diese Meldung in Koralle. Die Betreuerin trägt sie im CMS ein, mit Ablaufdatum.</p>
+<div class="frame"><div class="hero"><div class="bar notice" id="n-bar">
+  <div class="cell" id="n-cell"><svg class="ic"><use href="#i-clock" id="n-ic"/></svg><div><small class="k" id="n-k">Unterricht</small><div class="v" id="n-v">Mo–Fr ab 8:10</div><span class="s" id="n-s">Ganztag bis 16:00</span></div></div>
+  <div class="cell"><svg class="ic"><use href="#i-cal"/></svg><div><small class="k">Nächster freier Tag</small><div class="v">Di, 8. Dezember</div></div></div>
+  <div class="cell"><svg class="ic"><use href="#i-phone"/></svg><div><small class="k">Sekretariat</small><div class="v">02253 / 81660</div></div></div>
+</div></div><div class="after"></div></div>
+<div class="switch"><button class="on" data-m="normal">Normaltag</button><button data-m="ferien">In den Ferien</button><button data-m="hinweis">Mit Hinweis</button></div>
+<div style="height:70px"></div>
+
+<script>
+  // 1: Status live (Beispielzeiten, Platzhalter)
+  const now=new Date(),d=now.getDay(),h=now.getHours()+now.getMinutes()/60,school=d>0&&d<6;
+  if(!school){document.getElementById("l-today").textContent="Kein Unterricht";document.getElementById("l-today-s").innerHTML="Wochenende · Montag ab 8:10"}
+  const open=school&&h>=7.5&&h<12;
+  if(!open){document.getElementById("l-dot").classList.add("off");document.getElementById("l-open").textContent=school&&h<7.5?"öffnet um 7:30":"wieder morgen ab 7:30"}
+  const target=new Date(now.getFullYear(),11,8),days=Math.ceil((target-new Date(now.toDateString()))/864e5);
+  document.getElementById("l-count").textContent="Mariä Empfängnis · "+(days===0?"heute":days===1?"morgen":"in "+days+" Tagen");
+  // 4: aufklappen
+  const ob=document.querySelector(".open-cell"),dr=document.getElementById("dr");
+  ob.addEventListener("click",()=>{const o=ob.getAttribute("aria-expanded")!=="true";ob.setAttribute("aria-expanded",o);dr.classList.toggle("on",o)});
+  // 5: Lagen
+  const M={normal:["i-clock","Unterricht","Mo–Fr ab 8:10","Ganztag bis 16:00",0],ferien:["i-cal","Weihnachtsferien","Schulbeginn Do, 7. Jänner","Sekretariat geschlossen",0],hinweis:["i-bell","Hinweis · bis 11.12.","Elternabend Do, 10.12.","19:00 im Turnsaal · mehr lesen",1]};
+  document.querySelectorAll(".switch button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".switch button").forEach(x=>x.classList.toggle("on",x===b));const [ic,k,v,s,n]=M[b.dataset.m];document.getElementById("n-ic").setAttribute("href","#"+ic);document.getElementById("n-k").textContent=k;document.getElementById("n-v").textContent=v;document.getElementById("n-s").textContent=s;document.getElementById("n-cell").classList.toggle("note",!!n)}));
+</script>
+</body>
+</html>
