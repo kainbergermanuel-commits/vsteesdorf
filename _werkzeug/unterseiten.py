@@ -164,6 +164,16 @@ CSS = """  .hero.page{min-height:420px;align-items:flex-end}
   .next a:hover{background:var(--sand)}
   .err{text-align:center;padding:40px 0}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .hero.page.photo{min-height:min(78vh,640px)}
+  .hero.page.photo>img{object-position:50% 38%}
+  .team.real figure{padding:0 0 16px;overflow:hidden}
+  .team.real img{width:100%;height:auto;aspect-ratio:4/5;border-radius:0;margin:0 0 14px;opacity:1;object-fit:cover;object-position:50% 25%}
+  .team.real b,.team.real small{padding:0 12px;display:block}
+  .lead{display:grid;grid-template-columns:200px 1fr;gap:30px;align-items:center;margin-top:24px;padding:22px;border-radius:20px;background:#fff;box-shadow:0 0 0 1px var(--line)}
+  .lead img{width:200px;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%;border-radius:14px}
+  .lead b{display:block;font:500 1.6rem var(--serif);color:var(--forest)}
+  .lead span{color:var(--muted)}
+  @media (max-width:760px){.lead{grid-template-columns:1fr}.lead img{width:100%;max-width:260px}.hero.page.photo{min-height:520px}}
   .err img{width:220px;margin:0 auto 10px;display:block}
   .intro-row img,.err img,.map img{mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 52%,transparent 71%);mask-image:radial-gradient(circle at 50% 50%,#000 52%,transparent 71%)}
   @media (max-width:760px){
@@ -212,18 +222,18 @@ FREI = [  # (Bezeichnung, Wochentag/Spanne, Startdatum ISO, Enddatum ISO)
 ]
 
 PAGES = {}
-def page(slug, menu, title, lede, body, group=None, crumb=None, wide=False, nexts=None):
-    PAGES[slug] = dict(menu=menu, title=title, lede=lede, body=body, group=group, crumb=crumb, wide=wide, nexts=nexts)
+def page(slug, menu, title, lede, body, group=None, crumb=None, wide=False, nexts=None, photo=None):
+    PAGES[slug] = dict(menu=menu, title=title, lede=lede, body=body, group=group, crumb=crumb, wide=wide, nexts=nexts, photo=photo)
 
 NOTE = '<div class="ph-note"><svg class="ic"><use href="#i-info"/></svg><span>{}</span></div>'
 NOTE_STD = NOTE.format("Entwurf: Texte mit Platzhalter-Markierung stimmt die Schule ab. Fotos von Personen kommen nur mit Einverständnis.")
 
 # ---- Unsere Schule
-page("team", "Team", "Unser Team", "Lehrerinnen, Lehrer und Schulleitung der Volksschule Teesdorf.", NOTE_STD +
-  "<h2>Schulleitung</h2>" + P(f"Kurze Vorstellung der Schulleitung, gern mit Foto. {TBD}") +
-  "<h2>Lehrerinnen und Lehrer</h2>" + P(f"Porträts nur mit Einverständnis jeder Lehrkraft, sonst Name und Klasse ohne Bild. {TBD}") +
-  '<div class="team">' + "".join(f'<figure><img src="assets/maskottchen.jpg" alt=""><b>Name</b><small>{r}</small></figure>' for r in ["Schulleitung", "Vorschulklasse", "Klasse 1a", "Klasse 1b", "Klasse 2a", "Klasse 2b", "Klasse 3a", "Klasse 3b", "Klasse 4a", "Klasse 4b", "Religion", "Werken"]) + "</div>" +
-  "<h2>Außerdem bei uns</h2>" + cards([("i-phone", "Sekretariat", f"Name und Erreichbarkeit {TBD}"), ("i-sun", "Freizeitpädagogik", f"Team der Volkshilfe {TBD}"), ("i-leaf", "Schulwart", f"Name {TBD}")]), "schule")
+page("team", "Team", "Unser Team", "Schulleitung, Lehrerinnen und Lehrer der Volksschule Teesdorf.", NOTE.format("Entwurf: Fotos und Namen stammen von der bisherigen Schulwebsite. Klasse bzw. Fach je Person ergänzt die Schule.") +
+  '<h2>Schulleitung</h2><div class="lead"><img src="assets/team/dietrich.jpg" alt="Isabella Dietrich"><div><b>Isabella Dietrich</b><span>Schulleiterin</span>' + P(f"Ein paar Sätze zur Begrüßung durch die Schulleitung. {TBD}") + '</div></div>' +
+  "<h2>Lehrerinnen und Lehrer</h2>" +
+  f'<div class="team real"><figure><img src="assets/team/bauer.jpg" alt="Manuela Bauer" loading="lazy"><b>Manuela Bauer</b><small>Klasse/Fach {TBD}</small></figure><figure><img src="assets/team/christ.jpg" alt="Katharina Christ" loading="lazy"><b>Katharina Christ</b><small>Klasse/Fach {TBD}</small></figure><figure><img src="assets/team/edelbacher.jpg" alt="Barbara Edelbacher" loading="lazy"><b>Barbara Edelbacher</b><small>Klasse/Fach {TBD}</small></figure><figure><img src="assets/team/froehlich.jpg" alt="Corina Fröhlich" loading="lazy"><b>Corina Fröhlich</b><small>Klasse/Fach {TBD}</small></figure><figure><img src="assets/team/grassl.jpg" alt="Manuela Grassl" loading="lazy"><b>Manuela Grassl</b><small>Klasse/Fach {TBD}</small></figure><figure><img src="assets/team/griessler.jpg" alt="Julia Griessler" loading="lazy"><b>Julia Griessler</b><small>Klasse/Fach {TBD}</small></figure><figure><img src="assets/team/ilter.jpg" alt="Emine Ilter" loading="lazy"><b>Emine Ilter</b><small>Klasse/Fach {TBD}</small></figure><figure><img src="assets/team/koeymen.jpg" alt="Sinem Köymen" loading="lazy"><b>Sinem Köymen</b><small>Klasse/Fach {TBD}</small></figure><figure><img src="assets/team/laufer.jpg" alt="Andrea Laufer" loading="lazy"><b>Andrea Laufer</b><small>Klasse/Fach {TBD}</small></figure><figure><img src="assets/team/lendway.jpg" alt="Iris Lendway" loading="lazy"><b>Iris Lendway</b><small>Klasse/Fach {TBD}</small></figure><figure><img src="assets/team/maucha-hager.jpg" alt="Elisabeth Maucha-Hager" loading="lazy"><b>Elisabeth Maucha-Hager</b><small>Klasse/Fach {TBD}</small></figure><figure><img src="assets/team/mitterecker.jpg" alt="Ulrike Mitterecker" loading="lazy"><b>Ulrike Mitterecker</b><small>Klasse/Fach {TBD}</small></figure><figure><img src="assets/team/oguz.jpg" alt="Zeynep Oguz" loading="lazy"><b>Zeynep Oguz</b><small>Klasse/Fach {TBD}</small></figure><figure><img src="assets/team/panzenboeck.jpg" alt="Martina Panzenböck" loading="lazy"><b>Martina Panzenböck</b><small>Klasse/Fach {TBD}</small></figure><figure><img src="assets/team/schalk.jpg" alt="Maritta Schalk" loading="lazy"><b>Maritta Schalk</b><small>Klasse/Fach {TBD}</small></figure><figure><img src="assets/team/schierhuber.jpg" alt="Barbara Schierhuber" loading="lazy"><b>Barbara Schierhuber</b><small>Klasse/Fach {TBD}</small></figure><figure><img src="assets/team/seidl.jpg" alt="Nina Seidl" loading="lazy"><b>Nina Seidl</b><small>Klasse/Fach {TBD}</small></figure><figure><img src="assets/team/stahleder.jpg" alt="Alina Stahleder" loading="lazy"><b>Alina Stahleder</b><small>Klasse/Fach {TBD}</small></figure><figure><img src="assets/team/stock.jpg" alt="Magdalena Stock" loading="lazy"><b>Magdalena Stock</b><small>Klasse/Fach {TBD}</small></figure></div>' +
+  "<h2>Außerdem bei uns</h2>" + cards([("i-phone", "Sekretariat", f"Name und Erreichbarkeit {TBD}"), ("i-sun", "Freizeitpädagogik", f"Team der Volkshilfe {TBD}"), ("i-leaf", "Schulwart", f"Name {TBD}")]), "schule", photo=("assets/team/lehrerteam.jpg", "Das Lehrerteam der Volksschule Teesdorf auf der Treppe im Schulhaus"))
 page("schulprofil", "Schulprofil", "Schulprofil", "Schwerpunkte und Angebote, die unseren Schulalltag prägen.", NOTE_STD +
   mascot("m-lesen.png", "<h2>Was uns ausmacht</h2>" + P("Rund 260 Kinder aus Teesdorf, Tattendorf, Günselsdorf und Blumau-Neurißhof lernen bei uns, in der Vorschulklasse und in zwölf Klassen.") + P(f"Ein bis zwei Sätze zum besonderen Profil der Schule. {TBD}")) +
   cards([("i-sun", "Ganztags", "Mittagessen und gelenkte Lernzeit, gemeinsam mit der Volkshilfe."), ("i-book", "Lesen", "Lesepartnerschaften zwischen älteren und jüngeren Klassen."), ("i-leaf", "Draußen", "Wandertage, Lehrausgänge und Projekttage.")]) +
@@ -321,7 +331,8 @@ def build(slug, d):
         crumbs = '<a href="index.html">Start</a>' + (f' · <a href="{d["crumb"][0]}">{d["crumb"][1]}</a>' if d["crumb"] else "") + " · " + d["menu"]; group = None
     nexts = f'<div class="next"><span>{label}</span>' + "".join(f'<a href="{s}.html">{t}</a>' for s, t, *_ in group if s != slug) + "</div>" if group else ""
     main = f'''<main>
-  <div class="hero page" data-dark>
+  <div class="hero page{' photo' if d['photo'] else ''}" data-dark>
+    {f'<img src="{d["photo"][0]}" alt="{d["photo"][1]}">' if d['photo'] else ''}
     {svg}
     <div class="wrap">
       <div class="text">
