@@ -146,6 +146,29 @@
 
   /* Kontakt */
   .contact .split{grid-template-columns:1.1fr .9fr;align-items:start}
+  .clist{list-style:none;margin:30px 0 0;padding:0}
+  .clist li{display:grid;grid-template-columns:28px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
+  .clist li:last-child{border-bottom:0}
+  .clist .ic{color:var(--coral-ink);margin-top:2px}
+  .clist small{display:block;font:600 .8rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .clist b{font-weight:500;color:var(--forest);font-size:1.08rem}
+  .clist span{color:var(--muted)}
+  .cnote{margin:18px 0 0;color:var(--muted);max-width:460px}
+  .contact .split{align-items:center}
+  .mapbox{position:relative;padding-top:70px}
+  .map{position:relative;border-radius:24px;overflow:hidden;background:#EEF0E4;box-shadow:0 24px 50px -32px rgba(31,61,46,.6);aspect-ratio:4/3}
+  .map>svg{display:block;width:100%;height:100%}
+  .mapguide{position:absolute;left:22px;top:0;width:118px;z-index:2;filter:drop-shadow(0 8px 10px rgba(31,61,46,.2));transform-origin:50% 100%;transition:transform .4s var(--ease)}
+  .mapbox:hover .mapguide{transform:rotate(-4deg) translateY(-3px)}
+  .mapsay{position:absolute;left:150px;top:14px;z-index:2;background:#fff;padding:8px 14px;border-radius:14px;font:400 1.1rem var(--serif);color:var(--forest);box-shadow:0 12px 26px -18px rgba(31,61,46,.5)}
+  .mapsay::before{content:"";position:absolute;left:-6px;top:50%;width:12px;height:12px;background:#fff;transform:translateY(-50%) rotate(45deg);border-radius:2px}
+  .mpin{position:absolute;left:52%;top:43%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center}
+  .mpin svg{width:40px;height:40px;filter:drop-shadow(0 5px 6px rgba(31,61,46,.3))}
+  .mpin span{margin-top:2px;background:var(--forest);color:#fff;font:600 .82rem var(--sans);padding:5px 10px;border-radius:9px;white-space:nowrap}
+  .map a.route{position:absolute;right:16px;bottom:16px;display:inline-flex;gap:8px;align-items:center;padding:10px 16px;border-radius:14px;background:#B05A3A;color:#fff;text-decoration:none;font-weight:600;font-size:.95rem;transition:background .3s ease,transform .3s var(--ease)}
+  .map a.route:hover{background:var(--coral-ink);transform:translateY(-2px)}
+  .map a.route .ic{width:18px;height:18px}
+  @media (max-width:760px){.mapguide{width:96px;left:12px}.mapbox{padding-top:58px}.mapsay{left:116px;top:10px;font-size:1rem}}
   .contact dl{margin:34px 0 0;display:grid;grid-template-columns:170px 1fr;row-gap:14px;column-gap:20px}
   .contact dt{font:600 .82rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding-top:4px}
   .contact dd{margin:0}
@@ -563,16 +586,31 @@
       <div>
         <span class="over">Kontakt</span>
         <h2>So erreichen Sie uns</h2>
-        <dl>
-          <dt><svg class="ic"><use href="#i-pin"/></svg>Adresse</dt><dd>Alfred-Schedewy-Straße 10<br>2524 Teesdorf</dd>
-          <dt><svg class="ic"><use href="#i-phone"/></svg>Telefon</dt><dd><a class="tlink" href="tel:+43225381660">02253 / 81660</a></dd>
-          <dt><svg class="ic"><use href="#i-mail"/></svg>E-Mail</dt><dd><a class="tlink" href="mailto:vs.teesdorf@noeschule.at">vs.teesdorf@noeschule.at</a></dd>
-          <dt><svg class="ic"><use href="#i-clock"/></svg>Sekretariat</dt><dd>[Öffnungszeiten folgen]</dd>
-        </dl>
+        <ul class="clist">
+          <li><svg class="ic"><use href="#i-pin"/></svg><div><small>Adresse</small><b>Alfred-Schedewy-Straße 10, 2524 Teesdorf</b></div></li>
+          <li><svg class="ic"><use href="#i-phone"/></svg><div><small>Telefon</small><b><a class="tlink" href="tel:+43225381660">02253 / 81660</a></b></div></li>
+          <li><svg class="ic"><use href="#i-mail"/></svg><div><small>E-Mail</small><b><a class="tlink" href="mailto:vs.teesdorf@noeschule.at">vs.teesdorf@noeschule.at</a></b></div></li>
+          <li><svg class="ic"><use href="#i-clock"/></svg><div><small>Sekretariat</small><span>[Öffnungszeiten folgen]</span></div></li>
+        </ul>
+        <p class="cnote">Für ein Gespräch mit Lehrerinnen und Lehrern vereinbaren Sie bitte einen Termin über das Sekretariat.</p>
       </div>
-      <div class="card">
-        <img src="assets/maskottchen.jpg" alt="Das Puzzle-Maskottchen der Schule">
-        <p><b>Schauen Sie vorbei</b>Für ein Gespräch mit Lehrerinnen und Lehrern vereinbaren Sie bitte einen Termin über das Sekretariat.</p>
+      <div class="mapbox">
+        <img class="mapguide" src="assets/m-winken-frei.png" alt="">
+        <span class="mapsay">Hier sind wir!</span>
+        <div class="map">
+          <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="400" height="300" fill="#EEF0E4"/>
+            <path d="M0 210 C90 190 150 240 240 215 S360 170 400 185 V300 H0Z" fill="#DCE5D2"/>
+            <path d="M-10 120 C80 110 160 150 230 128 S350 90 410 100" stroke="#fff" stroke-width="14" fill="none" stroke-linecap="round"/>
+            <path d="M200 -10 C195 80 215 150 205 310" stroke="#fff" stroke-width="10" fill="none"/>
+            <path d="M40 260 C120 230 170 280 260 250" stroke="#fff" stroke-width="7" fill="none"/>
+            <path d="M300 0 C310 60 290 120 320 300" stroke="#9FC2D6" stroke-width="6" fill="none" opacity=".7"/>
+            <g fill="#C9D8BF"><circle cx="70" cy="60" r="16"/><circle cx="95" cy="70" r="12"/><circle cx="340" cy="230" r="18"/><circle cx="360" cy="250" r="11"/><circle cx="130" cy="190" r="10"/></g>
+            <g fill="#E6DCCB"><rect x="240" y="60" width="26" height="18" rx="3"/><rect x="150" y="70" width="20" height="16" rx="3"/><rect x="250" y="160" width="22" height="16" rx="3"/><rect x="120" y="140" width="18" height="14" rx="3"/></g>
+          </svg>
+          <div class="mpin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s-7.5-6.6-7.5-12.2a7.5 7.5 0 0 1 15 0C19.5 15.4 12 22 12 22z" fill="#B05A3A"/><circle cx="12" cy="9.8" r="2.8" fill="#fff"/></svg><span>VS Teesdorf</span></div>
+          <a class="route" href="https://www.openstreetmap.org/search?query=Alfred-Schedewy-Stra%C3%9Fe%2010%2C%202524%20Teesdorf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-pin"/></svg>Route planen</a>
+        </div>
       </div>
     </div>
   </section>

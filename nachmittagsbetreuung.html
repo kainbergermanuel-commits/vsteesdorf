@@ -146,6 +146,29 @@
 
   /* Kontakt */
   .contact .split{grid-template-columns:1.1fr .9fr;align-items:start}
+  .clist{list-style:none;margin:30px 0 0;padding:0}
+  .clist li{display:grid;grid-template-columns:28px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
+  .clist li:last-child{border-bottom:0}
+  .clist .ic{color:var(--coral-ink);margin-top:2px}
+  .clist small{display:block;font:600 .8rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .clist b{font-weight:500;color:var(--forest);font-size:1.08rem}
+  .clist span{color:var(--muted)}
+  .cnote{margin:18px 0 0;color:var(--muted);max-width:460px}
+  .contact .split{align-items:center}
+  .mapbox{position:relative;padding-top:70px}
+  .map{position:relative;border-radius:24px;overflow:hidden;background:#EEF0E4;box-shadow:0 24px 50px -32px rgba(31,61,46,.6);aspect-ratio:4/3}
+  .map>svg{display:block;width:100%;height:100%}
+  .mapguide{position:absolute;left:22px;top:0;width:118px;z-index:2;filter:drop-shadow(0 8px 10px rgba(31,61,46,.2));transform-origin:50% 100%;transition:transform .4s var(--ease)}
+  .mapbox:hover .mapguide{transform:rotate(-4deg) translateY(-3px)}
+  .mapsay{position:absolute;left:150px;top:14px;z-index:2;background:#fff;padding:8px 14px;border-radius:14px;font:400 1.1rem var(--serif);color:var(--forest);box-shadow:0 12px 26px -18px rgba(31,61,46,.5)}
+  .mapsay::before{content:"";position:absolute;left:-6px;top:50%;width:12px;height:12px;background:#fff;transform:translateY(-50%) rotate(45deg);border-radius:2px}
+  .mpin{position:absolute;left:52%;top:43%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center}
+  .mpin svg{width:40px;height:40px;filter:drop-shadow(0 5px 6px rgba(31,61,46,.3))}
+  .mpin span{margin-top:2px;background:var(--forest);color:#fff;font:600 .82rem var(--sans);padding:5px 10px;border-radius:9px;white-space:nowrap}
+  .map a.route{position:absolute;right:16px;bottom:16px;display:inline-flex;gap:8px;align-items:center;padding:10px 16px;border-radius:14px;background:#B05A3A;color:#fff;text-decoration:none;font-weight:600;font-size:.95rem;transition:background .3s ease,transform .3s var(--ease)}
+  .map a.route:hover{background:var(--coral-ink);transform:translateY(-2px)}
+  .map a.route .ic{width:18px;height:18px}
+  @media (max-width:760px){.mapguide{width:96px;left:12px}.mapbox{padding-top:58px}.mapsay{left:116px;top:10px;font-size:1rem}}
   .contact dl{margin:34px 0 0;display:grid;grid-template-columns:170px 1fr;row-gap:14px;column-gap:20px}
   .contact dt{font:600 .82rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding-top:4px}
   .contact dd{margin:0}
