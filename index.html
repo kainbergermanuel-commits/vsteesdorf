@@ -224,9 +224,7 @@
     nav ul{gap:26px}
     nav a{color:var(--ink)}
     nav a:hover{color:var(--forest)}
-    nav a.pill,header.solid nav a.pill{overflow:hidden;isolation:isolate;background:#B05A3A;border-color:#B05A3A;color:#fff;border-radius:16px;transition:background .3s ease,border-color .3s ease,transform .3s var(--ease)}
-    nav a.pill::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.38) 50%,transparent 70%);transform:translateX(-120%);transition:none}
-    nav a.pill:hover::before{transform:translateX(120%);transition:transform .7s var(--ease)}
+    nav a.pill,header.solid nav a.pill{background:#B05A3A;border-color:#B05A3A;color:#fff;border-radius:16px;transition:background .3s ease,border-color .3s ease,transform .3s var(--ease)}
     nav a.pill:hover,header.solid nav a.pill:hover{background:var(--coral-ink);border-color:var(--coral-ink);color:#fff;transform:translateY(-2px) rotate(-3deg) scale(1.06)}
     .nav-logo{display:block;margin-right:6px;padding-right:24px;border-right:1px solid rgba(36,49,42,.14)}
     .nav-logo a{display:flex;align-items:center;gap:11px;padding:0 4px 0 0;position:relative;color:var(--forest)}
