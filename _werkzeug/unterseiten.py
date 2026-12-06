@@ -164,11 +164,13 @@ CSS = """  .hero.page{min-height:420px;align-items:flex-end}
   .next a:hover{background:var(--sand)}
   .err{text-align:center;padding:40px 0}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  .hero.page.photo{display:block;min-height:0}
-  .hero.page.photo>img{position:relative;display:block;height:min(74vh,660px);object-position:50% 9%;animation:none}
-  .hero.page.photo::before{background:linear-gradient(180deg,rgba(31,61,46,.55) 0%,rgba(31,61,46,0) 20%),linear-gradient(0deg,rgba(31,61,46,.9) 0%,rgba(31,61,46,0) 7%);height:min(74vh,660px)}
-  .hero.page.photo .waves{display:none}
-  .hero.page.photo .text{padding:34px 0 48px}
+  .hero.page.photo{min-height:0;align-items:center}
+  .hero.page.photo .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:center;padding-top:120px;padding-bottom:80px}
+  .hero.page.photo .text{padding:0}
+  .polar{margin:0;background:#FBF9F3;padding:14px 14px 56px;border-radius:6px;transform:rotate(2.2deg);box-shadow:0 30px 50px -24px rgba(0,0,0,.55);position:relative;animation:rise 1s var(--ease) both .15s}
+  .polar img{width:100%;aspect-ratio:4/3.3;object-fit:cover;object-position:50% 12%;border-radius:3px;display:block}
+  .polar figcaption{position:absolute;left:0;right:0;bottom:14px;text-align:center;font:italic 400 1.35rem var(--serif);color:var(--forest)}
+  .polar::before{content:"";position:absolute;top:-14px;left:50%;width:110px;height:30px;transform:translateX(-50%) rotate(-3deg);background:rgba(232,185,164,.75);border-radius:3px;z-index:1}
   .team.real figure{position:relative;padding:0;aspect-ratio:4/5;overflow:hidden;box-shadow:0 18px 36px -26px rgba(31,61,46,.55);text-align:left;background:#ddd}
   .team.real img{position:absolute;inset:0;width:100%;height:100%;margin:0;border-radius:0;opacity:1;object-fit:cover;object-position:50% 22%;transition:transform .6s var(--ease)}
   .team.real figure:hover img{transform:scale(1.04)}
@@ -179,7 +181,7 @@ CSS = """  .hero.page{min-height:420px;align-items:flex-end}
   .lead img{width:200px;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%;border-radius:14px}
   .lead b{display:block;font:500 1.6rem var(--serif);color:var(--forest)}
   .lead span{color:var(--muted)}
-  @media (max-width:760px){.lead{grid-template-columns:1fr}.lead img{width:100%;max-width:260px}.hero.page.photo>img,.hero.page.photo::before{height:58vh}}
+  @media (max-width:760px){.lead{grid-template-columns:1fr}.lead img{width:100%;max-width:260px}.hero.page.photo .wrap{grid-template-columns:1fr;gap:34px;padding-top:110px;padding-bottom:50px}.polar{transform:rotate(1.5deg)}}
   .err img{width:220px;margin:0 auto 10px;display:block}
   .intro-row img,.err img,.map img{mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 52%,transparent 71%);mask-image:radial-gradient(circle at 50% 50%,#000 52%,transparent 71%)}
   @media (max-width:760px){
@@ -338,7 +340,6 @@ def build(slug, d):
     nexts = f'<div class="next"><span>{label}</span>' + "".join(f'<a href="{s}.html">{t}</a>' for s, t, *_ in group if s != slug) + "</div>" if group else ""
     main = f'''<main>
   <div class="hero page{' photo' if d['photo'] else ''}" data-dark>
-    {f'<img src="{d["photo"][0]}" alt="{d["photo"][1]}">' if d['photo'] else ''}
     {svg}
     <div class="wrap">
       <div class="text">
@@ -346,6 +347,7 @@ def build(slug, d):
         <h1>{d['title']}</h1>
         <p class="sub">{d['lede']}</p>
       </div>
+      {f'<figure class="polar"><img src="{d["photo"][0]}" alt="{d["photo"][1]}"><figcaption>Unser Team 2026/27</figcaption></figure>' if d['photo'] else ''}
     </div>
   </div>
   <section class="pagebody{' wide' if d['wide'] else ''}">
