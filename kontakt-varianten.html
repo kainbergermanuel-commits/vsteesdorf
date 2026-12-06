@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kontakt-Button-Varianten – VS Teesdorf</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--cream:#F7F4EC;--sand:#EFEAE0;--line:#DDD6C8;--forest:#1F3D2E;--green:#2E5B45;--ink:#24312A;--muted:#5A645D;--coral:#C9714F;--coral-ink:#A0462A;
+        --serif:"Newsreader",Georgia,serif;--sans:"Hanken Grotesk",system-ui,sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}
+  *{box-sizing:border-box} body{margin:0;background:#E3DFD3;font:400 16px/1.6 var(--sans);color:var(--ink)}
+  .label{max-width:1200px;margin:48px auto 12px;padding:0 24px;font:600 .82rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .label b{color:var(--coral-ink)} .label span{text-transform:none;letter-spacing:0;font-weight:400;margin-left:8px}
+  .stage{position:relative;max-width:1200px;height:150px;margin:0 auto;border-radius:22px;overflow:hidden;background:url(assets/header-foto.jpg) 60% 50%/cover}
+  .stage::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(70,94,80,.85),rgba(70,94,80,.3) 60%,transparent)}
+  .ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+  /* Nav wie auf der Seite */
+  .nav{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:min(64vw,760px);display:flex;align-items:center;gap:26px;padding:7px;border-radius:22px;background:rgba(247,244,236,.55);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border:1px solid rgba(255,255,255,.45);box-shadow:0 14px 34px -22px rgba(31,61,46,.55);z-index:2}
+  .nav img{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#FAF8F2;box-shadow:0 0 0 1px var(--line);margin-right:auto}
+  .nav>span{font-weight:500;font-size:.95rem;position:relative}
+  .nav .on{color:var(--forest)}
+  .nav .on::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:var(--coral)}
+  .nav .caret{display:inline-block;width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-3px) rotate(45deg);margin-left:7px}
+  .nav .on .caret{transform:translateY(1px) rotate(-135deg)}
+  
+  .glassy{background:rgba(247,244,236,.72);backdrop-filter:blur(20px) saturate(1.3);-webkit-backdrop-filter:blur(20px) saturate(1.3);border:1px solid rgba(255,255,255,.5);box-shadow:0 24px 50px -28px rgba(31,61,46,.6)}
+
+  .k{display:inline-flex;align-items:center;gap:8px;font-weight:500;font-size:.95rem;text-decoration:none;white-space:nowrap}
+  .k .ic{width:17px;height:17px}
+  .ka{padding:9px 20px;border-radius:16px;background:var(--forest);color:#fff}
+  .kb{padding:9px 20px;border-radius:16px;background:var(--coral);color:#fff}
+  .kc{padding:5px 6px 5px 16px;border-radius:16px;background:#fff;color:var(--forest);box-shadow:0 0 0 1px var(--line)}
+  .kc .dot{display:grid;place-items:center;width:30px;height:30px;border-radius:11px;background:var(--forest);color:#fff}
+  .kd{width:42px;height:42px;justify-content:center;border-radius:14px;background:var(--forest);color:#fff}
+  .kd .ic{width:19px;height:19px}
+  .ke{padding:9px 18px;border-radius:16px;background:rgba(255,255,255,.75);color:var(--forest)}
+  .ke .ic{color:var(--coral)}
+  .kf{color:var(--forest);padding:6px 2px;border-bottom:1.5px solid var(--coral);border-radius:0}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+<div class="label"><b>A</b> · Dunkelgrün gefüllt <span>klar und ruhig, die Hausfarbe</span></div>
+<div class="stage"><div class="nav"><img src="assets/maskottchen.jpg" alt=""><span>Aktuelles</span><span>Unsere Schule<i class="caret"></i></span><span>Für Eltern</span><svg class="ic"><use href="#i-search"/></svg><a class="k ka">Kontakt</a></div></div>
+<div class="label"><b>B</b> · Koralle gefüllt <span>Akzentfarbe, fällt am stärksten auf</span></div>
+<div class="stage"><div class="nav"><img src="assets/maskottchen.jpg" alt=""><span>Aktuelles</span><span>Unsere Schule<i class="caret"></i></span><span>Für Eltern</span><svg class="ic"><use href="#i-search"/></svg><a class="k kb">Kontakt</a></div></div>
+<div class="label"><b>C</b> · Weiß mit grünem Icon-Feld <span>modern, Pfeil lädt zum Klicken ein</span></div>
+<div class="stage"><div class="nav"><img src="assets/maskottchen.jpg" alt=""><span>Aktuelles</span><span>Unsere Schule<i class="caret"></i></span><span>Für Eltern</span><svg class="ic"><use href="#i-search"/></svg><a class="k kc">Kontakt<span class="dot"><svg class="ic"><use href="#i-arrow"/></svg></span></a></div></div>
+<div class="label"><b>D</b> · Nur Icon <span>sehr reduziert, Telefonhörer als Zeichen</span></div>
+<div class="stage"><div class="nav"><img src="assets/maskottchen.jpg" alt=""><span>Aktuelles</span><span>Unsere Schule<i class="caret"></i></span><span>Für Eltern</span><svg class="ic"><use href="#i-search"/></svg><a class="k kd" aria-label="Kontakt"><svg class="ic"><use href="#i-phone"/></svg></a></div></div>
+<div class="label"><b>E</b> · Hell mit Telefonnummer <span>zeigt gleich die Nummer, für Eltern am praktischsten</span></div>
+<div class="stage"><div class="nav"><img src="assets/maskottchen.jpg" alt=""><span>Aktuelles</span><span>Unsere Schule<i class="caret"></i></span><span>Für Eltern</span><svg class="ic"><use href="#i-search"/></svg><a class="k ke"><svg class="ic"><use href="#i-phone"/></svg>02253 / 81660</a></div></div>
+<div class="label"><b>F</b> · Unterstrichener Link <span>dezent wie die anderen Punkte, nur mit Koralle-Strich</span></div>
+<div class="stage"><div class="nav"><img src="assets/maskottchen.jpg" alt=""><span>Aktuelles</span><span>Unsere Schule<i class="caret"></i></span><span>Für Eltern</span><svg class="ic"><use href="#i-search"/></svg><a class="k kf">Kontakt</a></div></div>
+<div style="height:60px"></div>
+</body>
+</html>
