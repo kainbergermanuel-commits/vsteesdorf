@@ -79,7 +79,7 @@ svg = re.search(r'<svg class="waves".*?</svg>', idx, re.S).group(0)
 CSS = """  .hero.page{min-height:420px;align-items:flex-end}
   .hero.page .text{padding:170px 0 64px;max-width:680px}
   .hero.page h1{font-size:clamp(2.6rem,5.2vw,4.2rem)}
-  .crumbs{font-size:.88rem;color:#DCE7D7;margin-bottom:18px}
+  .crumbs{font-size:.95rem;color:#DCE7D7;margin-bottom:18px}
   .crumbs a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4)}
   .pagebody{padding:84px 0 110px}
   .pagebody>.wrap{max-width:880px}
@@ -90,29 +90,29 @@ CSS = """  .hero.page{min-height:420px;align-items:flex-end}
   .pagebody p{margin-top:14px}
   .pagebody ul.list{margin:16px 0 0;padding-left:1.2em}
   .pagebody ul.list li{margin-top:6px}
-  .ph-note{display:flex;gap:14px;align-items:flex-start;padding:16px 20px;border-radius:16px;background:var(--sand);border:1px dashed var(--line);color:var(--muted);font-size:.95rem;margin-bottom:52px}
+  .ph-note{display:flex;gap:14px;align-items:flex-start;padding:16px 20px;border-radius:16px;background:var(--sand);border:1px dashed var(--line);color:var(--muted);font-size:1rem;margin-bottom:52px}
   .ph-note .ic{color:var(--coral-ink);margin-top:2px}
-  .tbd{background:rgba(201,113,79,.12);color:var(--coral-ink);padding:0 5px;border-radius:4px;font-size:.92em;white-space:nowrap}
+  .tbd{background:rgba(201,113,79,.12);color:var(--coral-ink);padding:0 5px;border-radius:4px;white-space:nowrap}
   .intro-row{display:grid;grid-template-columns:1fr 200px;gap:40px;align-items:center}
   .intro-row img{width:200px;height:200px;object-fit:contain}
   .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:26px}
   .cards>div,.cards>a{padding:24px;border-radius:18px;background:#fff;box-shadow:0 0 0 1px var(--line);color:inherit;text-decoration:none}
   .cards b{display:flex;gap:10px;align-items:center;font-weight:600;color:var(--forest);margin-bottom:8px}
   .cards b .ic{color:var(--coral-ink)}
-  .cards span{color:var(--muted);font-size:.95rem}
+  .cards span{color:var(--muted);font-size:1rem}
   a.card{transition:box-shadow .3s ease,transform .3s var(--ease)}
   a.card:hover{transform:translateY(-3px);box-shadow:0 0 0 1px var(--line),0 18px 36px -24px rgba(31,61,46,.5)}
   .team{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:20px;margin-top:26px}
   .team figure{margin:0;padding:20px 16px;border-radius:18px;background:#fff;box-shadow:0 0 0 1px var(--line);text-align:center}
   .team img{width:92px;height:92px;border-radius:50%;object-fit:cover;background:#FAF8F2;margin:0 auto 12px;opacity:.85}
   .team b{display:block;color:var(--forest);font-weight:600}
-  .team small{color:var(--muted)}
+  .team small{color:var(--muted);font-size:1rem}
   table.t{width:100%;border-collapse:collapse;margin-top:22px;font-variant-numeric:tabular-nums}
-  table.t th{text-align:left;font:600 .74rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding:0 0 10px;border-bottom:1px solid var(--line)}
+  table.t th{text-align:left;font:600 .8rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding:0 0 10px;border-bottom:1px solid var(--line)}
   table.t td{padding:13px 0;border-bottom:1px solid rgba(36,49,42,.08)}
   table.t td:last-child,table.t th:last-child{text-align:right}
   table.t td b{font-weight:600;color:var(--forest)}
-  table.t tr.is-past td{color:#9AA19B}
+  table.t tr.is-past td{color:#6B726C}
   table.t tr.is-next td{color:var(--coral-ink)}
   .steps{counter-reset:s;list-style:none;margin:26px 0 0;padding:0}
   .steps li{counter-increment:s;position:relative;padding:0 0 26px 62px}
@@ -125,19 +125,20 @@ CSS = """  .hero.page{min-height:420px;align-items:flex-end}
   .callout b{display:block;font:400 1.6rem/1.2 var(--serif);color:#fff}
   .callout .ic{width:30px;height:30px;color:#E8B9A4}
   .callout a{color:#fff}
+  .callout .tbd{background:rgba(255,255,255,.14);color:#F4C9B6}
   .files{list-style:none;margin:22px 0 0;padding:0}
   .files li a{display:flex;gap:16px;align-items:center;padding:16px 4px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;transition:background .25s ease}
   .files li a:hover{background:rgba(255,255,255,.6)}
   .files .ic{color:var(--coral-ink)}
   .files b{font-weight:600;color:var(--forest)}
-  .files small{margin-left:auto;color:var(--muted);white-space:nowrap}
+  .files small{margin-left:auto;color:var(--muted);white-space:nowrap;font-size:1rem}
   .timeline{list-style:none;margin:26px 0 0;padding:0;border-left:1px solid var(--line)}
   .timeline li{position:relative;padding:0 0 30px 32px}
   .timeline li::before{content:"";position:absolute;left:-6px;top:8px;width:11px;height:11px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 4px var(--cream)}
   .timeline time{font:500 1.35rem var(--serif);color:var(--forest)}
   .timeline p{margin-top:4px;color:var(--muted)}
   .filter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:34px}
-  .filter button{font:500 .92rem var(--sans);padding:8px 16px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;transition:background .25s ease,color .25s ease,border-color .25s ease}
+  .filter button{font:500 1rem var(--sans);padding:8px 16px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;transition:background .25s ease,color .25s ease,border-color .25s ease}
   .filter button:hover{border-color:var(--forest)}
   .filter button.on{background:var(--forest);border-color:var(--forest);color:#fff}
   .news.all{grid-template-columns:repeat(3,1fr)}
@@ -146,22 +147,23 @@ CSS = """  .hero.page{min-height:420px;align-items:flex-end}
   .article .meta{color:var(--muted);font-size:.95rem}
   .article figure{margin:30px 0}
   .article figure img{width:100%;border-radius:18px;aspect-ratio:16/10;object-fit:cover}
-  .article figcaption{font-size:.88rem;color:var(--muted);margin-top:8px}
+  .article figcaption{font-size:.95rem;color:var(--muted);margin-top:8px}
   .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
   .gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px}
   .back{display:inline-flex;gap:8px;align-items:center;margin-top:50px}
   .contact-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:start}
   .map{border-radius:20px;overflow:hidden;background:var(--sand);aspect-ratio:4/3;display:grid;place-items:center;color:var(--muted);box-shadow:0 0 0 1px var(--line);text-align:center;padding:20px}
   .form{display:grid;gap:14px;margin-top:22px}
-  .form label{display:grid;gap:6px;font-weight:500;font-size:.95rem}
+  .form label{display:grid;gap:6px;font-weight:500;font-size:1rem}
   .form input,.form textarea,.form select{font:400 1rem var(--sans);padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink)}
   .form textarea{min-height:130px;resize:vertical}
-  .form button{justify-self:start;font:600 .98rem var(--sans);padding:12px 22px;border-radius:14px;border:0;background:#B05A3A;color:#fff;cursor:pointer}
+  .form button{justify-self:start;font:600 1rem var(--sans);padding:12px 22px;border-radius:14px;border:0;background:#B05A3A;color:#fff;cursor:pointer}
   .next{display:flex;flex-wrap:wrap;gap:10px;margin-top:74px;padding-top:30px;border-top:1px solid var(--line)}
-  .next span{width:100%;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .next span{width:100%;font-size:.84rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
   .next a{padding:8px 16px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px var(--line);color:var(--forest);text-decoration:none;font-weight:500;transition:background .25s ease}
   .next a:hover{background:var(--sand)}
   .err{text-align:center;padding:40px 0}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .err img{width:220px;margin:0 auto 10px;display:block}
   .intro-row img,.err img,.map img{mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 52%,transparent 71%);mask-image:radial-gradient(circle at 50% 50%,#000 52%,transparent 71%)}
   @media (max-width:760px){
@@ -274,13 +276,13 @@ page("downloads", "Downloads", "Downloads", "Formulare und Informationsblätter 
 page("aktuelles", "Aktuelles", "Aktuelles", "Aus dem Schulleben: Feste, Ausflüge und Projekte unserer Klassen.",
   NOTE.format("Entwurf: Beiträge legt die Betreuerin später selbst im CMS an. Hier stehen Beispiele, um Übersicht und Filter zu zeigen.") +
   '<div class="filter" role="group" aria-label="Nach Schuljahr filtern"><button class="on" data-y="all">Alle</button><button data-y="2026/27">2026/27</button><button data-y="2025/26">2025/26</button></div>' +
-  f'<div class="news all">{news_cards()}</div>', wide=True)
+  f'<h2 class="sr">Alle Beiträge</h2><div class="news all">{news_cards()}</div>', wide=True)
 page("beitrag-landwirtschaftstag", "Beitrag", "Ein Landwirtschaftstag in den 1. Klassen", "November 2026 · 1. Klassen",
   '<div class="article">' + NOTE.format("Beispielbeitrag: So sieht ein Beitrag aus, den die Betreuerin im CMS schreibt (Titel, Datum, Klasse, Text, Titelbild, Galerie).") +
   P("Bäuerinnen aus allen vier Gemeinden waren zu Besuch, mit Getreide, Melkversuch und einem echten Huhn. " + TBD) +
   '<figure><img src="assets/news-landwirtschaft.jpg" alt="Hühner auf einer Wiese"><figcaption>Platzhalterfoto (Unsplash)</figcaption></figure>' +
   P(f"Ein zweiter Absatz erzählt, was die Kinder gelernt und erlebt haben. {TBD}") +
-  "<h3>Fotos</h3>" + '<div class="gallery"><img src="assets/news-herbst.jpg" alt=""><img src="assets/schule-buecher.jpg" alt=""><img src="assets/news-kompass.jpg" alt=""></div>' +
+  "<h2>Fotos</h2>" + '<div class="gallery"><img src="assets/news-herbst.jpg" alt=""><img src="assets/schule-buecher.jpg" alt=""><img src="assets/news-kompass.jpg" alt=""></div>' +
   '<a class="tlink back" href="aktuelles.html">← Alle Beiträge</a></div>', crumb=("aktuelles.html", "Aktuelles"))
 
 # ---- Kontakt & Rechtliches
