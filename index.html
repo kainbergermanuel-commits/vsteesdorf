@@ -98,14 +98,6 @@
   .hero .text>*:nth-child(2){animation-delay:.1s}.hero .text>*:nth-child(3){animation-delay:.2s}.hero .text>*:nth-child(4){animation-delay:.3s}
 
   /* Auf einen Blick: Karte überlappt den Hero */
-  .glance{position:relative;z-index:5;margin-top:-64px}
-  .glance ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);background:var(--white);border-radius:18px;box-shadow:0 30px 60px -40px rgba(31,61,46,.55)}
-  .glance li{min-width:0;padding:26px 30px}
-  .glance li+li{border-left:1px solid var(--line)}
-  .glance small{display:block;font:600 .82rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-  .glance b{display:block;font:400 1.4rem/1.3 var(--serif);color:var(--forest);margin-top:6px}
-  .glance a{text-decoration:none}
-  .glance a:hover b{color:var(--coral-ink)}
 
   /* Aktuelles */
   .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:48px}
@@ -174,9 +166,6 @@
   .ic.sm{width:16px;height:16px;vertical-align:-3px;transition:transform .35s var(--ease)}
   .ic.lg{width:26px;height:26px}
   .tlink:hover .ic.sm{transform:translateX(3px)}
-  .glance li a{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center}
-  .glance .ic{grid-row:span 2;width:40px;height:40px;padding:9px;border-radius:50%;background:var(--sand);color:var(--forest)}
-  .glance b{margin-top:2px}
   .points b{display:flex;align-items:center;gap:10px}
   .points b .ic{color:var(--coral-ink);width:20px;height:20px}
   .contact dt{display:flex;align-items:center;gap:8px;white-space:nowrap;hyphens:none}
@@ -213,6 +202,41 @@
   .reveal.in{opacity:1;transform:none}
   @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
   @keyframes settle{from{transform:scale(1.06)}to{transform:scale(1)}}
+  /* Infoleiste: Milchglas, aufklappbare freie Tage */
+  .glance{position:relative;z-index:5;margin-top:-62px}
+  .gbar{display:grid;grid-template-columns:repeat(3,1fr);padding:10px;border-radius:22px;background:rgba(247,244,236,.86);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border:1px solid rgba(255,255,255,.6);box-shadow:0 26px 54px -32px rgba(31,61,46,.55)}
+  .gcell{position:relative;display:flex;gap:16px;align-items:flex-start;min-width:0;padding:18px 24px;border-radius:16px;color:inherit;text-decoration:none}
+  .gcell+.gcell::before{content:"";position:absolute;left:0;top:22%;bottom:22%;width:1px;background:rgba(36,49,42,.12)}
+  .gcell>.ic{color:var(--coral-ink);margin-top:1px}
+  .gcell small{display:block;font:600 .74rem/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+  .gcell b{display:block;font:400 1.42rem/1.15 var(--serif);color:var(--forest);margin-top:7px;white-space:nowrap}
+  .gcell span{display:block;font-size:.88rem;line-height:1.3;color:var(--muted);margin-top:5px;white-space:nowrap}
+  a.gcell{transition:background .25s ease}
+  a.gcell:hover{background:rgba(255,255,255,.75)}
+  .gtoggle{margin-left:auto;align-self:center;display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;border:1px solid rgba(36,49,42,.14);background:rgba(255,255,255,.6);font:600 .82rem var(--sans);color:var(--forest);cursor:pointer;transition:background .25s ease,border-color .25s ease}
+  .gtoggle:hover{background:#fff;border-color:rgba(36,49,42,.25)}
+  .gtoggle i{width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .35s var(--ease)}
+  .gtoggle[aria-expanded="true"] i{transform:translateY(2px) rotate(-135deg)}
+  .gdrop{grid-column:1/-1;display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
+  .gdrop.on{grid-template-rows:1fr}
+  .gdrop>div{overflow:hidden;min-height:0}
+  .gcols{display:grid;grid-template-columns:1fr 1fr;gap:0 56px;margin:6px 24px 0;padding-top:22px;border-top:1px solid rgba(36,49,42,.12)}
+  .gcols h3{font:600 .74rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--coral-ink);margin:0 0 8px}
+  .gcols dl{margin:0}
+  .gcols dl>div{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:10px 0;border-bottom:1px solid rgba(36,49,42,.08)}
+  .gcols dl>div:last-child{border-bottom:0}
+  .gcols dt{font-weight:500;color:var(--ink)}
+  .gcols dd{margin:0;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .gcols dd b{font-weight:600;color:var(--forest)}
+  .gfoot{display:flex;justify-content:space-between;align-items:center;gap:20px;margin:14px 24px 14px;padding-top:14px;border-top:1px solid rgba(36,49,42,.12);font-size:.86rem;color:var(--muted)}
+  @media (max-width:760px){
+    .glance{margin-top:-40px}
+    .gbar{grid-template-columns:1fr;padding:6px}
+    .gcell{padding:14px 16px}
+    .gcell+.gcell::before{left:16px;right:16px;top:0;bottom:auto;width:auto;height:1px}
+    .gcols{grid-template-columns:1fr;margin:4px 16px 0;gap:18px}
+    .gfoot{margin:12px 16px;flex-direction:column;align-items:flex-start;gap:8px}
+  }
   /* Nav (Desktop): ständig Milchglas, Logo + Suche in der Pille, kein Springen */
   .nav-logo,.search{display:none}
   mark.hit{background:rgba(201,113,79,.28);color:inherit;border-radius:3px;padding:0 2px}
@@ -298,9 +322,6 @@
     .hero::before{background:linear-gradient(180deg,rgba(31,61,46,.55) 0%,transparent 25%)}
     .hero .waves{-webkit-mask-image:linear-gradient(0deg,#000 0%,#000 45%,rgba(0,0,0,.7) 62%,transparent 85%);mask-image:linear-gradient(0deg,#000 0%,#000 45%,rgba(0,0,0,.7) 62%,transparent 85%)}
     .hero .text{padding:120px 0 110px}
-    .glance ul{grid-template-columns:1fr}
-    .glance li{padding:18px 22px}
-    .glance li+li{border-left:0;border-top:1px solid var(--line)}
     section{padding:76px 0}
     .news{grid-template-columns:1fr}
     .points li{grid-template-columns:1fr;gap:4px}
@@ -388,11 +409,40 @@
 
   <div class="glance">
     <div class="wrap">
-      <ul>
-        <li><a href="#eltern"><svg class="ic"><use href="#i-clock"/></svg><small>Unterrichtsbeginn</small><b>Mo–Fr, 8:10 Uhr</b></a></li>
-        <li><a href="#eltern"><svg class="ic"><use href="#i-cal"/></svg><small>Nächster freier Tag</small><b>08.12., Mariä Empfängnis</b></a></li>
-        <li><a href="tel:+43225381660"><svg class="ic"><use href="#i-phone"/></svg><small>Sekretariat</small><b>02253 / 81660</b></a></li>
-      </ul>
+      <div class="gbar">
+        <div class="gcell">
+          <svg class="ic"><use href="#i-clock"/></svg>
+          <div><small>Unterricht</small><b>Mo–Fr ab 8:10</b><span>Ganztag mit der Volkshilfe</span></div>
+        </div>
+        <div class="gcell">
+          <svg class="ic"><use href="#i-cal"/></svg>
+          <div><small>Nächster freier Tag</small><b>Di, 8. Dezember</b><span>Mariä Empfängnis</span></div>
+          <button class="gtoggle" type="button" aria-expanded="false" aria-controls="gdrop"><span>Alle</span><i></i></button>
+        </div>
+        <a class="gcell" href="tel:+43225381660">
+          <svg class="ic"><use href="#i-phone"/></svg>
+          <div><small>Sekretariat</small><b>02253 / 81660</b><span>Öffnungszeiten folgen</span></div>
+        </a>
+        <div class="gdrop" id="gdrop"><div>
+          <div class="gcols">
+            <div><h3>Feiertage</h3><dl>
+              <div><dt>Mariä Empfängnis</dt><dd>Di <b>8.12.</b></dd></div>
+              <div><dt>Staatsfeiertag</dt><dd>Sa <b>1.5.</b></dd></div>
+              <div><dt>Christi Himmelfahrt</dt><dd>Do <b>6.5.</b></dd></div>
+              <div><dt>Pfingstmontag</dt><dd>Mo <b>17.5.</b></dd></div>
+              <div><dt>Fronleichnam</dt><dd>Do <b>27.5.</b></dd></div>
+            </dl></div>
+            <div><h3>Ferien</h3><dl>
+              <div><dt>Weihnachtsferien</dt><dd><b>24.12.</b> – <b>6.1.</b></dd></div>
+              <div><dt>Semesterferien</dt><dd><b>1.2.</b> – <b>6.2.</b></dd></div>
+              <div><dt>Osterferien</dt><dd><b>20.3.</b> – <b>29.3.</b></dd></div>
+              <div><dt>Pfingstferien</dt><dd><b>15.5.</b> – <b>17.5.</b></dd></div>
+              <div><dt>Sommerferien</dt><dd>ab <b>3.7.</b></dd></div>
+            </dl></div>
+          </div>
+          <p class="gfoot"><span>Schuljahr 2026/27 · schulautonome Tage folgen</span><a class="tlink" href="#eltern">Alle Termine</a></p>
+        </div></div>
+      </div>
     </div>
   </div>
 
@@ -511,6 +561,8 @@
   si.addEventListener("input",()=>{si.setCustomValidity("");clearHits()});
   sl.querySelector("form").addEventListener("submit",e=>{e.preventDefault();runSearch()});
   si.addEventListener("keydown",e=>{if(e.key==="Escape"){closeSearch();sb.focus()}});
+  const gt=document.querySelector(".gtoggle"),gd=document.getElementById("gdrop");
+  gt.addEventListener("click",()=>{const o=gt.getAttribute("aria-expanded")!=="true";gt.setAttribute("aria-expanded",o);gd.classList.toggle("on",o);gt.querySelector("span").textContent=o?"Zu":"Alle"});
 </script>
 </body>
 </html>
