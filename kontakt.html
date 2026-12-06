@@ -146,14 +146,6 @@
 
   /* Kontakt */
   .contact .split{grid-template-columns:1.1fr .9fr;align-items:start}
-  .clist{list-style:none;margin:30px 0 0;padding:0}
-  .clist li{display:grid;grid-template-columns:28px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
-  .clist li:last-child{border-bottom:0}
-  .clist .ic{color:var(--coral-ink);margin-top:2px}
-  .clist small{display:block;font:600 .8rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-  .clist b{font-weight:500;color:var(--forest);font-size:1.08rem}
-  .clist span{color:var(--muted)}
-  .cnote{margin:18px 0 0;color:var(--muted);max-width:460px}
   .contact .split{align-items:center}
   .mapbox{position:relative;padding-top:70px}
   .map{position:relative;border-radius:24px;overflow:hidden;background:#EEF0E4;box-shadow:0 24px 50px -32px rgba(31,61,46,.6);aspect-ratio:4/3}
@@ -169,6 +161,21 @@
   .map a.route:hover{background:var(--coral-ink);transform:translateY(-2px)}
   .map a.route .ic{width:18px;height:18px}
   @media (max-width:760px){.mapguide{width:96px;left:12px}.mapbox{padding-top:58px}.mapsay{left:116px;top:10px;font-size:1rem}}
+  .ilist{margin:26px 0 0;border-top:1px solid var(--line)}
+  .irow{display:grid;grid-template-columns:42px 1fr auto;gap:16px;align-items:center;padding:14px 4px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+  .ib{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:rgba(46,91,69,.09);color:var(--green);flex:none}
+  .ib .ic{width:20px;height:20px}
+  .irow small,.ibox small{display:block;font:600 .78rem/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+  .irow b,.ibox b{display:block;font:500 1.08rem/1.4 var(--sans);color:var(--forest)}
+  .irow .go{font-style:normal;color:var(--coral-ink);opacity:0;transform:translateX(-4px);transition:opacity .25s ease,transform .3s var(--ease)}
+  a.irow{transition:background .25s ease}
+  a.irow:hover{background:rgba(255,255,255,.7)}
+  a.irow:hover .go{opacity:1;transform:none}
+  .ibox{display:grid;grid-template-columns:42px 1fr;gap:16px;align-items:start;margin-top:18px;padding:16px;border-radius:16px;background:rgba(46,91,69,.06)}
+  .ibox .ib{background:#fff}
+  .ibox div>span{display:block;color:var(--muted);font-size:.95rem;line-height:1.5;margin-top:4px}
+  .more{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-weight:600;color:var(--coral-ink);text-decoration:none}
+  .more:hover{text-decoration:underline;text-underline-offset:4px}
   .contact dl{margin:34px 0 0;display:grid;grid-template-columns:170px 1fr;row-gap:14px;column-gap:20px}
   .contact dt{font:600 .82rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding-top:4px}
   .contact dd{margin:0}
@@ -468,7 +475,8 @@
   .back{display:inline-flex;gap:8px;align-items:center;margin-top:50px}
   .contact-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:start}
   .kgrid{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:start}
-  .kinfo h2{margin-top:0}
+  .kinfo h2{margin:0}
+  .kinfo .ilink{margin-top:10px;border:0}
   .kblock{padding:20px 0;border-bottom:1px solid var(--line)}
   .kblock:last-child{border-bottom:0}
   .kblock h3{display:flex;align-items:center;gap:10px;margin:0 0 6px;font:600 .8rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
@@ -621,7 +629,7 @@
   </div>
   <section class="pagebody wide">
     <div class="wrap">
-      <div class="kgrid"><div class="kinfo"><h2>Volksschule Teesdorf</h2><div class="kblock"><h3><svg class="ic"><use href="#i-pin"/></svg>Adresse</h3><p class="big">Alfred-Schedewy-Straße 10<br>2524 Teesdorf</p></div><div class="kblock"><h3><svg class="ic"><use href="#i-phone"/></svg>Telefon</h3><p class="big"><a href="tel:+43225381660">02253 / 81660</a></p><small>Am besten während der Öffnungszeiten des Sekretariats</small></div><div class="kblock"><h3><svg class="ic"><use href="#i-mail"/></svg>E-Mail</h3><p class="big"><a href="mailto:vs.teesdorf@noeschule.at">vs.teesdorf@noeschule.at</a></p></div><div class="kblock"><h3><svg class="ic"><use href="#i-clock"/></svg>Sekretariat</h3><p>Öffnungszeiten <span class="tbd">[Platzhalter]</span></p><small>Gespräche mit Lehrerinnen und Lehrern bitte vorab über das Sekretariat vereinbaren.</small></div><div class="kblock"><h3><svg class="ic"><use href="#i-bed"/></svg>Kind krank?</h3><p><a class="tlink" href="krankmeldung.html">So melden Sie Ihr Kind ab</a></p></div></div><div class="kcard" id="kcard"><h2>Nachricht schreiben</h2><p>Wir melden uns in der Regel innerhalb von zwei Schultagen.</p><form class="form" onsubmit="event.preventDefault();document.getElementById('kcard').classList.add('done')"><div class="row2"><label>Name<input name="name" autocomplete="name" required></label><label>E-Mail<input type="email" name="email" autocomplete="email" required></label></div><label>Worum geht es?<select name="thema"><option>Allgemeine Anfrage</option><option>Schuleinschreibung</option><option>Nachmittagsbetreuung</option><option>Termin mit einer Lehrperson</option><option>Sonstiges</option></select></label><label>Nachricht<textarea name="nachricht" required></textarea></label><label class="check"><input type="checkbox" required><span>Ich bin einverstanden, dass meine Angaben zur Beantwortung gespeichert werden (<a class="tlink" href="datenschutz.html">Datenschutz</a>).</span></label><button>Nachricht senden</button></form><div class="sent" role="status"><img src="assets/m-winken-frei.png" alt=""><h3>Danke für Ihre Nachricht!</h3><p>Im Entwurf wird nichts versendet. Später geht die Nachricht direkt ans Sekretariat.</p></div></div></div><section class="anfahrt" style="padding:0"><span class="over">Anfahrt</span><h2>So finden Sie zu uns</h2><div class="anfahrt-grid"><div class="mapbox"><img class="mapguide" src="assets/m-winken-frei.png" alt=""><span class="mapsay">Hier sind wir!</span><div class="map"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <div class="kgrid"><div class="kinfo"><h2>Volksschule Teesdorf</h2><div class="ilist"><div class="irow"><span class="ib"><svg class="ic"><use href="#i-pin"/></svg></span><div><small>Adresse</small><b>Alfred-Schedewy-Straße 10<br>2524 Teesdorf</b></div></div><a class="irow" href="tel:+43225381660"><span class="ib"><svg class="ic"><use href="#i-phone"/></svg></span><div><small>Telefon</small><b>02253 / 81660</b></div><i class="go" aria-hidden="true">→</i></a><a class="irow" href="mailto:vs.teesdorf@noeschule.at"><span class="ib"><svg class="ic"><use href="#i-mail"/></svg></span><div><small>E-Mail</small><b>vs.teesdorf@noeschule.at</b></div><i class="go" aria-hidden="true">→</i></a></div><div class="ibox"><span class="ib"><svg class="ic"><use href="#i-clock"/></svg></span><div><small>Sekretariat</small><b>Öffnungszeiten <span class="tbd">[Platzhalter]</span></b><span>Gespräche mit Lehrerinnen und Lehrern bitte vorab über das Sekretariat vereinbaren.</span></div></div><a class="irow ilink" href="krankmeldung.html"><span class="ib"><svg class="ic"><use href="#i-bed"/></svg></span><div><small>Kind krank?</small><b>So melden Sie Ihr Kind ab</b></div><i class="go" aria-hidden="true">→</i></a></div><div class="kcard" id="kcard"><h2>Nachricht schreiben</h2><p>Wir melden uns in der Regel innerhalb von zwei Schultagen.</p><form class="form" onsubmit="event.preventDefault();document.getElementById('kcard').classList.add('done')"><div class="row2"><label>Name<input name="name" autocomplete="name" required></label><label>E-Mail<input type="email" name="email" autocomplete="email" required></label></div><label>Worum geht es?<select name="thema"><option>Allgemeine Anfrage</option><option>Schuleinschreibung</option><option>Nachmittagsbetreuung</option><option>Termin mit einer Lehrperson</option><option>Sonstiges</option></select></label><label>Nachricht<textarea name="nachricht" required></textarea></label><label class="check"><input type="checkbox" required><span>Ich bin einverstanden, dass meine Angaben zur Beantwortung gespeichert werden (<a class="tlink" href="datenschutz.html">Datenschutz</a>).</span></label><button>Nachricht senden</button></form><div class="sent" role="status"><img src="assets/m-winken-frei.png" alt=""><h3>Danke für Ihre Nachricht!</h3><p>Im Entwurf wird nichts versendet. Später geht die Nachricht direkt ans Sekretariat.</p></div></div></div><section class="anfahrt" style="padding:0"><span class="over">Anfahrt</span><h2>So finden Sie zu uns</h2><div class="anfahrt-grid"><div class="mapbox"><img class="mapguide" src="assets/m-winken-frei.png" alt=""><span class="mapsay">Hier sind wir!</span><div class="map"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             <rect width="400" height="300" fill="#EEF0E4"/>
             <path d="M0 210 C90 190 150 240 240 215 S360 170 400 185 V300 H0Z" fill="#DCE5D2"/>
             <path d="M-10 120 C80 110 160 150 230 128 S350 90 410 100" stroke="#fff" stroke-width="14" fill="none" stroke-linecap="round"/>

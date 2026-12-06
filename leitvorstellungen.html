@@ -146,14 +146,6 @@
 
   /* Kontakt */
   .contact .split{grid-template-columns:1.1fr .9fr;align-items:start}
-  .clist{list-style:none;margin:30px 0 0;padding:0}
-  .clist li{display:grid;grid-template-columns:28px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
-  .clist li:last-child{border-bottom:0}
-  .clist .ic{color:var(--coral-ink);margin-top:2px}
-  .clist small{display:block;font:600 .8rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-  .clist b{font-weight:500;color:var(--forest);font-size:1.08rem}
-  .clist span{color:var(--muted)}
-  .cnote{margin:18px 0 0;color:var(--muted);max-width:460px}
   .contact .split{align-items:center}
   .mapbox{position:relative;padding-top:70px}
   .map{position:relative;border-radius:24px;overflow:hidden;background:#EEF0E4;box-shadow:0 24px 50px -32px rgba(31,61,46,.6);aspect-ratio:4/3}
@@ -169,6 +161,21 @@
   .map a.route:hover{background:var(--coral-ink);transform:translateY(-2px)}
   .map a.route .ic{width:18px;height:18px}
   @media (max-width:760px){.mapguide{width:96px;left:12px}.mapbox{padding-top:58px}.mapsay{left:116px;top:10px;font-size:1rem}}
+  .ilist{margin:26px 0 0;border-top:1px solid var(--line)}
+  .irow{display:grid;grid-template-columns:42px 1fr auto;gap:16px;align-items:center;padding:14px 4px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+  .ib{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:rgba(46,91,69,.09);color:var(--green);flex:none}
+  .ib .ic{width:20px;height:20px}
+  .irow small,.ibox small{display:block;font:600 .78rem/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+  .irow b,.ibox b{display:block;font:500 1.08rem/1.4 var(--sans);color:var(--forest)}
+  .irow .go{font-style:normal;color:var(--coral-ink);opacity:0;transform:translateX(-4px);transition:opacity .25s ease,transform .3s var(--ease)}
+  a.irow{transition:background .25s ease}
+  a.irow:hover{background:rgba(255,255,255,.7)}
+  a.irow:hover .go{opacity:1;transform:none}
+  .ibox{display:grid;grid-template-columns:42px 1fr;gap:16px;align-items:start;margin-top:18px;padding:16px;border-radius:16px;background:rgba(46,91,69,.06)}
+  .ibox .ib{background:#fff}
+  .ibox div>span{display:block;color:var(--muted);font-size:.95rem;line-height:1.5;margin-top:4px}
+  .more{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-weight:600;color:var(--coral-ink);text-decoration:none}
+  .more:hover{text-decoration:underline;text-underline-offset:4px}
   .contact dl{margin:34px 0 0;display:grid;grid-template-columns:170px 1fr;row-gap:14px;column-gap:20px}
   .contact dt{font:600 .82rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding-top:4px}
   .contact dd{margin:0}
@@ -468,7 +475,8 @@
   .back{display:inline-flex;gap:8px;align-items:center;margin-top:50px}
   .contact-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:start}
   .kgrid{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:start}
-  .kinfo h2{margin-top:0}
+  .kinfo h2{margin:0}
+  .kinfo .ilink{margin-top:10px;border:0}
   .kblock{padding:20px 0;border-bottom:1px solid var(--line)}
   .kblock:last-child{border-bottom:0}
   .kblock h3{display:flex;align-items:center;gap:10px;margin:0 0 6px;font:600 .8rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}

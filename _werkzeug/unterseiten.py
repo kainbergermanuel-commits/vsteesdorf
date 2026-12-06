@@ -153,7 +153,8 @@ CSS = """  .hero.page{min-height:420px;align-items:flex-end}
   .back{display:inline-flex;gap:8px;align-items:center;margin-top:50px}
   .contact-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:start}
   .kgrid{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:start}
-  .kinfo h2{margin-top:0}
+  .kinfo h2{margin:0}
+  .kinfo .ilink{margin-top:10px;border:0}
   .kblock{padding:20px 0;border-bottom:1px solid var(--line)}
   .kblock:last-child{border-bottom:0}
   .kblock h3{display:flex;align-items:center;gap:10px;margin:0 0 6px;font:600 .8rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
@@ -351,11 +352,8 @@ MAPSVG = r'''<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" ari
 page("kontakt", "Kontakt", "Kontakt", "So erreichen Sie uns, schreiben uns oder finden zu uns.",
   '<div class="kgrid"><div class="kinfo">' +
   '<h2>Volksschule Teesdorf</h2>' +
-  '<div class="kblock"><h3><svg class="ic"><use href="#i-pin"/></svg>Adresse</h3><p class="big">Alfred-Schedewy-Straße 10<br>2524 Teesdorf</p></div>' +
-  '<div class="kblock"><h3><svg class="ic"><use href="#i-phone"/></svg>Telefon</h3><p class="big"><a href="tel:+43225381660">02253 / 81660</a></p><small>Am besten während der Öffnungszeiten des Sekretariats</small></div>' +
-  '<div class="kblock"><h3><svg class="ic"><use href="#i-mail"/></svg>E-Mail</h3><p class="big"><a href="mailto:vs.teesdorf@noeschule.at">vs.teesdorf@noeschule.at</a></p></div>' +
-  f'<div class="kblock"><h3><svg class="ic"><use href="#i-clock"/></svg>Sekretariat</h3><p>Öffnungszeiten {TBD}</p><small>Gespräche mit Lehrerinnen und Lehrern bitte vorab über das Sekretariat vereinbaren.</small></div>' +
-  '<div class="kblock"><h3><svg class="ic"><use href="#i-bed"/></svg>Kind krank?</h3><p><a class="tlink" href="krankmeldung.html">So melden Sie Ihr Kind ab</a></p></div>' +
+  '<div class="ilist"><div class="irow"><span class="ib"><svg class="ic"><use href="#i-pin"/></svg></span><div><small>Adresse</small><b>Alfred-Schedewy-Straße 10<br>2524 Teesdorf</b></div></div><a class="irow" href="tel:+43225381660"><span class="ib"><svg class="ic"><use href="#i-phone"/></svg></span><div><small>Telefon</small><b>02253 / 81660</b></div><i class="go" aria-hidden="true">→</i></a><a class="irow" href="mailto:vs.teesdorf@noeschule.at"><span class="ib"><svg class="ic"><use href="#i-mail"/></svg></span><div><small>E-Mail</small><b>vs.teesdorf@noeschule.at</b></div><i class="go" aria-hidden="true">→</i></a></div><div class="ibox"><span class="ib"><svg class="ic"><use href="#i-clock"/></svg></span><div><small>Sekretariat</small><b>Öffnungszeiten ' + TBD + '</b><span>Gespräche mit Lehrerinnen und Lehrern bitte vorab über das Sekretariat vereinbaren.</span></div></div>' +
+  '<a class="irow ilink" href="krankmeldung.html"><span class="ib"><svg class="ic"><use href="#i-bed"/></svg></span><div><small>Kind krank?</small><b>So melden Sie Ihr Kind ab</b></div><i class="go" aria-hidden="true">→</i></a>' +
   '</div><div class="kcard" id="kcard">' +
   '<h2>Nachricht schreiben</h2><p>Wir melden uns in der Regel innerhalb von zwei Schultagen.</p>' +
   '<form class="form" onsubmit="event.preventDefault();document.getElementById(\'kcard\').classList.add(\'done\')">' +
