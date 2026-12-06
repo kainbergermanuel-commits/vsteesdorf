@@ -1,110 +1,353 @@
-"""Baut die Platzhalter-Unterseiten aus index.html (Kopf, Nav, Fuß werden übernommen).
-Nach Änderungen an Nav/Kopf in index.html einfach neu laufen lassen:  python3 _werkzeug/unterseiten.py"""
-import re, pathlib
+"""Baut Nav (eine Quelle) und alle Unterseiten des Entwurfs.
+index.html liefert Kopf-CSS, Icons und Fuß; die Nav wird hier definiert und in ALLE Seiten geschrieben.
+Aufruf:  python3 _werkzeug/unterseiten.py
+"""
+import re, pathlib, html
 root = pathlib.Path(__file__).resolve().parent.parent
-idx = (root / "index.html").read_text()
+idx_path = root / "index.html"
+idx = idx_path.read_text()
 
-PAGES = [
-  ("team", "Team", "Unser Team", "Lehrerinnen, Lehrer und Schulleitung der Volksschule Teesdorf."),
-  ("schulprofil", "Schulprofil", "Schulprofil", "Schwerpunkte und Angebote, die unseren Schulalltag prägen."),
-  ("leitvorstellungen", "Leitvorstellungen", "Leitvorstellungen", "Die Freude am Lernen stärken: wofür wir als Schule stehen."),
-  ("nachmittagsbetreuung", "Nachmittagsbetreuung", "Nachmittagsbetreuung", "Ganztagsschule seit 2018/19, gemeinsam mit der Volkshilfe."),
-  ("elternverein", "Elternverein", "Elternverein", "Gemeinsam für unsere Kinder: Eltern, die mitgestalten."),
+TBD = '<span class="tbd">[Platzhalter]</span>'
+
+# ---------------------------------------------------------------- Menü (eine Quelle)
+SCHULE = [
+  ("team", "Team", "Lehrerinnen, Lehrer und Schulleitung", "i-people"),
+  ("schulprofil", "Schulprofil", "Schwerpunkte und Angebote", "i-book"),
+  ("leitvorstellungen", "Leitvorstellungen", "Wofür wir als Schule stehen", "i-leaf"),
+  ("nachmittagsbetreuung", "Nachmittagsbetreuung", "Ganztagsschule mit der Volkshilfe", "i-sun"),
+  ("elternverein", "Elternverein", "Gemeinsam für unsere Kinder", "i-heart"),
+  ("chronik", "Chronik", "Vier Gemeinden, eine Schule", "i-clock"),
+]
+ELTERN = [
+  ("termine", "Termine & Ferien", "Schuljahr 2026/27 im Überblick", "i-cal"),
+  ("unterrichtszeiten", "Unterrichtszeiten", "Stunden, Pausen, Ganztag", "i-clock"),
+  ("krankmeldung", "Krankmeldung", "Wenn Ihr Kind nicht kommen kann", "i-bed"),
+  ("schuleinschreibung", "Schuleinschreibung", "Ablauf für Schulanfänger", "i-pen"),
+  ("downloads", "Downloads", "Formulare und Informationsblätter", "i-file"),
 ]
 
-# 1) Untermenü in index.html korrekt verlinken
-sub = idx[idx.index('<div class="sub">'):idx.index('</div></div></li>', idx.index('<div class="sub">'))]
-new = sub
-for slug, *_ in PAGES:
-    new = new.replace('<a href="#schule">', f'<a href="{slug}.html">', 1)
-idx = idx.replace(sub, new)
-idx = idx.replace('<a class="tlink" href="#">Schulprofil, Team und Klassen</a>', '<a class="tlink" href="schulprofil.html">Schulprofil, Team und Klassen</a>')
-(root / "index.html").write_text(idx)
+def sub(items, current):
+    out = []
+    for slug, title, desc, ic in items:
+        cur = ' aria-current="page"' if slug == current else ""
+        out.append(f'          <a href="{slug}.html"{cur}><span class="ib"><svg class="ic"><use href="#{ic}"/></svg></span><span><b>{title}</b><small>{desc}</small></span></a>')
+    return "\n".join(out)
+
+def nav(current, home):
+    top = '<a href="#top" aria-label="Zurück nach oben" data-tip="Nach oben">' if home else '<a href="index.html" aria-label="Zur Startseite" data-tip="Zur Startseite">'
+    on = lambda group: ' class="on"' if current in group else ""
+    return f'''<nav id="menu" class="glass"><ul>
+      <li class="nav-logo">{top}<img src="assets/maskottchen.jpg" alt=""><span>VS Teesdorf</span></a></li>
+      <li><a href="aktuelles.html"{' class="on"' if current in ("aktuelles","beitrag") else ""}>Aktuelles</a></li>
+      <li class="has-sub"><a href="team.html"{on([s[0] for s in SCHULE])} aria-haspopup="true">Unsere Schule<i class="caret" aria-hidden="true"></i></a>
+        <div class="sub"><div class="sub-in">
+{sub(SCHULE, current)}
+        </div></div></li>
+      <li class="has-sub"><a href="termine.html"{on([s[0] for s in ELTERN])} aria-haspopup="true">Für Eltern<i class="caret" aria-hidden="true"></i></a>
+        <div class="sub"><div class="sub-in">
+{sub(ELTERN, current)}
+        </div></div></li>
+      <li class="search"><button type="button" aria-label="Suche öffnen" aria-expanded="false"><svg class="ic"><use href="#i-search"/></svg></button><form role="search"><svg class="ic"><use href="#i-search"/></svg><input type="search" placeholder="Website durchsuchen …" aria-label="Website durchsuchen"><small>Enter springt zum nächsten Treffer</small><div class="sres" hidden></div></form></li>
+      <li><a class="pill" href="kontakt.html"{' aria-current="page"' if current=="kontakt" else ""}>Kontakt</a></li>
+    </ul></nav>'''
+
+NAV_RE = re.compile(r'<nav id="menu" class="glass">.*?</ul></nav>', re.S)
+
+# ---------------------------------------------------------------- Startseite: Nav + Links
+idx = NAV_RE.sub(lambda m: nav("index", True), idx, count=1)
+idx = idx.replace('<a class="brand" href="#">', '<a class="brand" href="#top">')
+REPL = [
+  ('<a class="tlink" href="#">Alle Beiträge', '<a class="tlink" href="aktuelles.html">Alle Beiträge'),
+  ('<a class="more" href="#">Alle Termine 2026/27', '<a class="more" href="termine.html">Alle Termine 2026/27'),
+  ('<a class="more" href="#">Stundentafel', '<a class="more" href="unterrichtszeiten.html">Stundentafel'),
+  ('<li><a href="#"><svg class="ic"><use href="#i-meal"/>', '<li><a href="nachmittagsbetreuung.html"><svg class="ic"><use href="#i-meal"/>'),
+  ('<li><a href="#"><svg class="ic"><use href="#i-people"/>', '<li><a href="team.html"><svg class="ic"><use href="#i-people"/>'),
+  ('<li><a href="#"><svg class="ic"><use href="#i-pen"/>', '<li><a href="schuleinschreibung.html"><svg class="ic"><use href="#i-pen"/>'),
+  ('<a class="tlink" href="#eltern">Alle Termine</a>', '<a class="tlink" href="termine.html">Alle Termine</a>'),
+  ('<a href="#">Impressum</a><a href="#">Datenschutz</a>', '<a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a>'),
+]
+for a, b in REPL:
+    idx = idx.replace(a, b)
+idx = re.sub(r'<a class="post" href="#">', '<a class="post" href="beitrag-landwirtschaftstag.html">', idx, count=1)
+idx = re.sub(r'<a class="post" href="#">', '<a class="post" href="aktuelles.html">', idx)
+idx_path.write_text(idx)
 
 head, rest = idx.split("<main>", 1)
 foot = rest.split("</main>", 1)[1]
 svg = re.search(r'<svg class="waves".*?</svg>', idx, re.S).group(0)
 
-# Kopf/Fuß für Unterseiten: Anker auf die Startseite umbiegen
-def fix(html):
-    html = re.sub(r'href="#(aktuelles|schule|eltern|kontakt)"', r'href="index.html#\1"', html)
-    html = html.replace('class="brand" href="#"', 'class="brand" href="index.html"')
-    html = html.replace('<a href="#" aria-label="Zurück nach oben" data-tip="Nach oben">', '<a href="index.html" aria-label="Zur Startseite" data-tip="Zur Startseite">')
-    return html
-
-CSS = """  .hero.page{min-height:440px;align-items:flex-end}
-  .hero.page .text{padding:170px 0 70px;max-width:640px}
-  .hero.page h1{font-size:clamp(2.8rem,5.5vw,4.4rem)}
+CSS = """  .hero.page{min-height:420px;align-items:flex-end}
+  .hero.page .text{padding:170px 0 64px;max-width:680px}
+  .hero.page h1{font-size:clamp(2.6rem,5.2vw,4.2rem)}
   .crumbs{font-size:.88rem;color:#DCE7D7;margin-bottom:18px}
   .crumbs a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4)}
-  .page-body{padding:90px 0 110px}
-  .page-body .wrap{max-width:860px}
-  .page-body h2{margin-top:56px}
-  .page-body h2:first-child{margin-top:0}
-  .page-body p{margin-top:14px}
-  .ph-note{display:flex;gap:14px;align-items:flex-start;padding:18px 20px;border-radius:16px;background:var(--sand);border:1px dashed var(--line);color:var(--muted);font-size:.95rem;margin-bottom:48px}
+  .pagebody{padding:84px 0 110px}
+  .pagebody>.wrap{max-width:880px}
+  .pagebody.wide>.wrap{max-width:1100px}
+  .pagebody h2{margin-top:60px;font-size:clamp(1.7rem,2.8vw,2.2rem)}
+  .pagebody h2:first-child,.ph-note+h2{margin-top:0}
+  .pagebody h3{font:500 1.3rem/1.25 var(--serif);color:var(--forest);margin:34px 0 0}
+  .pagebody p{margin-top:14px}
+  .pagebody ul.list{margin:16px 0 0;padding-left:1.2em}
+  .pagebody ul.list li{margin-top:6px}
+  .ph-note{display:flex;gap:14px;align-items:flex-start;padding:16px 20px;border-radius:16px;background:var(--sand);border:1px dashed var(--line);color:var(--muted);font-size:.95rem;margin-bottom:52px}
   .ph-note .ic{color:var(--coral-ink);margin-top:2px}
-  .ph{background:rgba(201,113,79,.12);color:var(--coral-ink);padding:0 4px;border-radius:4px}
-  .team{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:22px;margin-top:28px}
-  .team figure{margin:0;padding:18px;border-radius:18px;background:#fff;box-shadow:0 0 0 1px var(--line);text-align:center}
-  .team img{width:96px;height:96px;border-radius:50%;object-fit:cover;background:#FAF8F2;margin:0 auto 12px;opacity:.85}
-  .team b{display:block;color:var(--forest)}
+  .tbd{background:rgba(201,113,79,.12);color:var(--coral-ink);padding:0 5px;border-radius:4px;font-size:.92em;white-space:nowrap}
+  .intro-row{display:grid;grid-template-columns:1fr 200px;gap:40px;align-items:center}
+  .intro-row img{width:200px;height:200px;object-fit:contain}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:26px}
+  .cards>div,.cards>a{padding:24px;border-radius:18px;background:#fff;box-shadow:0 0 0 1px var(--line);color:inherit;text-decoration:none}
+  .cards b{display:flex;gap:10px;align-items:center;font-weight:600;color:var(--forest);margin-bottom:8px}
+  .cards b .ic{color:var(--coral-ink)}
+  .cards span{color:var(--muted);font-size:.95rem}
+  a.card{transition:box-shadow .3s ease,transform .3s var(--ease)}
+  a.card:hover{transform:translateY(-3px);box-shadow:0 0 0 1px var(--line),0 18px 36px -24px rgba(31,61,46,.5)}
+  .team{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:20px;margin-top:26px}
+  .team figure{margin:0;padding:20px 16px;border-radius:18px;background:#fff;box-shadow:0 0 0 1px var(--line);text-align:center}
+  .team img{width:92px;height:92px;border-radius:50%;object-fit:cover;background:#FAF8F2;margin:0 auto 12px;opacity:.85}
+  .team b{display:block;color:var(--forest);font-weight:600}
   .team small{color:var(--muted)}
-  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:26px}
-  .facts div{padding:22px;border-radius:18px;background:#fff;box-shadow:0 0 0 1px var(--line)}
-  .facts b{display:flex;gap:10px;align-items:center;color:var(--forest);margin-bottom:6px}
-  .next{display:flex;flex-wrap:wrap;gap:10px;margin-top:70px;padding-top:30px;border-top:1px solid var(--line)}
-  .next span{width:100%;font-size:.84rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  table.t{width:100%;border-collapse:collapse;margin-top:22px;font-variant-numeric:tabular-nums}
+  table.t th{text-align:left;font:600 .74rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding:0 0 10px;border-bottom:1px solid var(--line)}
+  table.t td{padding:13px 0;border-bottom:1px solid rgba(36,49,42,.08)}
+  table.t td:last-child,table.t th:last-child{text-align:right}
+  table.t td b{font-weight:600;color:var(--forest)}
+  table.t tr.is-past td{color:#9AA19B}
+  table.t tr.is-next td{color:var(--coral-ink)}
+  .steps{counter-reset:s;list-style:none;margin:26px 0 0;padding:0}
+  .steps li{counter-increment:s;position:relative;padding:0 0 26px 62px}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:-4px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--forest);color:#fff;font:500 1.1rem var(--serif)}
+  .steps li::after{content:"";position:absolute;left:19.5px;top:42px;bottom:4px;width:1px;background:var(--line)}
+  .steps li:last-child::after{display:none}
+  .steps b{display:block;color:var(--forest);font-weight:600}
+  .steps span{color:var(--muted)}
+  .callout{display:flex;gap:18px;align-items:center;padding:24px 26px;border-radius:20px;background:var(--forest);color:#E3ECDF;margin-top:30px}
+  .callout b{display:block;font:400 1.6rem/1.2 var(--serif);color:#fff}
+  .callout .ic{width:30px;height:30px;color:#E8B9A4}
+  .callout a{color:#fff}
+  .files{list-style:none;margin:22px 0 0;padding:0}
+  .files li a{display:flex;gap:16px;align-items:center;padding:16px 4px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;transition:background .25s ease}
+  .files li a:hover{background:rgba(255,255,255,.6)}
+  .files .ic{color:var(--coral-ink)}
+  .files b{font-weight:600;color:var(--forest)}
+  .files small{margin-left:auto;color:var(--muted);white-space:nowrap}
+  .timeline{list-style:none;margin:26px 0 0;padding:0;border-left:1px solid var(--line)}
+  .timeline li{position:relative;padding:0 0 30px 32px}
+  .timeline li::before{content:"";position:absolute;left:-6px;top:8px;width:11px;height:11px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 4px var(--cream)}
+  .timeline time{font:500 1.35rem var(--serif);color:var(--forest)}
+  .timeline p{margin-top:4px;color:var(--muted)}
+  .filter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:34px}
+  .filter button{font:500 .92rem var(--sans);padding:8px 16px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;transition:background .25s ease,color .25s ease,border-color .25s ease}
+  .filter button:hover{border-color:var(--forest)}
+  .filter button.on{background:var(--forest);border-color:var(--forest);color:#fff}
+  .news.all{grid-template-columns:repeat(3,1fr)}
+  .news .post[hidden]{display:none}
+  .article{max-width:720px}
+  .article .meta{color:var(--muted);font-size:.95rem}
+  .article figure{margin:30px 0}
+  .article figure img{width:100%;border-radius:18px;aspect-ratio:16/10;object-fit:cover}
+  .article figcaption{font-size:.88rem;color:var(--muted);margin-top:8px}
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+  .gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px}
+  .back{display:inline-flex;gap:8px;align-items:center;margin-top:50px}
+  .contact-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:start}
+  .map{border-radius:20px;overflow:hidden;background:var(--sand);aspect-ratio:4/3;display:grid;place-items:center;color:var(--muted);box-shadow:0 0 0 1px var(--line);text-align:center;padding:20px}
+  .form{display:grid;gap:14px;margin-top:22px}
+  .form label{display:grid;gap:6px;font-weight:500;font-size:.95rem}
+  .form input,.form textarea,.form select{font:400 1rem var(--sans);padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+  .form textarea{min-height:130px;resize:vertical}
+  .form button{justify-self:start;font:600 .98rem var(--sans);padding:12px 22px;border-radius:14px;border:0;background:#B05A3A;color:#fff;cursor:pointer}
+  .next{display:flex;flex-wrap:wrap;gap:10px;margin-top:74px;padding-top:30px;border-top:1px solid var(--line)}
+  .next span{width:100%;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
   .next a{padding:8px 16px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px var(--line);color:var(--forest);text-decoration:none;font-weight:500;transition:background .25s ease}
   .next a:hover{background:var(--sand)}
+  .err{text-align:center;padding:40px 0}
+  .err img{width:220px;margin:0 auto 10px;display:block}
+  .intro-row img,.err img,.map img{mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 52%,transparent 71%);mask-image:radial-gradient(circle at 50% 50%,#000 52%,transparent 71%)}
+  @media (max-width:760px){
+    .intro-row,.contact-grid{grid-template-columns:1fr}
+    .intro-row img{width:150px;height:150px}
+    .news.all,.gallery{grid-template-columns:1fr 1fr}
+    .hero.page{min-height:340px}
+    .hero.page .text{padding:130px 0 44px}
+  }
 """
 
-P = lambda t: f'<p>{t}</p>'
-X = '<span class="ph">[Platzhalter]</span>'
-def facts(items): return '<div class="facts">' + ''.join(f'<div><b><svg class="ic"><use href="#{i}"/></svg>{h}</b><span>{t}</span></div>' for i,h,t in items) + '</div>'
+def P(t): return f"<p>{t}</p>"
+def cards(items, link=False):
+    if link:
+        return '<div class="cards">' + "".join(f'<a class="card" href="{h}"><b><svg class="ic"><use href="#{i}"/></svg>{t}</b><span>{d}</span></a>' for i, t, d, h in items) + "</div>"
+    return '<div class="cards">' + "".join(f'<div><b><svg class="ic"><use href="#{i}"/></svg>{t}</b><span>{d}</span></div>' for i, t, d in items) + "</div>"
+def mascot(file, text):
+    return f'<div class="intro-row"><div>{text}</div><img src="assets/{file}" alt=""></div>'
 
-BODY = {
- "team": '<h2>Schulleitung</h2>' + P(f'Kurze Vorstellung der Schulleitung mit Foto. {X}') +
-   '<h2>Lehrerinnen und Lehrer</h2>' + P(f'Porträts nur mit Einverständnis jeder Lehrkraft. {X}') +
-   '<div class="team">' + ''.join(f'<figure><img src="assets/maskottchen.jpg" alt=""><b>Name</b><small>{r}</small></figure>' for r in ["Schulleitung","Klasse 1a","Klasse 1b","Klasse 2a","Klasse 2b","Klasse 3a","Vorschulklasse","Religion"]) + '</div>' +
-   '<h2>Weitere Personen</h2>' + P(f'Sekretariat, Schulwart, Freizeitpädagogik. {X}'),
- "schulprofil": '<h2>Was uns ausmacht</h2>' + P(f'Einleitender Absatz zum Profil der Schule. {X}') +
-   facts([("i-sun","Ganztags","Mittagessen und gelenkte Lernzeit, gemeinsam mit der Volkshilfe."),("i-book","Lesen","Lesepartnerschaften zwischen älteren und jüngeren Klassen."),("i-leaf","Draußen","Wandertage, Lehrausgänge und Projekttage.")]) +
-   '<h2>Unterricht und Angebote</h2>' + P(f'Unverbindliche Übungen, Schwerpunkte, Projekte. {X}'),
- "leitvorstellungen": '<h2>Die Freude am Lernen stärken</h2>' + P(f'Unser Leitgedanke in einigen Sätzen erklärt. {X}') +
-   '<h2>Wofür wir stehen</h2>' + facts([("i-people","Gemeinschaft",f"Text folgt. {X}"),("i-pen","Lernen",f"Text folgt. {X}"),("i-leaf","Verantwortung",f"Text folgt. {X}")]) +
-   '<h2>Zusammenarbeit mit Eltern</h2>' + P(f'Wie Schule und Familie zusammenarbeiten. {X}'),
- "nachmittagsbetreuung": '<h2>Ganztagsschule seit 2018/19</h2>' + P(f'Ablauf des Nachmittags in Kürze. {X}') +
-   facts([("i-meal","Mittagessen",f"Anbieter und Ablauf. {X}"),("i-pen","Lernzeit",f"Gelenkte Lernzeit mit Lehrpersonen. {X}"),("i-sun","Freizeit",f"Spiel, Bewegung und Ruhe. {X}")]) +
-   '<h2>Anmeldung und Kosten</h2>' + P(f'Fristen, Formulare und Ansprechperson bei der Volkshilfe. {X}'),
- "elternverein": '<h2>Wer wir sind</h2>' + P(f'Vorstellung des Elternvereins und des Vorstands. {X}') +
-   '<h2>Was wir unterstützen</h2>' + facts([("i-heart","Feste",f"Schulfeste und Feiern. {X}"),("i-leaf","Ausflüge",f"Zuschüsse für Lehrausgänge. {X}"),("i-book","Anschaffungen",f"Bücher, Spiele, Ausstattung. {X}")]) +
-   '<h2>Mitmachen</h2>' + P(f'Mitgliedsbeitrag, Kontakt und nächste Termine. {X}'),
-}
+NEWS = [
+  ("beitrag-landwirtschaftstag", "news-landwirtschaft.jpg", "Hühner auf einer Wiese", "November 2026", "1. Klassen", "2026/27", "Ein Landwirtschaftstag in den 1. Klassen", "Bäuerinnen aus allen vier Gemeinden waren zu Besuch, mit Getreide, Melkversuch und einem echten Huhn."),
+  ("", "news-herbst.jpg", "Herbstwald im Gegenlicht", "12. November 2026", "1. Klassen", "2026/27", "Herbstfest mit Laternenumzug", "Lieder, Gedichte und ein kleines Theaterstück in der Aula, danach leuchteten die Laternen durch Teesdorf."),
+  ("", "news-kompass.jpg", "Kompass", "Oktober 2026", "3b", "2026/27", "Mit dem Kompass auf Schatzsuche", "Die 3b lernt die Himmelsrichtungen kennen und findet den Schatz am Sportplatz."),
+  ("", "schule-buecher.jpg", "Stapel bunter Kinderbücher", "September 2026", "Ganze Schule", "2026/27", "Lesepartnerschaften starten", "Ältere Klassen lesen ab sofort einmal pro Woche mit den Jüngeren. Beispielbeitrag."),
+  ("", "hero.jpg", "Aquarell-Landschaft", "Juni 2026", "4. Klassen", "2025/26", "Abschlussfest der 4. Klassen", "Beispielbeitrag aus dem Vorjahr, um den Filter nach Schuljahr zu zeigen."),
+  ("", "hero-alt.jpg", "Aquarell-Landschaft", "Mai 2026", "2. Klassen", "2025/26", "Wandertag in die Feuchte Ebene", "Beispielbeitrag aus dem Vorjahr."),
+]
+def news_cards():
+    out = []
+    for slug, img, alt, date, cls, year, title, teaser in NEWS:
+        href = f"{slug}.html" if slug else "beitrag-landwirtschaftstag.html"
+        out.append(f'<a class="post" href="{href}" data-year="{year}"><span class="frame"><img src="assets/{img}" alt="{alt}"></span><time>{date} · {cls}</time><h3>{title}</h3><p>{teaser}</p></a>')
+    return "\n".join(out)
 
-for slug, menu, title, lede in PAGES:
-    h = fix(head).replace("</style>", CSS + "</style>", 1)
-    h = re.sub(r"<title>.*?</title>", f"<title>{title} – Volksschule Teesdorf (Entwurf)</title>", h)
-    h = h.replace(f'<a href="{slug}.html">', f'<a href="{slug}.html" aria-current="page">', 1)
-    others = "".join(f'<a href="{s}.html">{m}</a>' for s, m, *_ in PAGES if s != slug)
+FREI = [  # (Bezeichnung, Wochentag/Spanne, Startdatum ISO, Enddatum ISO)
+  ("Allerseelen (schulfrei)", "Mo <b>2.11.</b>", "2026-11-02", "2026-11-02"),
+  ("Mariä Empfängnis", "Di <b>8.12.</b>", "2026-12-08", "2026-12-08"),
+  ("Weihnachtsferien", "<b>24.12.</b> – <b>6.1.</b>", "2026-12-24", "2027-01-06"),
+  ("Semesterferien", "<b>1.2.</b> – <b>7.2.</b>", "2027-02-01", "2027-02-07"),
+  ("Osterferien", "<b>20.3.</b> – <b>29.3.</b>", "2027-03-20", "2027-03-29"),
+  ("Staatsfeiertag", "Sa <b>1.5.</b>", "2027-05-01", "2027-05-01"),
+  ("Christi Himmelfahrt", "Do <b>6.5.</b>", "2027-05-06", "2027-05-06"),
+  ("Pfingstferien", "<b>15.5.</b> – <b>17.5.</b>", "2027-05-15", "2027-05-17"),
+  ("Fronleichnam", "Do <b>27.5.</b>", "2027-05-27", "2027-05-27"),
+  ("Sommerferien", "ab <b>3.7.</b>", "2027-07-03", "2027-09-05"),
+]
+
+PAGES = {}
+def page(slug, menu, title, lede, body, group=None, crumb=None, wide=False, nexts=None):
+    PAGES[slug] = dict(menu=menu, title=title, lede=lede, body=body, group=group, crumb=crumb, wide=wide, nexts=nexts)
+
+NOTE = '<div class="ph-note"><svg class="ic"><use href="#i-info"/></svg><span>{}</span></div>'
+NOTE_STD = NOTE.format("Entwurf: Texte mit Platzhalter-Markierung stimmt die Schule ab. Fotos von Personen kommen nur mit Einverständnis.")
+
+# ---- Unsere Schule
+page("team", "Team", "Unser Team", "Lehrerinnen, Lehrer und Schulleitung der Volksschule Teesdorf.", NOTE_STD +
+  "<h2>Schulleitung</h2>" + P(f"Kurze Vorstellung der Schulleitung, gern mit Foto. {TBD}") +
+  "<h2>Lehrerinnen und Lehrer</h2>" + P(f"Porträts nur mit Einverständnis jeder Lehrkraft, sonst Name und Klasse ohne Bild. {TBD}") +
+  '<div class="team">' + "".join(f'<figure><img src="assets/maskottchen.jpg" alt=""><b>Name</b><small>{r}</small></figure>' for r in ["Schulleitung", "Vorschulklasse", "Klasse 1a", "Klasse 1b", "Klasse 2a", "Klasse 2b", "Klasse 3a", "Klasse 3b", "Klasse 4a", "Klasse 4b", "Religion", "Werken"]) + "</div>" +
+  "<h2>Außerdem bei uns</h2>" + cards([("i-phone", "Sekretariat", f"Name und Erreichbarkeit {TBD}"), ("i-sun", "Freizeitpädagogik", f"Team der Volkshilfe {TBD}"), ("i-leaf", "Schulwart", f"Name {TBD}")]), "schule")
+page("schulprofil", "Schulprofil", "Schulprofil", "Schwerpunkte und Angebote, die unseren Schulalltag prägen.", NOTE_STD +
+  mascot("m-lesen.png", "<h2>Was uns ausmacht</h2>" + P("Rund 260 Kinder aus Teesdorf, Tattendorf, Günselsdorf und Blumau-Neurißhof lernen bei uns, in der Vorschulklasse und in zwölf Klassen.") + P(f"Ein bis zwei Sätze zum besonderen Profil der Schule. {TBD}")) +
+  cards([("i-sun", "Ganztags", "Mittagessen und gelenkte Lernzeit, gemeinsam mit der Volkshilfe."), ("i-book", "Lesen", "Lesepartnerschaften zwischen älteren und jüngeren Klassen."), ("i-leaf", "Draußen", "Wandertage, Lehrausgänge und Projekttage.")]) +
+  "<h2>Unterricht und Angebote</h2>" + P(f"Unverbindliche Übungen, Schwerpunkte, Projekte. {TBD}") +
+  '<ul class="list"><li>Unverbindliche Übung 1 ' + TBD + '</li><li>Unverbindliche Übung 2 ' + TBD + '</li><li>Projekt ' + TBD + '</li></ul>', "schule")
+page("leitvorstellungen", "Leitvorstellungen", "Leitvorstellungen", "Die Freude am Lernen stärken: wofür wir als Schule stehen.", NOTE_STD +
+  "<h2>Die Freude am Lernen stärken</h2>" + P(f"Unser Leitgedanke in einigen Sätzen erklärt. {TBD}") +
+  "<h2>Wofür wir stehen</h2>" + cards([("i-people", "Gemeinschaft", f"Text folgt {TBD}"), ("i-pen", "Lernen", f"Text folgt {TBD}"), ("i-leaf", "Verantwortung", f"Text folgt {TBD}")]) +
+  "<h2>Zusammenarbeit mit Eltern</h2>" + P(f"Wie Schule und Familie zusammenarbeiten. {TBD}"), "schule")
+page("nachmittagsbetreuung", "Nachmittagsbetreuung", "Nachmittagsbetreuung", "Ganztagsschule seit 2018/19, gemeinsam mit der Volkshilfe.", NOTE_STD +
+  mascot("m-essen.png", "<h2>So läuft der Nachmittag</h2>" + P(f"Nach dem Unterricht essen die Kinder gemeinsam, dann folgt die gelenkte Lernzeit und danach Freizeit. Uhrzeiten {TBD}")) +
+  cards([("i-meal", "Mittagessen", f"Anbieter und Ablauf {TBD}"), ("i-pen", "Lernzeit", "Gelenkte Lernzeit mit Lehrpersonen."), ("i-sun", "Freizeit", "Spiel, Bewegung und Ruhe.")]) +
+  "<h2>Anmeldung und Kosten</h2>" + P(f"Fristen, Formulare und Ansprechperson bei der Volkshilfe. {TBD}"), "schule")
+page("elternverein", "Elternverein", "Elternverein", "Gemeinsam für unsere Kinder: Eltern, die mitgestalten.", NOTE_STD +
+  mascot("m-herz.png", "<h2>Wer wir sind</h2>" + P(f"Vorstellung des Elternvereins und des Vorstands. {TBD}")) +
+  "<h2>Was wir unterstützen</h2>" + cards([("i-heart", "Feste", f"Schulfeste und Feiern {TBD}"), ("i-leaf", "Ausflüge", f"Zuschüsse für Lehrausgänge {TBD}"), ("i-book", "Anschaffungen", f"Bücher, Spiele, Ausstattung {TBD}")]) +
+  "<h2>Mitmachen</h2>" + P(f"Mitgliedsbeitrag, Kontakt und nächste Termine. {TBD}"), "schule")
+page("chronik", "Chronik", "Chronik", "Vier Gemeinden, eine Schule: wie die Volksschule Teesdorf wurde, was sie ist.", NOTE.format("Entwurf: Die Jahreszahlen bis auf 1977 und 2018/19 sind Platzhalter. Der Text der alten Chronik wird übernommen.") +
+  '<ul class="timeline">' +
+  f'<li><time>{TBD}</time><p>Anfänge des Schulwesens in den vier Ortschaften.</p></li>' +
+  '<li><time>1977</time><p>Teesdorf, Tattendorf, Günselsdorf und Blumau-Neurißhof teilen sich seither ihre Volksschule.</p></li>' +
+  f'<li><time>{TBD}</time><p>Umbau oder Erweiterung des Schulhauses.</p></li>' +
+  '<li><time>2018/19</time><p>Die Schule wird Ganztagsschule, gemeinsam mit der Volkshilfe.</p></li>' +
+  '<li><time>2026/27</time><p>Rund 260 Kinder in der Vorschulklasse und zwölf Klassen.</p></li></ul>', "schule")
+
+# ---- Für Eltern
+rows = "".join(f'<tr data-from="{a}" data-to="{b}"><td>{n}</td><td>{d}</td></tr>' for n, d, a, b in FREI)
+page("termine", "Termine & Ferien", "Termine & Ferien", "Schulfreie Tage und Ferien im Schuljahr 2026/27.", NOTE.format("Entwurf: Ferien laut Ferienordnung Niederösterreich, schulautonome Tage fehlen noch. Vergangene Termine werden automatisch grau, der nächste ist hervorgehoben.") +
+  mascot("m-kalender.png", "<h2>Schuljahr 2026/27</h2>" + P("Unterrichtsbeginn war Montag, 7. September 2026. Das Schuljahr endet mit Freitag, 2. Juli 2027.")) +
+  f'<table class="t" id="frei"><thead><tr><th>Anlass</th><th>Datum</th></tr></thead><tbody>{rows}</tbody></table>' +
+  "<h2>Schulautonome Tage</h2>" + P(f"Die Schule legt zusätzlich einige freie Tage selbst fest. {TBD}"), "eltern")
+page("unterrichtszeiten", "Unterrichtszeiten", "Unterrichtszeiten", "Stunden, Pausen und Ganztag auf einen Blick.", NOTE_STD +
+  '<table class="t"><thead><tr><th>Stunde</th><th>Zeit</th></tr></thead><tbody>' +
+  "".join(f"<tr><td>{s}</td><td><b>{z}</b></td></tr>" for s, z in [("1. Stunde", "8:10–9:00"), ("2. Stunde", "9:05–9:55"), ("Große Pause", "9:55–10:10"), ("3. Stunde", "10:10–11:00"), ("4. Stunde", "11:05–11:55"), ("5. Stunde", "12:00–12:50")]) +
+  "</tbody></table>" +
+  "<h2>Ganztag</h2>" + P(f"Mittagessen, Lernzeit und Freizeit bis {TBD}. Mehr auf der Seite <a class=\"tlink\" href=\"nachmittagsbetreuung.html\">Nachmittagsbetreuung</a>.") +
+  "<h2>Stundentafel</h2>" + P(f"Wochenstunden je Schulstufe als Tabelle oder PDF. {TBD}"), "eltern")
+page("krankmeldung", "Krankmeldung", "Krankmeldung", "Wenn Ihr Kind nicht in die Schule kommen kann.", NOTE.format("Entwurf: Die Regel (bis wann, auf welchem Weg) legt die Schule fest. Die Zeit 7:45 ist ein Platzhalter.") +
+  '<div class="callout"><svg class="ic"><use href="#i-phone"/></svg><div><span>Bitte bis 7:45 Uhr melden ' + TBD + '</span><b><a href="tel:+43225381660">02253 / 81660</a></b></div></div>' +
+  "<h2>So gehen Sie vor</h2>" +
+  '<ol class="steps"><li><b>Am Morgen melden</b><span>Telefonisch im Sekretariat oder bei der Klassenlehrerin ' + TBD + '</span></li><li><b>Entschuldigung nachreichen</b><span>Schriftlich, wenn Ihr Kind wieder kommt. Vorlage unter Downloads.</span></li><li><b>Längere Krankheit</b><span>Ab dem ' + TBD + '. Tag eine ärztliche Bestätigung.</span></li></ol>' +
+  "<h2>Freistellung vom Unterricht</h2>" + P(f"Für planbare Abwesenheiten (Familienfeier, Arzttermin) vorher einen Antrag stellen. {TBD}"), "eltern")
+page("schuleinschreibung", "Schuleinschreibung", "Schuleinschreibung", "Der Weg in die erste Klasse: Ablauf für Schulanfängerinnen und Schulanfänger.", NOTE_STD +
+  '<ol class="steps"><li><b>Einladung</b><span>Die Gemeinde schreibt die Familien schulpflichtiger Kinder an. ' + TBD + '</span></li><li><b>Einschreibung</b><span>Termin in der Schule, mit Kind. Mitzubringen: Geburtsurkunde, Meldezettel, e-card ' + TBD + '</span></li><li><b>Schnuppern</b><span>Kennenlernvormittag im Frühsommer ' + TBD + '</span></li><li><b>Erster Schultag</b><span>Anfang September, mit Begrüßung in der Aula ' + TBD + '</span></li></ol>' +
+  "<h2>Vorschulklasse</h2>" + P(f"Für Kinder, die schulpflichtig, aber noch nicht schulreif sind. {TBD}"), "eltern")
+page("downloads", "Downloads", "Downloads", "Formulare und Informationsblätter zum Herunterladen.", NOTE.format("Entwurf: Die Dateien sind noch nicht hinterlegt. Die Betreuerin lädt sie später selbst im CMS hoch.") +
+  '<ul class="files">' + "".join(f'<li><a href="#"><svg class="ic"><use href="#i-file"/></svg><b>{n}</b><small>PDF · {TBD}</small></a></li>' for n in ["Entschuldigung (Vorlage)", "Antrag auf Freistellung", "Anmeldung Nachmittagsbetreuung", "Schulbuchliste", "Hausordnung"]) + "</ul>", "eltern")
+
+# ---- Aktuelles
+page("aktuelles", "Aktuelles", "Aktuelles", "Aus dem Schulleben: Feste, Ausflüge und Projekte unserer Klassen.",
+  NOTE.format("Entwurf: Beiträge legt die Betreuerin später selbst im CMS an. Hier stehen Beispiele, um Übersicht und Filter zu zeigen.") +
+  '<div class="filter" role="group" aria-label="Nach Schuljahr filtern"><button class="on" data-y="all">Alle</button><button data-y="2026/27">2026/27</button><button data-y="2025/26">2025/26</button></div>' +
+  f'<div class="news all">{news_cards()}</div>', wide=True)
+page("beitrag-landwirtschaftstag", "Beitrag", "Ein Landwirtschaftstag in den 1. Klassen", "November 2026 · 1. Klassen",
+  '<div class="article">' + NOTE.format("Beispielbeitrag: So sieht ein Beitrag aus, den die Betreuerin im CMS schreibt (Titel, Datum, Klasse, Text, Titelbild, Galerie).") +
+  P("Bäuerinnen aus allen vier Gemeinden waren zu Besuch, mit Getreide, Melkversuch und einem echten Huhn. " + TBD) +
+  '<figure><img src="assets/news-landwirtschaft.jpg" alt="Hühner auf einer Wiese"><figcaption>Platzhalterfoto (Unsplash)</figcaption></figure>' +
+  P(f"Ein zweiter Absatz erzählt, was die Kinder gelernt und erlebt haben. {TBD}") +
+  "<h3>Fotos</h3>" + '<div class="gallery"><img src="assets/news-herbst.jpg" alt=""><img src="assets/schule-buecher.jpg" alt=""><img src="assets/news-kompass.jpg" alt=""></div>' +
+  '<a class="tlink back" href="aktuelles.html">← Alle Beiträge</a></div>', crumb=("aktuelles.html", "Aktuelles"))
+
+# ---- Kontakt & Rechtliches
+page("kontakt", "Kontakt", "Kontakt", "So erreichen Sie uns.",
+  '<div class="contact-grid"><div>' +
+  '<h2>Volksschule Teesdorf</h2>' + P("Alfred-Schedewy-Straße 10<br>2524 Teesdorf") +
+  cards([("i-phone", "Telefon", '<a class="tlink" href="tel:+43225381660">02253 / 81660</a>'), ("i-mail", "E-Mail", '<a class="tlink" href="mailto:vs.teesdorf@noeschule.at">vs.teesdorf@noeschule.at</a>'), ("i-clock", "Sekretariat", f"Öffnungszeiten {TBD}")]) +
+  '<h2>Nachricht schreiben</h2>' + P("Im Entwurf ohne Versand. Ob ein Formular kommt oder ein Mail-Link reicht, entscheidet die Schule.") +
+  '<form class="form" onsubmit="event.preventDefault();this.querySelector(\'button\').textContent=\'Im Entwurf ohne Versand\'"><label>Name<input required></label><label>E-Mail<input type="email" required></label><label>Nachricht<textarea required></textarea></label><button>Nachricht senden</button></form>' +
+  '</div><div><div class="map"><span><img src="assets/m-winken.png" alt="" style="width:160px;margin:0 auto 10px;display:block">Karte mit Anfahrt<br><small>Einbindung datenschutzfreundlich, erst nach Klick</small></span></div></div></div>', wide=True)
+page("impressum", "Impressum", "Impressum", "Angaben gemäß § 5 ECG und § 25 MedienG.", NOTE.format("Rohfassung: wird mit der Schule und dem Schulerhalter abgestimmt.") +
+  "<h2>Medieninhaberin</h2>" + P("Volksschule Teesdorf<br>Alfred-Schedewy-Straße 10, 2524 Teesdorf<br>Telefon 02253 / 81660 · vs.teesdorf@noeschule.at") +
+  "<h2>Verantwortlich für den Inhalt</h2>" + P(f"Schulleitung {TBD}") +
+  "<h2>Schulerhalter</h2>" + P(f"Gemeinde / Schulgemeindeverband {TBD}") +
+  "<h2>Fotos</h2>" + P("Platzhalterfotos im Entwurf: Unsplash. Maskottchen: eigene Gestaltung."))
+page("datenschutz", "Datenschutz", "Datenschutz", "Wie diese Website mit Daten umgeht.", NOTE.format("Rohfassung: Die endgültige Erklärung hängt von Hosting (Cloudflare), CMS und Formular ab und wird vor dem Start neu geschrieben.") +
+  "<h2>Grundsatz</h2>" + P("Diese Website setzt keine Werbe- oder Analyse-Cookies ein und bindet keine Inhalte Dritter ohne Ihre Zustimmung ein.") +
+  "<h2>Hosting</h2>" + P(f"Anbieter, Serverstandort, Protokolldaten {TBD}") +
+  "<h2>Kontakt per E-Mail oder Formular</h2>" + P(f"Zweck, Speicherdauer, Rechtsgrundlage {TBD}") +
+  "<h2>Ihre Rechte</h2>" + P(f"Auskunft, Berichtigung, Löschung, Beschwerde bei der Datenschutzbehörde {TBD}") +
+  "<h2>Bildungsdirektion</h2>" + P(f"Verweis auf die Datenschutzinformationen der Bildungsdirektion NÖ {TBD}"))
+page("404", "Seite nicht gefunden", "Hoppla!", "Diese Seite gibt es leider nicht (mehr).",
+  '<div class="err"><img src="assets/m-lupe.png" alt="">' + P('Vielleicht hilft die Suche oben in der Leiste, oder Sie starten <a class="tlink" href="index.html">auf der Startseite</a>.') + "</div>")
+
+# ---------------------------------------------------------------- Bauen
+def build(slug, d):
+    h = NAV_RE.sub(lambda m: nav(slug, False), head, count=1)
+    h = h.replace('<a class="brand" href="#top">', '<a class="brand" href="index.html">')
+    h = h.replace("</style>", CSS + "</style>", 1)
+    h = re.sub(r"<title>.*?</title>", f"<title>{d['title']} – Volksschule Teesdorf (Entwurf)</title>", h)
+    if d["group"] == "schule":
+        crumbs = '<a href="index.html">Start</a> · Unsere Schule · ' + d["menu"]; group = SCHULE; label = "Mehr über unsere Schule"
+    elif d["group"] == "eltern":
+        crumbs = '<a href="index.html">Start</a> · Für Eltern · ' + d["menu"]; group = ELTERN; label = "Mehr für Eltern"
+    else:
+        crumbs = '<a href="index.html">Start</a>' + (f' · <a href="{d["crumb"][0]}">{d["crumb"][1]}</a>' if d["crumb"] else "") + " · " + d["menu"]; group = None
+    nexts = f'<div class="next"><span>{label}</span>' + "".join(f'<a href="{s}.html">{t}</a>' for s, t, *_ in group if s != slug) + "</div>" if group else ""
     main = f'''<main>
   <div class="hero page" data-dark>
     {svg}
     <div class="wrap">
       <div class="text">
-        <div class="crumbs"><a href="index.html">Start</a> · <a href="index.html#schule">Unsere Schule</a> · {menu}</div>
-        <h1>{title}</h1>
-        <p class="sub">{lede}</p>
+        <div class="crumbs">{crumbs}</div>
+        <h1>{d['title']}</h1>
+        <p class="sub">{d['lede']}</p>
       </div>
     </div>
   </div>
-  <section class="page-body">
+  <section class="pagebody{' wide' if d['wide'] else ''}">
     <div class="wrap">
-      <div class="ph-note"><svg class="ic"><use href="#i-info"/></svg><span>Platzhalterseite im Entwurf. Die Texte stimmt die Schule ab, Fotos von Personen kommen nur mit Einverständnis.</span></div>
-      {BODY[slug]}
-      <div class="next"><span>Mehr über unsere Schule</span>{others}</div>
+      {d['body']}
+      {nexts}
     </div>
   </section>
 </main>'''
-    (root / f"{slug}.html").write_text(h + main + fix(foot))
-    print("gebaut:", slug)
+    (root / f"{slug}.html").write_text(h + main + foot)
+
+for slug, d in PAGES.items():
+    build(slug, d)
+print("gebaut:", len(PAGES), "Seiten")
+
+# Suchindex für die seitenübergreifende Suche
+import json
+def text(s): return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s))).strip()
+index = [{"u": "index.html", "t": "Startseite", "x": text(rest.split("</main>")[0])[:4000]}]
+for slug, d in PAGES.items():
+    if slug == "404": continue
+    index.append({"u": f"{slug}.html", "t": d["title"], "x": text(d["lede"] + " " + d["body"])[:4000]})
+(root / "suchindex.js").write_text("window.SUCHINDEX=" + json.dumps(index, ensure_ascii=False) + ";\n")
+print("Suchindex:", len(index), "Einträge")
